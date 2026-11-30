@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci --no-audit --fund=false",
+  "functions": {
+    "src/app/api/v1/l3/**": { "memory": 1024, "maxDuration": 60 },
+    "src/app/api/v1/unified/**": { "memory": 1024, "maxDuration": 60 },
+    "src/app/api/v1/l4/**": { "memory": 1024, "maxDuration": 60 },
+    "src/app/api/v1/l5/**": { "memory": 1024, "maxDuration": 60 }
+  },
+  "rewrites": [{ "source": "/health", "destination": "/api/health" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}

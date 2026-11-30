@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root {
+  --lz-bg: #06070b;
+  --lz-bg-2: #0a0c14;
+  --lz-surface: #0d1018;
+  --lz-surface-2: #121725;
+  --lz-line: #1e2536;
+  --lz-line-soft: #161c2a;
+  --lz-text: #e9ecf5;
+  --lz-muted: #8b93ab;
+  --lz-dim: #5d6580;
+  --lz-nova: #ff6b4a;
+  --lz-plasma: #8b6cff;
+  --lz-signal: #2fe0ac;
+  --lz-warn: #ffc857;
+  --lz-danger: #ff5470;
+  --lz-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@theme inline {
+  --color-lz-bg: var(--lz-bg);
+  --color-lz-surface: var(--lz-surface);
+  --color-lz-surface2: var(--lz-surface-2);
+  --color-lz-line: var(--lz-line);
+  --color-lz-text: var(--lz-text);
+  --color-lz-muted: var(--lz-muted);
+  --color-lz-nova: var(--lz-nova);
+  --color-lz-plasma: var(--lz-plasma);
+  --color-lz-signal: var(--lz-signal);
+  --color-lz-warn: var(--lz-warn);
+  --color-lz-danger: var(--lz-danger);
+}
+
+* {
+  border-color: var(--lz-line);
+}
+
+html,
+body {
+  background: var(--lz-bg);
+  color: var(--lz-text);
+  min-height: 100%;
+}
+
+body {
+  font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 88% -8%, rgba(139, 108, 255, 0.16), transparent 60%),
+    radial-gradient(700px 420px at 4% 0%, rgba(255, 107, 74, 0.13), transparent 62%),
+    linear-gradient(180deg, #06070b 0%, #070912 40%, #06070b 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(255, 107, 74, 0.32);
+}
+
+.lz-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.lz-panel {
+  background: linear-gradient(180deg, rgba(18, 23, 37, 0.82), rgba(10, 12, 20, 0.9));
+  border: 1px solid var(--lz-line);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.lz-panel-flat {
+  background: var(--lz-surface);
+  border: 1px solid var(--lz-line-soft);
+  border-radius: 12px;
+}
+
+.lz-mono {
+  font-family: var(--lz-mono);
+  font-feature-settings: "liga" 0;
+}
+
+.lz-hair {
+  border-bottom: 1px solid var(--lz-line-soft);
+}
+
+.lz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--lz-line);
+  padding: 0.15rem 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--lz-muted);
+  background: rgba(255, 255, 255, 0.02);
+  white-space: nowrap;
+}
+
+.lz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 10px;
+  border: 1px solid var(--lz-line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  padding: 0.5rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--lz-text);
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  cursor: pointer;
+}
+.lz-btn:hover:not(:disabled) {
+  border-color: rgba(255, 107, 74, 0.55);
+  transform: translateY(-1px);
+}
+.lz-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.lz-btn-primary {
+  border-color: rgba(255, 107, 74, 0.6);
+  background: linear-gradient(180deg, rgba(255, 107, 74, 0.24), rgba(255, 107, 74, 0.08));
+  color: #ffd8cc;
+}
+.lz-btn-signal {
+  border-color: rgba(47, 224, 172, 0.5);
+  background: linear-gradient(180deg, rgba(47, 224, 172, 0.2), rgba(47, 224, 172, 0.05));
+  color: #c6fff0;
+}
+.lz-btn-plasma {
+  border-color: rgba(139, 108, 255, 0.55);
+  background: linear-gradient(180deg, rgba(139, 108, 255, 0.24), rgba(139, 108, 255, 0.06));
+  color: #ded5ff;
+}
+
+.lz-input {
+  width: 100%;
+  background: rgba(4, 6, 12, 0.7);
+  border: 1px solid var(--lz-line);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--lz-text);
+  outline: none;
+}
+.lz-input:focus {
+  border-color: rgba(139, 108, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(139, 108, 255, 0.12);
+}
+
+.lz-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.84rem;
+  color: var(--lz-muted);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.lz-nav-item:hover {
+  color: var(--lz-text);
+  background: rgba(255, 255, 255, 0.03);
+}
+.lz-nav-active {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(255, 107, 74, 0.16), rgba(139, 108, 255, 0.1));
+  border-color: rgba(255, 107, 74, 0.35);
+}
+
+.lz-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.lz-scroll::-webkit-scrollbar-thumb {
+  background: #232b3d;
+  border-radius: 8px;
+}
+.lz-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lz-pre {
+  font-family: var(--lz-mono);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  white-space: pre;
+  overflow: auto;
+  direction: ltr;
+  text-align: left;
+  background: #05070c;
+  border: 1px solid var(--lz-line-soft);
+  border-radius: 10px;
+  padding: 0.8rem;
+  color: #c8d0e4;
+}
+
+@keyframes lz-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.lz-pulse {
+  animation: lz-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes lz-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+.lz-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+  animation: lz-sweep 1.8s linear infinite;
+}
+
+.lz-title-glow {
+  text-shadow: 0 0 26px rgba(255, 107, 74, 0.35), 0 0 60px rgba(139, 108, 255, 0.22);
+}
+
+table.lz-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+}
+table.lz-table th {
+  text-align: start;
+  color: var(--lz-dim);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.66rem;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--lz-line);
+}
+table.lz-table td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--lz-line-soft);
+  vertical-align: top;
+}
+table.lz-table tr:hover td {
+  background: rgba(255, 255, 255, 0.018);
+}

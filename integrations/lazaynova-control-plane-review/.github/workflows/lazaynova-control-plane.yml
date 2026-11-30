@@ -1,0 +1,75 @@
+name: lazaynova-control-plane
+
+on:
+  push:
+    branches: ["fix/l3-dataset-preflight", "main"]
+    paths: ["src/**", "tests/**", "scripts/**", "package.json", "vercel.json", ".github/workflows/lazaynova-control-plane.yml"]
+  pull_request:
+    branches: ["fix/l3-dataset-preflight", "main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: control-plane-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typegen, types, native tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app_db
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/app_db
+      LZ_JWT_SECRET: ci-only-secret-not-used-in-production
+      LZ_ALLOW_ANONYMOUS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --fund=false
+      - name: Next typegen
+        run: npx next typegen
+      - name: TypeScript
+        run: npx tsc --noEmit --pretty false
+      - name: Apply schema
+        run: npx drizzle-kit push
+      - name: Native core tests
+        run: node scripts/run-tests.mjs
+      - name: Production build
+        run: npm run build
+      - name: Secret scan (tracked files only)
+        run: |
+          if git ls-files -z | xargs -0 grep -nIE '(ghp_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' ; then
+            echo "::error::secret pattern found in tracked files"; exit 1
+          fi
+          echo "no secret patterns found"
+      - name: Weight leakage scan
+        run: |
+          if git ls-files | grep -E '\.(pt|gguf|bin|safetensors|ckpt)$'; then
+            echo "::error::model weights must not be committed"; exit 1
+          fi
+          echo "no weights tracked"
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: control-plane-verification
+          path: reports/
+          if-no-files-found: ignore
