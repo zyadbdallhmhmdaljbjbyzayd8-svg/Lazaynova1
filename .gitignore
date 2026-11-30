@@ -37,3 +37,9 @@ backend/data/knowledge.json
 backups/
 __pycache__/
 *.pyc
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.ckpt
