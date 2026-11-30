@@ -1,0 +1,41 @@
+name: LAZAYNOVA Training & Verification CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  verify-and-dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install minimal test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+
+      - name: Build verified training corpus & run readiness checks
+        run: |
+          python scripts/build_verified_training_corpus.py --repo-root . --output data/verified_training_samples.jsonl
+          python scripts/verify_l3_v4_readiness.py --repo-root .
+          python scripts/verify_l4_code_readiness.py --repo-root .
+          bash scripts/verify_l4_search_readiness.sh .
+          bash scripts/verify_l5_research_readiness.sh .
+
+      - name: Run core Python verification suites
+        run: |
+          pytest -q \
+            tests/test_verified_training_corpus.py \
+            tests/test_l3_v4_readiness.py \
+            tests/test_l4_code_readiness.py \
+            tests/test_knowledge_factory_v02.py \
+            tests/test_evolution_core.py
