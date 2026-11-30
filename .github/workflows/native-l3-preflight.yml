@@ -1,0 +1,164 @@
+name: LAZAYNOVA Native L3 Preflight
+
+on:
+  pull_request:
+    paths:
+      - "native_ai/**"
+      - "modules/native_models/**"
+      - "tests/test_l3_v4.py"
+      - "tests/test_native_l3.py"
+      - "tests/test_native_pretraining.py"
+      - ".github/workflows/native-l3-preflight.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-l3-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      LAZAYNOVA_DATASETS_DIR: ${{ runner.temp }}/lazaynova-datasets
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install CPU dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install \
+            --index-url https://download.pytorch.org/whl/cpu \
+            torch
+          python -m pip install pytest
+
+      - name: Compile L3 Python sources
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python -m py_compile \
+            native_ai/datasets/build_v3_dataset.py \
+            native_ai/training/train_l3_v4.py \
+            native_ai/registry/model_registry.py \
+            modules/native_models/l3/model.py \
+            modules/native_models/l3/tokenizer.py
+
+      - name: Build dataset in temporary runner storage
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test ! -e "${LAZAYNOVA_DATASETS_DIR}/sample_ar_v3.jsonl"
+          python native_ai/datasets/build_v3_dataset.py
+          test -s "${LAZAYNOVA_DATASETS_DIR}/sample_ar_v3.jsonl"
+          sha256sum "${LAZAYNOVA_DATASETS_DIR}/sample_ar_v3.jsonl"
+
+      - name: Validate dataset integrity
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          path = (
+              Path(os.environ["LAZAYNOVA_DATASETS_DIR"])
+              / "sample_ar_v3.jsonl"
+          )
+
+          rows = []
+          with path.open(encoding="utf-8") as stream:
+              for line_number, line in enumerate(stream, 1):
+                  value = line.strip()
+                  if not value:
+                      raise SystemExit(
+                          f"Empty line at {line_number}"
+                      )
+
+                  row = json.loads(value)
+                  expected = {
+                      "instruction",
+                      "response",
+                      "language",
+                  }
+
+                  if set(row) != expected:
+                      raise SystemExit(
+                          f"Invalid schema at line {line_number}"
+                      )
+
+                  if row["language"] not in {"ar", "en"}:
+                      raise SystemExit(
+                          f"Invalid language at line {line_number}"
+                      )
+
+                  if not row["instruction"].strip():
+                      raise SystemExit(
+                          f"Empty instruction at line {line_number}"
+                      )
+
+                  if not row["response"].strip():
+                      raise SystemExit(
+                          f"Empty response at line {line_number}"
+                      )
+
+                  rows.append(row)
+
+          if len(rows) < 150:
+              raise SystemExit(
+                  f"Dataset has only {len(rows)} rows"
+              )
+
+          prompts = {
+              row["instruction"].casefold().strip()
+              for row in rows
+          }
+
+          if len(prompts) != len(rows):
+              raise SystemExit("Duplicate instructions detected")
+
+          print("DATASET_VALID")
+          print("ROWS:", len(rows))
+          print(
+              "ARABIC:",
+              sum(row["language"] == "ar" for row in rows),
+          )
+          print(
+              "ENGLISH:",
+              sum(row["language"] == "en" for row in rows),
+          )
+          PY
+
+      - name: Run L3 tests
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python -m pytest -q \
+            tests/test_l3_v4.py \
+            tests/test_native_l3.py \
+            tests/test_native_pretraining.py
+
+      - name: Run trainer dry-run
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python native_ai/training/train_l3_v4.py \
+            --dry-run \
+            --steps 1 \
+            --batch-size 1
