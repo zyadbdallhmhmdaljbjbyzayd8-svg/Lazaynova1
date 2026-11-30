@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 import dotenv from "dotenv";
 import authRouter, { requireAuth } from "./auth.js";
 import { EngineManager } from "./engines/engineManager.js";
@@ -28,10 +29,77 @@ const engineManager = new EngineManager();
 const orchestrator = new AgentOrchestrator();
 const coordinatorService = new CoordinatorService();
 
+function parseAllowedOrigins(): string[] | boolean {
+  const raw = process.env.CORS_ORIGIN?.trim();
+  if (!raw) {
+    return true;
+  }
+  const origins = raw
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return origins.length > 0 ? origins : true;
+}
+
+function createRateLimiter(options: {
+  windowMs: number;
+  maxRequests: number;
+  keyPrefix: string;
+}): express.RequestHandler {
+  const buckets = new Map<string, { count: number; resetAt: number }>();
+
+  return (req, res, next) => {
+    const now = Date.now();
+    const ip =
+      (typeof req.headers["x-forwarded-for"] === "string"
+        ? req.headers["x-forwarded-for"].split(",")[0]?.trim()
+        : undefined) ||
+      req.ip ||
+      "unknown";
+    const key = `${options.keyPrefix}:${ip}`;
+    const existing = buckets.get(key);
+
+    if (!existing || existing.resetAt <= now) {
+      buckets.set(key, { count: 1, resetAt: now + options.windowMs });
+      return next();
+    }
+
+    if (existing.count >= options.maxRequests) {
+      const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+      res.setHeader("Retry-After", String(retryAfterSec));
+      return res.status(429).json({
+        error: "Too many requests, please try again later"
+      });
+    }
+
+    existing.count += 1;
+    return next();
+  };
+}
+
+const allowedOrigins = parseAllowedOrigins();
+const authLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 30,
+  keyPrefix: "auth"
+});
+const apiLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 120,
+  keyPrefix: "api"
+});
+
 app.disable("x-powered-by");
-app.use(cors());
+app.use(helmet());
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: Array.isArray(allowedOrigins)
+  })
+);
 app.use(express.json({ limit: "1mb" }));
-app.use("/api/auth", authRouter);
+app.use("/api", apiLimiter);
+app.use("/api/auth", authLimiter, authRouter);
 
 const allowedEngines = new Set([
   "chat", "research", "coding", "documents",
