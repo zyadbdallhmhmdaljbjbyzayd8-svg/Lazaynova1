@@ -3,6 +3,8 @@ import cors from "cors";
 import helmet from "helmet";
 import dotenv from "dotenv";
 import authRouter, { requireAuth } from "./auth.js";
+import { createSharedRateLimiter } from "./rateLimit.js";
+import { getPool } from "./database.js";
 import { EngineManager } from "./engines/engineManager.js";
 import { AgentOrchestrator } from "./orchestrator/agentOrchestrator.js";
 import { CoordinatorService } from "./services/coordinatorService.js";
@@ -83,10 +85,20 @@ const authLimiter = createRateLimiter({
   maxRequests: 30,
   keyPrefix: "auth"
 });
-const apiLimiter = createRateLimiter({
+const apiLimiter = createSharedRateLimiter({
   windowMs: 60_000,
   maxRequests: 120,
   keyPrefix: "api"
+});
+const searchLimiter = createSharedRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 40,
+  keyPrefix: "search"
+});
+const inferenceLimiter = createSharedRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 25,
+  keyPrefix: "inference"
 });
 
 app.disable("x-powered-by");
@@ -113,6 +125,19 @@ function userIdFrom(res: express.Response): string {
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Unexpected error";
 }
+
+app.get("/ready", async (_req, res) => {
+  const pool = getPool();
+  if (!pool) {
+    return res.status(503).json({ ready: false, db: "not_configured" });
+  }
+  try {
+    await pool.query("SELECT 1");
+    return res.json({ ready: true, db: "ok" });
+  } catch {
+    return res.status(503).json({ ready: false, db: "unreachable" });
+  }
+});
 
 app.get("/health", (_req, res) => {
   res.json({
@@ -186,7 +211,7 @@ app.delete("/api/conversations/:id", requireAuth, async (req, res) => {
   }
 });
 
-app.post("/api/chat", requireAuth, async (req, res) => {
+app.post("/api/chat", requireAuth, inferenceLimiter, async (req, res) => {
   const userId = userIdFrom(res);
   let conversationId: string | undefined;
 
@@ -245,7 +270,11 @@ app.post("/api/chat", requireAuth, async (req, res) => {
     let metadata: Record<string, unknown>;
 
     if (useOrchestrator === true && engineId === "agent") {
-      const result = await orchestrator.runWorkflow(message.trim(), engineId);
+      const result = await orchestrator.runWorkflow(
+        message.trim(),
+        userId,
+        engineId
+      );
       responseText = `${result.plan}\n\n${result.execution}\n\n${result.review}`;
       metadata = {
         orchestrator: true,
@@ -253,6 +282,7 @@ app.post("/api/chat", requireAuth, async (req, res) => {
       };
     } else if (["chat", "research", "coding", "documents"].includes(engineId)) {
       const result = await coordinatorService.execute({
+        userId,
         message: message.trim(),
         engineId,
         maxTokens
@@ -360,7 +390,7 @@ app.post("/api/knowledge/add", requireAuth, async (req, res) => {
   }
 });
 
-app.post("/api/knowledge/search", requireAuth, async (req, res) => {
+app.post("/api/knowledge/search", requireAuth, searchLimiter, async (req, res) => {
   try {
     const query = req.body?.query;
     if (typeof query !== "string" || !query.trim()) {

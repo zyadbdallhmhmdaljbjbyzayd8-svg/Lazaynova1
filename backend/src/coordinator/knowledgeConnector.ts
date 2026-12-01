@@ -1,4 +1,4 @@
-import { searchKnowledge } from "../knowledge.js";
+import { searchKnowledgeDocuments } from "../userData.js";
 
 export type RetrievedKnowledge = {
   title: string;
@@ -7,13 +7,30 @@ export type RetrievedKnowledge = {
   score: number;
 };
 
+type KnowledgeSearch = typeof searchKnowledgeDocuments;
+
 export class KnowledgeConnector {
-  search(query: string, limit = 5): RetrievedKnowledge[] {
-    return searchKnowledge(query, limit).map((item) => ({
+  constructor(
+    private readonly searchDocuments: KnowledgeSearch =
+      searchKnowledgeDocuments
+  ) {}
+
+  async search(
+    userId: string,
+    query: string,
+    limit = 5
+  ): Promise<RetrievedKnowledge[]> {
+    const documents = await this.searchDocuments(
+      userId,
+      query,
+      limit
+    );
+
+    return documents.map((item) => ({
       title: item.title,
-      source: item.source,
-      text: item.text,
-      score: Number(item.score)
+      source: item.id,
+      text: item.content,
+      score: Number(item.relevance ?? 1)
     }));
   }
 }

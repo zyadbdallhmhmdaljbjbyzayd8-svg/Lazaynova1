@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const CoordinatorRequestSchema = z.object({
+  userId: z.string().trim().min(1).max(128),
   message: z.string().trim().min(1).max(12_000),
   engineId: z.string().trim().min(1).max(32).optional(),
   maxTokens: z.number().int().min(1).max(96).optional()

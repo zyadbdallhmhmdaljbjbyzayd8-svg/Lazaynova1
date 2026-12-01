@@ -1,4 +1,4 @@
-import { searchKnowledge } from "./knowledge.js";
+import { searchKnowledgeDocuments } from "./userData.js";
 
 export type ReasoningResult = {
   answer: string;
@@ -29,7 +29,8 @@ const BASE_URL = (
 const MODEL = process.env.LOCAL_LLM_MODEL || "local-model";
 
 export async function runReasoning(
-  question: string
+  question: string,
+  userId: string
 ): Promise<ReasoningResult> {
   const cleanedQuestion = question.trim();
 
@@ -41,7 +42,18 @@ export async function runReasoning(
     throw new Error("Question exceeds 12000 characters");
   }
 
-  const retrieved = searchKnowledge(cleanedQuestion, 5);
+  const documents = await searchKnowledgeDocuments(
+    userId,
+    cleanedQuestion,
+    5
+  );
+
+  const retrieved = documents.map((item) => ({
+    title: item.title,
+    source: item.id,
+    text: item.content,
+    score: Number(item.relevance ?? 1)
+  }));
 
   const context = retrieved.length
     ? retrieved.map((item, index) =>
