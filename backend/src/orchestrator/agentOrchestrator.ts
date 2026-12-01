@@ -1,24 +1,46 @@
 import { EngineManager } from "../engines/engineManager.js";
-import { LocalKnowledgeBase } from "../knowledge/knowledgeBase.js";
+import { searchKnowledgeDocuments } from "../userData.js";
+
+type EnginePort = Pick<EngineManager, "execute">;
+type KnowledgeSearch = typeof searchKnowledgeDocuments;
 
 export class AgentOrchestrator {
-  private engineManager = new EngineManager();
-  private kb = new LocalKnowledgeBase();
+  constructor(
+    private readonly engineManager: EnginePort = new EngineManager(),
+    private readonly searchDocuments: KnowledgeSearch =
+      searchKnowledgeDocuments
+  ) {}
 
-  async runWorkflow(message: string, engineId: string = "agent") {
-    // 1. البحث في المعرفة المحلية (RAG)
-    const searchResults = this.kb.search(message);
-    const context = searchResults.map((r: { title: string; content: string }) => `- ${r.title}: ${r.content}`).join("\n");
+  async runWorkflow(
+    message: string,
+    userId: string,
+    engineId: string = "agent"
+  ) {
+    // Retrieve documents belonging only to the authenticated user.
+    const searchResults = await this.searchDocuments(
+      userId,
+      message,
+      5
+    );
 
-    // 2. مرحلة التخطيط
-    const plan = `[مرحلة التخطيط]: تحليل الطلب وتحديد نطاق التنفيذ عبر محرك (${engineId}).`;
+    const context = searchResults
+      .map((item) => `- ${item.title}: ${item.content}`)
+      .join("\\n")
+      .slice(0, 12000);
 
-    // 3. مرحلة التنفيذ الفعلي عبر المحرك المناسب
-    const engineRes = await this.engineManager.execute(engineId, message, context);
+    const plan =
+      `[مرحلة التخطيط]: تحليل الطلب وتحديد نطاق التنفيذ عبر محرك (${engineId}).`;
+
+    const engineRes = await this.engineManager.execute(
+      engineId,
+      message,
+      context
+    );
+
     const execution = engineRes.output;
 
-    // 4. مرحلة المراجعة والتدقيق
-    const review = `[مرحلة المراجعة]: تم تدقيق المخرجات والتأكد من مطابقتها لمعايير السيادة والاستقلالية الكاملة.`;
+    const review =
+      "[مرحلة المراجعة]: تمت مراجعة المخرجات.";
 
     return {
       plan,

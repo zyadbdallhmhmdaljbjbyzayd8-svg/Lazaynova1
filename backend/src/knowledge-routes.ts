@@ -1,12 +1,13 @@
-import { Router } from "express";
+import { Router, type Response } from "express";
 import { z } from "zod";
 
+import { requireAuth } from "./auth.js";
 import {
-  indexDocument,
-  searchKnowledge,
-  listKnowledge,
-  deleteKnowledgeDocument
-} from "./knowledge.js";
+  saveKnowledgeDocument,
+  searchKnowledgeDocuments,
+  listKnowledgeDocuments,
+  deleteKnowledgeDocumentForUser
+} from "./userData.js";
 
 import { runReasoning } from "./reasoning.js";
 
@@ -27,13 +28,26 @@ const reasonSchema = z.object({
   question: z.string().trim().min(1).max(12_000)
 });
 
-knowledgeRouter.get("/documents", (_req, res) => {
-  res.json({
-    documents: listKnowledge()
-  });
+function userIdFrom(res: Response): string {
+  const userId = res.locals.userId;
+  if (typeof userId !== "string" || !userId) {
+    throw new Error("Authenticated user ID is unavailable");
+  }
+  return userId;
+}
+
+knowledgeRouter.get("/documents", requireAuth, async (_req, res) => {
+  try {
+    res.json({
+      documents: await listKnowledgeDocuments(userIdFrom(res))
+    });
+  } catch (error) {
+    console.error("List knowledge documents failed:", error);
+    res.status(500).json({ error: "Could not list documents" });
+  }
 });
 
-knowledgeRouter.post("/index", (req, res) => {
+knowledgeRouter.post("/index", requireAuth, async (req, res) => {
   const parsed = indexSchema.safeParse(req.body);
 
   if (!parsed.success) {
@@ -45,22 +59,26 @@ knowledgeRouter.post("/index", (req, res) => {
   }
 
   try {
-    const result = indexDocument(parsed.data);
+    const document = await saveKnowledgeDocument(
+      userIdFrom(res),
+      parsed.data.title,
+      parsed.data.text
+    );
 
     res.status(201).json({
       ok: true,
-      ...result
+      documentId: document.id,
+      document
     });
   } catch (error) {
+    console.error("Save knowledge document failed:", error);
     res.status(400).json({
-      error: error instanceof Error
-        ? error.message
-        : "Indexing failed"
+      error: error instanceof Error ? error.message : "Indexing failed"
     });
   }
 });
 
-knowledgeRouter.post("/search", (req, res) => {
+knowledgeRouter.post("/search", requireAuth, async (req, res) => {
   const parsed = searchSchema.safeParse(req.body);
 
   if (!parsed.success) {
@@ -71,33 +89,58 @@ knowledgeRouter.post("/search", (req, res) => {
     return;
   }
 
-  res.json({
-    results: searchKnowledge(
+  try {
+    const documents = await searchKnowledgeDocuments(
+      userIdFrom(res),
       parsed.data.query,
       parsed.data.limit ?? 5
-    )
-  });
+    );
+
+    res.json({
+      results: documents.map((item) => ({
+        title: item.title,
+        source: item.id,
+        text: item.content,
+        score: Number(item.relevance ?? 1)
+      }))
+    });
+  } catch (error) {
+    console.error("Search knowledge failed:", error);
+    res.status(500).json({ error: "Knowledge search failed" });
+  }
 });
 
-knowledgeRouter.delete("/documents/:id", (req, res) => {
-  const id = req.params.id;
+knowledgeRouter.delete(
+  "/documents/:id",
+  requireAuth,
+  async (req, res) => {
+    const id = req.params.id;
 
-  if (!id || id.length > 100) {
-    res.status(400).json({ error: "Invalid document ID" });
-    return;
+    if (!id || id.length > 100) {
+      res.status(400).json({ error: "Invalid document ID" });
+      return;
+    }
+
+    try {
+      const deleted = await deleteKnowledgeDocumentForUser(
+        userIdFrom(res),
+        id
+      );
+
+      if (!deleted) {
+        res.status(404).json({ error: "Document not found" });
+        return;
+      }
+
+      res.json({ ok: true, deleted: true });
+    } catch (error) {
+      console.error("Delete knowledge document failed:", error);
+      res.status(500).json({ error: "Could not delete document" });
+    }
   }
+);
 
-  const deleted = deleteKnowledgeDocument(id);
-
-  if (!deleted) {
-    res.status(404).json({ error: "Document not found" });
-    return;
-  }
-
-  res.json({ ok: true, deleted: true });
-});
-
-knowledgeRouter.post("/reason", async (req, res) => {
+knowledgeRouter.post("/reason", requireAuth, async (req, res) => {
   const parsed = reasonSchema.safeParse(req.body);
 
   if (!parsed.success) {
@@ -109,14 +152,16 @@ knowledgeRouter.post("/reason", async (req, res) => {
   }
 
   try {
-    const result = await runReasoning(parsed.data.question);
+    const result = await runReasoning(
+      parsed.data.question,
+      userIdFrom(res)
+    );
     res.json(result);
   } catch (error) {
+    console.error("Knowledge reasoning failed:", error);
     res.status(502).json({
       error: "Reasoning engine unavailable",
-      detail: error instanceof Error
-        ? error.message
-        : "Unknown error"
+      detail: error instanceof Error ? error.message : "Unknown error"
     });
   }
 });

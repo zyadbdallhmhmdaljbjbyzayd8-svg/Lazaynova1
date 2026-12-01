@@ -19,14 +19,21 @@ const pool = new Pool({
     : undefined
 });
 
-try {
-  const migration = await readFile(
-    join(process.cwd(), "migrations", "001_auth.sql"),
-    "utf8"
-  );
+const MIGRATION_FILES = [
+  "001_auth.sql",
+  "002_user_data.sql",
+  "003_hardening_indexes.sql"
+];
 
-  await pool.query(migration);
-  console.log("Database migration 001_auth completed.");
+try {
+  for (const file of MIGRATION_FILES) {
+    const sql = await readFile(
+      join(process.cwd(), "migrations", file),
+      "utf8"
+    );
+    await pool.query(sql);
+    console.log(`Database migration ${file} completed.`);
+  }
 } catch (error) {
   console.error("Database migration failed:", error);
   process.exitCode = 1;

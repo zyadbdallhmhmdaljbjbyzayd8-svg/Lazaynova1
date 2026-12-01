@@ -1,7 +1,10 @@
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 import dotenv from "dotenv";
 import authRouter, { requireAuth } from "./auth.js";
+import { createSharedRateLimiter } from "./rateLimit.js";
+import { getPool } from "./database.js";
 import { EngineManager } from "./engines/engineManager.js";
 import { AgentOrchestrator } from "./orchestrator/agentOrchestrator.js";
 import { CoordinatorService } from "./services/coordinatorService.js";
@@ -28,10 +31,87 @@ const engineManager = new EngineManager();
 const orchestrator = new AgentOrchestrator();
 const coordinatorService = new CoordinatorService();
 
+function parseAllowedOrigins(): string[] | boolean {
+  const raw = process.env.CORS_ORIGIN?.trim();
+  if (!raw) {
+    return true;
+  }
+  const origins = raw
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return origins.length > 0 ? origins : true;
+}
+
+function createRateLimiter(options: {
+  windowMs: number;
+  maxRequests: number;
+  keyPrefix: string;
+}): express.RequestHandler {
+  const buckets = new Map<string, { count: number; resetAt: number }>();
+
+  return (req, res, next) => {
+    const now = Date.now();
+    const ip =
+      (typeof req.headers["x-forwarded-for"] === "string"
+        ? req.headers["x-forwarded-for"].split(",")[0]?.trim()
+        : undefined) ||
+      req.ip ||
+      "unknown";
+    const key = `${options.keyPrefix}:${ip}`;
+    const existing = buckets.get(key);
+
+    if (!existing || existing.resetAt <= now) {
+      buckets.set(key, { count: 1, resetAt: now + options.windowMs });
+      return next();
+    }
+
+    if (existing.count >= options.maxRequests) {
+      const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+      res.setHeader("Retry-After", String(retryAfterSec));
+      return res.status(429).json({
+        error: "Too many requests, please try again later"
+      });
+    }
+
+    existing.count += 1;
+    return next();
+  };
+}
+
+const allowedOrigins = parseAllowedOrigins();
+const authLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 30,
+  keyPrefix: "auth"
+});
+const apiLimiter = createSharedRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 120,
+  keyPrefix: "api"
+});
+const searchLimiter = createSharedRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 40,
+  keyPrefix: "search"
+});
+const inferenceLimiter = createSharedRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 25,
+  keyPrefix: "inference"
+});
+
 app.disable("x-powered-by");
-app.use(cors());
+app.use(helmet());
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: Array.isArray(allowedOrigins)
+  })
+);
 app.use(express.json({ limit: "1mb" }));
-app.use("/api/auth", authRouter);
+app.use("/api", apiLimiter);
+app.use("/api/auth", authLimiter, authRouter);
 
 const allowedEngines = new Set([
   "chat", "research", "coding", "documents",
@@ -45,6 +125,19 @@ function userIdFrom(res: express.Response): string {
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Unexpected error";
 }
+
+app.get("/ready", async (_req, res) => {
+  const pool = getPool();
+  if (!pool) {
+    return res.status(503).json({ ready: false, db: "not_configured" });
+  }
+  try {
+    await pool.query("SELECT 1");
+    return res.json({ ready: true, db: "ok" });
+  } catch {
+    return res.status(503).json({ ready: false, db: "unreachable" });
+  }
+});
 
 app.get("/health", (_req, res) => {
   res.json({
@@ -118,7 +211,7 @@ app.delete("/api/conversations/:id", requireAuth, async (req, res) => {
   }
 });
 
-app.post("/api/chat", requireAuth, async (req, res) => {
+app.post("/api/chat", requireAuth, inferenceLimiter, async (req, res) => {
   const userId = userIdFrom(res);
   let conversationId: string | undefined;
 
@@ -177,7 +270,11 @@ app.post("/api/chat", requireAuth, async (req, res) => {
     let metadata: Record<string, unknown>;
 
     if (useOrchestrator === true && engineId === "agent") {
-      const result = await orchestrator.runWorkflow(message.trim(), engineId);
+      const result = await orchestrator.runWorkflow(
+        message.trim(),
+        userId,
+        engineId
+      );
       responseText = `${result.plan}\n\n${result.execution}\n\n${result.review}`;
       metadata = {
         orchestrator: true,
@@ -185,6 +282,7 @@ app.post("/api/chat", requireAuth, async (req, res) => {
       };
     } else if (["chat", "research", "coding", "documents"].includes(engineId)) {
       const result = await coordinatorService.execute({
+        userId,
         message: message.trim(),
         engineId,
         maxTokens
@@ -292,7 +390,7 @@ app.post("/api/knowledge/add", requireAuth, async (req, res) => {
   }
 });
 
-app.post("/api/knowledge/search", requireAuth, async (req, res) => {
+app.post("/api/knowledge/search", requireAuth, searchLimiter, async (req, res) => {
   try {
     const query = req.body?.query;
     if (typeof query !== "string" || !query.trim()) {

@@ -1,0 +1,67 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# production / test artifacts
+.test-build/
+.trash/
+reports/*.log
+reports/*.json
+reports/*.md
+!reports/.gitkeep
+
+# environment — never commit secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# model weights never belong in git (they live on the Hugging Face Hub)
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.tflite
+
+# local databases and caches
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+.vercel
+.turbo
+
+# logs / os
+*.log
+npm-debug.log*
+.DS_Store
+
+# editor
+.idea/
+.vscode/
+
+# android build outputs
+app/build/
+.gradle/
+*.apk
+*.aab
+local.properties
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/

@@ -200,17 +200,44 @@ export async function searchKnowledgeDocuments(
   limit = 10
 ) {
   const safeLimit = Math.max(1, Math.min(20, Math.floor(limit)));
+
+  // Search individual terms so natural-language questions can match
+  // documents without requiring the entire question to be present.
+  const terms = Array.from(
+    new Set(
+      query.trim().slice(0, 200)
+        .split(/\s+/u)
+        .filter((term) => [...term].length >= 2)
+    )
+  ).slice(0, 8);
+
+  if (terms.length === 0) return [];
+
+  // Escape SQL LIKE wildcards; values remain parameterized.
+  const patterns = terms.map(
+    (term) => `%${term.replace(/[\\%_]/g, "\\$&")}%`
+  );
+
   const result = await database().query(
     `SELECT id, title,
        LEFT(content, 12000) AS content,
-       created_at, updated_at
+       created_at, updated_at,
+       (
+         CASE WHEN title ILIKE ANY($2::text[]) THEN 3 ELSE 0 END
+         +
+         CASE WHEN content ILIKE ANY($2::text[]) THEN 1 ELSE 0 END
+       ) AS relevance
      FROM knowledge_documents
      WHERE user_id = $1
-       AND (title ILIKE $2 OR content ILIKE $2)
-     ORDER BY updated_at DESC
+       AND (
+         title ILIKE ANY($2::text[])
+         OR content ILIKE ANY($2::text[])
+       )
+     ORDER BY relevance DESC, updated_at DESC
      LIMIT $3`,
-    [userId, `%${query.trim().slice(0, 200)}%`, safeLimit]
+    [userId, patterns, safeLimit]
   );
+
   return result.rows;
 }
 

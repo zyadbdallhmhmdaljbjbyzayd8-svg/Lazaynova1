@@ -7,6 +7,9 @@ import { getPool } from "./database.js";
 const router = Router();
 const googleClient = new OAuth2Client();
 
+const JWT_ISSUER = process.env.JWT_ISSUER || "lazaynova-api";
+const JWT_AUDIENCE = process.env.JWT_AUDIENCE || "lazaynova-client";
+
 const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 
@@ -21,18 +24,20 @@ function getAuthConfig() {
   return { clientId, secret: new TextEncoder().encode(secret) };
 }
 
-async function createAccessToken(userId: string, email: string) {
+export async function createAccessToken(userId: string, email: string) {
   const { secret } = getAuthConfig();
 
   return new SignJWT({ email })
     .setProtectedHeader({ alg: "HS256" })
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
     .setSubject(userId)
     .setIssuedAt()
     .setExpirationTime("15m")
     .sign(secret);
 }
 
-function createRefreshToken() {
+export function createRefreshToken() {
   return randomBytes(48).toString("base64url");
 }
 
@@ -63,7 +68,9 @@ export const requireAuth: RequestHandler = async (req, res, next) => {
 
     const { secret } = getAuthConfig();
     const verified = await jwtVerify(token, secret, {
-      algorithms: ["HS256"]
+      algorithms: ["HS256"],
+      issuer: JWT_ISSUER,
+      audience: JWT_AUDIENCE
     });
 
     if (!verified.payload.sub) {
@@ -157,7 +164,7 @@ router.post("/google", async (req, res) => {
     });
   } catch (error) {
     if (client) await client.query("ROLLBACK").catch(() => undefined);
-    console.error("[auth/google] Authentication failed:", error);
+    console.error("[auth/google] Authentication failed");
     res.status(500).json({ error: "Google authentication failed" });
   } finally {
     client?.release();
@@ -189,13 +196,13 @@ router.post("/refresh", async (req, res) => {
       id: string;
       user_id: string;
       email: string;
+      revoked_at: string | null;
+      expires_at: string;
     }>(
-      `SELECT rs.id, rs.user_id, u.email
+      `SELECT rs.id, rs.user_id, u.email, rs.revoked_at, rs.expires_at
        FROM refresh_sessions rs
        JOIN users u ON u.id = rs.user_id
        WHERE rs.token_hash = $1
-         AND rs.revoked_at IS NULL
-         AND rs.expires_at > NOW()
        FOR UPDATE OF rs`,
       [hashToken(oldToken)]
     );
@@ -203,6 +210,32 @@ router.post("/refresh", async (req, res) => {
     const session = result.rows[0];
 
     if (!session) {
+      await client.query("ROLLBACK");
+      res.status(401).json({ error: "Refresh token is invalid or expired" });
+      return;
+    }
+
+    // Reuse detection: if an already-revoked token is replayed, revoke all active
+    // refresh sessions for that user so a stolen/rotated token cannot persist.
+    if (session.revoked_at !== null) {
+      await client.query(
+        `UPDATE refresh_sessions
+         SET revoked_at = NOW()
+         WHERE user_id = $1 AND revoked_at IS NULL`,
+        [session.user_id]
+      );
+      await client.query("COMMIT");
+      res.status(401).json({
+        error: "Refresh token reuse detected; all sessions revoked"
+      });
+      return;
+    }
+
+    const isExpired = await client.query<{ expired: boolean }>(
+      `SELECT ($1::timestamptz <= NOW()) AS expired`,
+      [session.expires_at]
+    );
+    if (isExpired.rows[0]?.expired) {
       await client.query("ROLLBACK");
       res.status(401).json({ error: "Refresh token is invalid or expired" });
       return;
@@ -225,7 +258,7 @@ router.post("/refresh", async (req, res) => {
     res.json({ accessToken, refreshToken, expiresIn: 900 });
   } catch (error) {
     if (client) await client.query("ROLLBACK").catch(() => undefined);
-    console.error("[auth/refresh] Session refresh failed:", error);
+    console.error("[auth/refresh] Session refresh failed");
     res.status(500).json({ error: "Session refresh failed" });
   } finally {
     client?.release();
@@ -256,7 +289,7 @@ router.post("/logout", async (req, res) => {
 
     res.json({ success: true });
   } catch (error) {
-    console.error("[auth/logout] Logout failed:", error);
+    console.error("[auth/logout] Logout failed");
     res.status(500).json({ error: "Logout failed" });
   }
 });
@@ -283,7 +316,7 @@ router.get("/me", requireAuth, async (_req, res) => {
 
     res.json({ user: result.rows[0] });
   } catch (error) {
-    console.error("[auth/me] User lookup failed:", error);
+    console.error("[auth/me] User lookup failed");
     res.status(500).json({ error: "Could not load user" });
   }
 });

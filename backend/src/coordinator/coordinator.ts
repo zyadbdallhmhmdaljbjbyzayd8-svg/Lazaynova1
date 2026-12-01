@@ -18,12 +18,16 @@ import { LocalGatewayDispatcher } from "./taskDispatcher.js";
 import { ResultValidator } from "./resultValidator.js";
 
 type KnowledgePort = {
-  search(query: string, limit?: number): Array<{
+  search(
+    userId: string,
+    query: string,
+    limit?: number
+  ): Promise<Array<{
     title: string;
     source: string;
     text: string;
     score: number;
-  }>;
+  }>>;
 };
 
 type AuditPort = {
@@ -82,11 +86,12 @@ export class Coordinator {
       engineId = route.engineId;
       intent = route.intent;
 
-      // Status endpoint validates/loads the configured V2 checkpoint.
+      // The gateway status is checked before selecting the configured model.
       const modelStatus = await this.gateway.getModelStatus();
       const model = this.selector.select(modelStatus);
 
-      const retrieved = this.knowledge.search(
+      const retrieved = await this.knowledge.search(
+        request.userId,
         analyzed.message,
         5
       );
