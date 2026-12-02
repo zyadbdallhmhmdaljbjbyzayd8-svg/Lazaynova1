@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-02T16:02:48.644218+00:00",
+  "timestamp_utc": "2026-12-02T16:56:26.711193+00:00",
   "gateway_script": "native_ai/runtime/local_gateway.py",
   "prompts_tested_count": 4,
   "note": "Records raw gateway execution output without fabricating quality scores; open-ended L3 generation remains PARTIAL on compact byte-level checkpoint.",
@@ -9,8 +9,8 @@
       "category": "arabic_store",
       "prompt": "كيف أنظم متجر ملابس جاهزة وأتابع المخزون؟",
       "returncode": 0,
-      "elapsed_sec": 42.245,
-      "raw_stdout": "(8.97s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'وايااللمالامرتاالامم'\n\n(6.91s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\nIt a a a a a r atin a a atin a s a a an'\n\n(5.32s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'a at in s a a ce ate a a atatin in a ire'\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v13_expanded.pt\",\n  \"sha256_actual\": \"393c0fb4baa8e25932e52f936573983930bd5be4529442ec804d08ea53bd4d92\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
+      "elapsed_sec": 36.349,
+      "raw_stdout": "(6.24s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'يايالالالالللاللاللا'\n\n(5.65s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\n\\n      -\\n  املوللململلافم'\n\n(3.86s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'المالامدن اللممدالال�'\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v14.pt\",\n  \"sha256_actual\": \"905e075d10992c09f742f20977a934a1dfff4351fbcfbad154329764574a7383\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
       "raw_stderr": "",
       "quality_assessment": "NOT_SCORED_BY_HEURISTIC_NEEDS_HUMAN_OR_BENCHMARK_REVIEW"
     },
@@ -19,8 +19,8 @@
       "category": "arabic_accounting",
       "prompt": "كيف أسجل دفعة جزئية على حساب عميل متأخر؟",
       "returncode": 0,
-      "elapsed_sec": 30.768,
-      "raw_stdout": "(5.99s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'تااماايااالر امايالا�'\n\n(6.27s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\nItin a s a a a al in an ce re  cin a at'\n\n(4.55s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'a a atin a  a a d a a a a ate is a a s a'\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v13_expanded.pt\",\n  \"sha256_actual\": \"393c0fb4baa8e25932e52f936573983930bd5be4529442ec804d08ea53bd4d92\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
+      "elapsed_sec": 27.457,
+      "raw_stdout": "(7.26s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'لاوالماالتتامالاودلل'\n\n(4.77s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\nI  مف م re لمليميدااماا�'\n\n(2.98s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'ايللايياماالامللاوام'\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v14.pt\",\n  \"sha256_actual\": \"905e075d10992c09f742f20977a934a1dfff4351fbcfbad154329764574a7383\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
       "raw_stderr": "",
       "quality_assessment": "NOT_SCORED_BY_HEURISTIC_NEEDS_HUMAN_OR_BENCHMARK_REVIEW"
     },
@@ -29,8 +29,8 @@
       "category": "english_tech",
       "prompt": "Explain how a REST API works in short:",
       "returncode": 0,
-      "elapsed_sec": 29.587,
-      "raw_stdout": "(6.23s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'لياواوااللالاماقاياف'\n\n(5.79s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\nIthe cire in at a aris a a in are a an '\n\n(4.13s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'a re a are a in a in in a a atin a e a a'\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v13_expanded.pt\",\n  \"sha256_actual\": \"393c0fb4baa8e25932e52f936573983930bd5be4529442ec804d08ea53bd4d92\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
+      "elapsed_sec": 23.31,
+      "raw_stdout": "(5.77s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'لالكلاللامالتارالالل'\n\n(0.69s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\n\\n    \\n.'\n\n(4.35s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'امااماللالاياير مالل�'\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v14.pt\",\n  \"sha256_actual\": \"905e075d10992c09f742f20977a934a1dfff4351fbcfbad154329764574a7383\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
       "raw_stderr": "",
       "quality_assessment": "NOT_SCORED_BY_HEURISTIC_NEEDS_HUMAN_OR_BENCHMARK_REVIEW"
     },
@@ -39,8 +39,8 @@
       "category": "python_code",
       "prompt": "def calc_total(price: float, qty: int) -> float:\n    ",
       "returncode": 0,
-      "elapsed_sec": 26.204,
-      "raw_stdout": "(4.82s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'يايااواياايامااااماو'\n\n(4.36s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\nI in d a re are id aton ate a a s ce an'\n\n(4.10s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'a itin a i a a ce a u a ore a a fa at a '\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v13_expanded.pt\",\n  \"sha256_actual\": \"393c0fb4baa8e25932e52f936573983930bd5be4529442ec804d08ea53bd4d92\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
+      "elapsed_sec": 24.75,
+      "raw_stdout": "(5.92s) Prompt: 'مرحبا بك في نظام لازينوفا'\n      Gen: 'لاتااللالمالايالييال'\n\n(1.49s) Prompt: 'Explain how a REST API works in short:'\n      Gen: '\\n       an   HT\\n sh'\n\n(4.91s) Prompt: 'def factorial(n):\\n    '\n      Gen: 'اليام تيالللالميتملا�'\n\n{\n  \"gateway_mode\": \"local_independent_only\",\n  \"external_commercial_api\": false,\n  \"engine\": \"L3\",\n  \"checkpoint\": \"native_ai/checkpoints/l3_checkpoint_v14.pt\",\n  \"sha256_actual\": \"905e075d10992c09f742f20977a934a1dfff4351fbcfbad154329764574a7383\",\n  \"sha256_verified\": true,\n  \"other_engines\": {\n    \"L4_reasoning\": \"under_development\",\n    \"L4_5_coding\": \"under_development\",\n    \"L5_agents\": \"under_development\",\n    \"L6_orchestrator\": \"under_development\"\n  },\n  \"cloud_continuous_hosting\": \"NOT TESTED / BLOCKED until verified free quota & load tests\"\n}\n",
       "raw_stderr": "",
       "quality_assessment": "NOT_SCORED_BY_HEURISTIC_NEEDS_HUMAN_OR_BENCHMARK_REVIEW"
     }

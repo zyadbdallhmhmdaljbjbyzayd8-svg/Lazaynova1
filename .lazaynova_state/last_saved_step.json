@@ -1,5 +1,5 @@
 {
-  "step": "full_local_session_snapshot",
-  "timestamp": "20261202T165346Z",
+  "step": "run_l3_fixed_eval_v14",
+  "timestamp": "20261202T165626Z",
   "status": "PASS"
 }
