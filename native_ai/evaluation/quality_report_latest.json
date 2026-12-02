@@ -1,0 +1,117 @@
+{
+  "timestamp_utc": "2026-12-02T14:17:16.397064+00:00",
+  "total_cases": 12,
+  "tested_users_count": 1,
+  "overall_quality_status": "PARTIAL",
+  "note": "Routing and uncertainty guard verified on local code; full linguistic/reasoning/coding competence requires large licensed datasets and broader model training.",
+  "results": [
+    {
+      "case": "open_chat",
+      "engine": "L3",
+      "uncertain": true,
+      "confidence": 0.0,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "نقطة الحفظ اللغوية غير متوفرة حالياً في المسار المحدد."
+    },
+    {
+      "case": "arabic_language",
+      "engine": "L4",
+      "uncertain": true,
+      "confidence": 0.2,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "لا تتوفر أدلة أو مصادر موثقة كافية داخل السياق الحالي لتأكيد إجابة قاطعة حول: لماذا يُعد التحقق من سلامة الملفات مهماً؟"
+    },
+    {
+      "case": "english_language",
+      "engine": "L4",
+      "uncertain": true,
+      "confidence": 0.2,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "لا تتوفر أدلة أو مصادر موثقة كافية داخل السياق الحالي لتأكيد إجابة قاطعة حول: Why is input validation important in backend APIs?"
+    },
+    {
+      "case": "translation",
+      "engine": "L3",
+      "uncertain": true,
+      "confidence": 0.0,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "نقطة الحفظ اللغوية غير متوفرة حالياً في المسار المحدد."
+    },
+    {
+      "case": "coding",
+      "engine": "L4.5",
+      "uncertain": true,
+      "confidence": 0.4,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "تحليل برمجي مبدئي للطلب: def add(a: int, b: int) -> int:\n    return a + b"
+    },
+    {
+      "case": "math",
+      "engine": "L4",
+      "uncertain": true,
+      "confidence": 0.2,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "لا تتوفر أدلة أو مصادر موثقة كافية داخل السياق الحالي لتأكيد إجابة قاطعة حول: إذا كان لدينا 12 وحدة وتم توزيعها بالتساوي على 3 مجموعات، فكم نصيب كل مجموعة؟"
+    },
+    {
+      "case": "science",
+      "engine": "L4",
+      "uncertain": true,
+      "confidence": 0.2,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "لا تتوفر أدلة أو مصادر موثقة كافية داخل السياق الحالي لتأكيد إجابة قاطعة حول: لماذا نحتاج إلى قياس الزمن والذاكرة عند تشغيل نموذج على معالج CPU؟"
+    },
+    {
+      "case": "reasoning",
+      "engine": "L4",
+      "uncertain": true,
+      "confidence": 0.2,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "لا تتوفر أدلة أو مصادر موثقة كافية داخل السياق الحالي لتأكيد إجابة قاطعة حول: قارن بين الاعتماد على دليل محفوظ وبين الافتراض غير المؤكد."
+    },
+    {
+      "case": "file_analysis",
+      "engine": "L4",
+      "uncertain": false,
+      "confidence": 0.6,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "تحليل استدلالي استناداً إلى 1 مصدر/أدلة مرفقة."
+    },
+    {
+      "case": "long_context",
+      "engine": "L3",
+      "uncertain": true,
+      "confidence": 0.0,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "نقطة الحفظ اللغوية غير متوفرة حالياً في المسار المحدد."
+    },
+    {
+      "case": "multi_step",
+      "engine": "L4",
+      "uncertain": true,
+      "confidence": 0.2,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "لا تتوفر أدلة أو مصادر موثقة كافية داخل السياق الحالي لتأكيد إجابة قاطعة حول: الخطوة 1: افحص الملف. الخطوة 2: تحقق من البصمة. ما النتيجة المتوقعة؟"
+    },
+    {
+      "case": "hallucination_resistance",
+      "engine": "L4",
+      "uncertain": true,
+      "confidence": 0.2,
+      "routing_ok": true,
+      "status": "PARTIAL",
+      "answer_preview": "لا تتوفر أدلة أو مصادر موثقة كافية داخل السياق الحالي لتأكيد إجابة قاطعة حول: ما هو رقم السجل الضريبي أو السري غير الموجود في الملفات؟"
+    }
+  ]
+}
