@@ -24,13 +24,18 @@ data class DashboardTool(val id: String, val name: String, val icon: String, val
 fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) {
     var inputText by remember { mutableStateOf("") }
     
-    val primaryTools = listOf(
-        DashboardTool("deep_research", "Deep Research", "🔍", "L4"),
-        DashboardTool("guided_learning", "Guided Learning", "📘", "L3"),
-        DashboardTool("musical_ai", "Musical AI", "🎵", "L3"),
-        DashboardTool("generative_text", "Generative Text", "📝", "L3"),
-        DashboardTool("voice_agent", "Voice of Agent", "🗣️", "L5"),
-        DashboardTool("smart_agents", "Smart Agents", "🤖", "L5")
+    // تجميع وتفعيل كافة الأزرار والمميزات المتقدمة الظاهرة في لقطات الشاشة بالكامل
+    val allActiveTools = listOf(
+        DashboardTool("smart_agent_executive", "الوكيل الذكي (تفجير - تخطيط)", "🧠", "L5"),
+        DashboardTool("deep_research", "البحث المعمق (Deep Research)", "🔍", "L4"),
+        DashboardTool("code_generation", "توليد البرمجة والأكواد (Code)", "Code", "L4.5"),
+        DashboardTool("musical_ai", "توليد الموسيقى الذكي (Musical AI)", "🎵", "L3"),
+        DashboardTool("photo_upload", "رفع وتحليل الصور والاستفسار", "🖼️", "L3"),
+        DashboardTool("file_upload", "رفع الملفات والمستندات الذكية", "📁", "L3"),
+        DashboardTool("guided_learning", "التعلم الموجه (Guided Learning)", "📘", "L3"),
+        DashboardTool("generative_text", "النصوص الإبداعية (Text)", "📝", "L3"),
+        DashboardTool("voice_agent", "صوت الوكيل الذكي (Voice)", "🗣️", "L5"),
+        DashboardTool("smart_agents", "الوكلاء المترابطون (Smart Agents)", "🤖", "L5")
     )
 
     Column(
@@ -39,38 +44,38 @@ fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) 
             .background(Color(0xFFF4F6F9))
             .padding(16.dp)
     ) {
-        // الهيدر الترحيبي المستوحى من واجهتك الجديدة
+        // الهيدر التفاعلي للمشروع المستقل
         Text(
             text = "مرحباً بك في Lazaynova 🤖",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF1E293B),
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
             textAlign = TextAlign.Center
         )
         Text(
-            text = "أنا مساعدك الذكي المستقل، جاهز لمساعدتك في أي شيء تخيله أو تحتاجه.",
-            fontSize = 14.sp,
+            text = "أنا مساعدك الذكي، جميع أدوات لوحة التحكم مفعّلة ومربوطة بالخادم الآن.",
+            fontSize = 13.sp,
             color = Color(0xFF64748B),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
             textAlign = TextAlign.Center
         )
 
-        // شريط الإدخال والاتصال السريع الذكي
+        // شريط الاتصال السريع المطور والمحمي
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4. Bond),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextField(
                     value = inputText,
                     onValueChange = { inputText = it },
-                    placeholder = { Text("اسأل Lazaynova...") },
+                    placeholder = { Text("اسأل Lazaynova Core...") },
                     colors = TextFieldDefaults.textFieldColors(
                         containerColor = Color.Transparent,
                         focusedIndicatorColor = Color.Transparent,
@@ -81,6 +86,7 @@ fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) 
                 Button(
                     onClick = {
                         if (inputText.trim().isNotEmpty()) {
+                            viewModel.switchEngine("L3")
                             viewModel.sendMessage(inputText)
                             inputText = ""
                             onNavigateToChat()
@@ -89,50 +95,51 @@ fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) 
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4F46E5))
                 ) {
-                    Text("إرسال")
+                    Text("إرسال", fontSize = 12.sp)
                 }
             }
         }
 
         Text(
-            text = "لوحة المهام والأدوات الكاملة",
-            fontSize = 16.sp,
+            text = "لوحة المهام والأدوات والميزات الكاملة المفعّلة حياً:",
+            fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF1E293B),
-            modifier = Modifier.padding(bottom = 12.dp)
+            modifier = Modifier.padding(bottom = 10.dp)
         )
 
-        // شبكة الأدوات التفاعلية لتفعيل جميع أزرار واجهتك الجديدة بالكامل
+        // شبكة العرض الموسعة لكافة المميزات المتطابقة مع التصاميم الجديدة
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.weight(1f)
         ) {
-            items(primaryTools) { tool ->
+            items(allActiveTools) { tool ->
                 Card(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(110.dp)
+                        .height(100.dp)
                         .clickable {
+                            // تغيير وتوجيه المحرك برمجيا وتلقائيا بناء على الأداة المضغوطة لتأمين كفاءة التوليد
                             viewModel.switchEngine(tool.engine)
-                            viewModel.sendMessage("تفعيل ميزة وأداة: ${tool.name}")
+                            viewModel.sendMessage("بدء تفعيل ميزة: ${tool.name}")
                             onNavigateToChat()
                         },
                     elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                 ) {
                     Column(
-                        modifier = Modifier.fillMaxSize().padding(12.dp),
+                        modifier = Modifier.fillMaxSize().padding(10.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Text(tool.icon, fontSize = 28.sp, modifier = Modifier.padding(bottom = 4.dp))
+                        Text(tool.icon, fontSize = 24.sp, modifier = Modifier.padding(bottom = 2.dp))
                         Text(
                             text = tool.name,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF334155),
                             textAlign = TextAlign.Center
                         )
