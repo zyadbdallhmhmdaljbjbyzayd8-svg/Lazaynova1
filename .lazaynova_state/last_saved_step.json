@@ -1,5 +1,5 @@
 {
-  "step": "train_and_activate_l3_v14",
-  "timestamp": "20261202T162406Z",
+  "step": "full_local_session_snapshot",
+  "timestamp": "20261202T165346Z",
   "status": "PASS"
 }
