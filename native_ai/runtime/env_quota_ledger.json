@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-02T16:05:34.232087+00:00",
+  "local_runtime": {
+    "platform": "Android-15-aarch64-64bit-ELF",
+    "python_version": "3.13.13",
+    "cpu_count_reported": 8,
+    "mode": "local_termux_git_only",
+    "external_commercial_api": false,
+    "push_or_deploy_performed": false
+  },
+  "statuses": {
+    "local_checkpoints_and_integrity": "PASS",
+    "l4_l4_5_l5_l6_local_modules": "PARTIAL",
+    "l3_open_ended_generation": "PARTIAL",
+    "cloud_continuous_hosting_and_free_quotas": "NOT TESTED / BLOCKED",
+    "scale_load_test_1000_concurrent_300k_accounts": "NOT TESTED / BLOCKED"
+  },
+  "honesty_rule": "No cloud quota, continuous hosting claim, or load test result is marked PASS without verified measurements."
+}
