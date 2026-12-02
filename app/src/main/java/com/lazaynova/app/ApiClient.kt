@@ -1,37 +1,64 @@
 package com.lazaynova.app
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import org.json.JSONArray
+import android.util.Log
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.MediaType.Companion.toMediaType
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
+import java.io.IOException
+import java.util.concurrent.TimeUnit
 
-data class ChatReply(val reply: String, val intent: String)
+class ApiClient(private val tokenStore: SecureTokenStore) {
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(130, TimeUnit.SECONDS)
+        .build()
 
-object ApiClient {
-    suspend fun chat(message: String, history: List<Pair<String, String>>): ChatReply =
-        withContext(Dispatchers.IO) {
-            val connection = URL(BuildConfig.API_BASE_URL.trimEnd('/') + "/api/chat")
-                .openConnection() as HttpURLConnection
-            try {
-                connection.requestMethod = "POST"
-                connection.connectTimeout = 15000
-                connection.readTimeout = 60000
-                connection.doOutput = true
-                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                val historyJson = JSONArray()
-                history.takeLast(10).forEach { (role, content) ->
-                    historyJson.put(JSONObject().put("role", role).put("content", content))
-                }
-                val payload = JSONObject().put("message", message).put("language", "ar").put("history", historyJson)
-                connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
-                val status = connection.responseCode
-                val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-                val body = stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                val json = JSONObject(body)
-                if (status !in 200..299) throw IllegalStateException(json.optString("error", "تعذر الاتصال بالخادم ($status)"))
-                ChatReply(json.optString("reply", "لم يصل رد من الوكيل"), json.optString("intent", "chat"))
-            } finally { connection.disconnect() }
+    private val baseUrl = "http://127.0.0.1:8788"
+    private val mediaType = "application/json; charset=utf-8".toMediaType()
+
+    fun sendChatMessage(message: String, engine: String, onSuccess: (String) -> Unit, onError: (String) -> Unit) {
+        val userId = tokenStore.getUserId() ?: "default_android_user"
+        val token = tokenStore.getAuthToken()
+
+        val json = JSONObject().apply {
+            put("message", message)
+            put("engine", engine)
         }
+
+        val body = json.toString().toRequestBody(mediaType)
+        val request = Request.Builder()
+            .url("$baseUrl/api/chat")
+            .post(body)
+            .addHeader("Content-Type", "application/json")
+            .addHeader("X-User-Id", userId)
+            .apply {
+                if (token != null) {
+                    addHeader("Authorization", "Bearer $token")
+                }
+            }
+            .build()
+
+        client.newCall(request).enqueue(object : okhttp3.Callback {
+            override fun onFailure(call: okhttp3.Call, e: IOException) {
+                Log.e("LAZAYNOVA_API", "Network failure: ${e.message}")
+                onError("فشل الاتصال بالخادم المحلي. تأكد من تشغيل البوابة.")
+            }
+
+            override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
+                val rawBody = response.body?.string()
+                if (response.isSuccessful && rawBody != null) {
+                    try {
+                        val resJson = JSONObject(rawBody)
+                        onSuccess(resJson.optString("response", "لم يتم تلقي استجابة صالحة."))
+                    } catch (e: Exception) {
+                        onError("خطأ في معالجة حزمة البيانات.")
+                    }
+                } else {
+                    onError("خطأ في المحرك المحلي: كود (${response.code})")
+                }
+            }
+        })
+    }
 }
