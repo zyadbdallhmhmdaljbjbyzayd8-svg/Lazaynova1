@@ -1,23 +1,52 @@
 from __future__ import annotations
 
-from native_ai.engines.base_engine import EngineRequest, EngineResponse
-from native_ai.engines.l3_language import L3LanguageEngine
-from native_ai.engines.l4_reasoning import L4ReasoningEngine
-from native_ai.engines.l45_coding import L45CodingEngine
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from native_ai.engines.l4_verifier import evaluate_claim
+
+ROOT = Path(".")
+CFG_PATH = ROOT / "native_ai/runtime/active_model_config.json"
 
 
-class L6Orchestrator:
-    """المنسّق الموحد لتوجيه الطلبات وتجميع النتائج دون الاعتماد على API تجاري."""
+def route_request(mode: str, claim: str = "", evidence_paths: list[str] | None = None) -> dict:
+    cfg = json.loads(CFG_PATH.read_text(encoding="utf-8")) if CFG_PATH.is_file() else {}
+    primary = cfg.get("active_primary_model", {})
+    other = cfg.get("other_engines_status", {})
 
-    def __init__(self, checkpoint_path: str = "native_ai/checkpoints/l3_checkpoint_v7.pt") -> None:
-        self.l3 = L3LanguageEngine(checkpoint_path)
-        self.l4 = L4ReasoningEngine()
-        self.l45 = L45CodingEngine()
+    if mode == "verify":
+        result = evaluate_claim(claim, evidence_paths or [])
+        return {
+            "orchestrator": "L6",
+            "routed_to": "L4_reasoning",
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "result": result,
+            "other_engines_status": other,
+        }
 
-    def route(self, req: EngineRequest) -> EngineResponse:
-        q = req.query.lower()
-        if req.task_type == "code" or any(k in q for k in ("def ", "class ", "python", "كود", "برمج", "bug", "خطأ")):
-            return self.l45.handle(req)
-        if req.task_type == "reasoning" or any(k in q for k in ("لماذا", "قارن", "تحقق", "why", "compare", "verify")):
-            return self.l4.handle(req)
-        return self.l3.handle(req)
+    return {
+        "orchestrator": "L6",
+        "routed_to": "L3_primary",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "active_checkpoint": primary.get("checkpoint", "missing"),
+        "generation_quality_note": "PARTIAL — compact byte-level L3 checkpoint; expand corpus/tokenizer for broader open-ended fluency.",
+        "other_engines_status": other,
+        "cloud_and_scale_status": "NOT TESTED / BLOCKED until verified free quota & real load tests",
+    }
+
+
+def main() -> None:
+    out = {
+        "l3_route": route_request("generate"),
+        "l4_route": route_request(
+            "verify",
+            claim="إعداد L3 النشط ومجموعة v13 متوفران محلياً.",
+            evidence_paths=["native_ai/runtime/active_model_config.json", "native_ai/datasets/v13_scale/l3_l4_expanded_v13.jsonl"],
+        ),
+    }
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
