@@ -8,6 +8,9 @@ import { getPool } from "./database.js";
 import { EngineManager } from "./engines/engineManager.js";
 import { AgentOrchestrator } from "./orchestrator/agentOrchestrator.js";
 import { CoordinatorService } from "./services/coordinatorService.js";
+import { getHealth, getReadiness } from "./health.js";
+import { getGatewayStatus, checkEngineHealth } from "./aiGateway.js";
+import { listModels } from "./modelRegistry.js";
 import {
   createConversation,
   listConversations,
@@ -413,6 +416,21 @@ app.delete("/api/knowledge/:id", requireAuth, async (req, res) => {
     console.error("Delete knowledge failed:", error);
     return res.status(500).json({ error: "Could not delete document" });
   }
+});
+
+
+// LAZAYNOVA Gateway & Health - Batch5 additive
+app.get("/api/gateway/status", (_req, res) => {
+  res.json(getGatewayStatus());
+});
+app.get("/api/models", (_req, res) => {
+  res.json(listModels());
+});
+app.get("/api/health/detailed", async (_req, res) => {
+  res.json(await getHealth());
+});
+app.get("/api/ready/detailed", async (_req, res) => {
+  res.json(await getReadiness());
 });
 
 app.listen(PORT, "0.0.0.0", () => {

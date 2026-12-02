@@ -1,0 +1,47 @@
+backend/src/auth.ts:2:import { OAuth2Client } from "google-auth-library";
+backend/src/auth.ts:3:import { SignJWT, jwtVerify } from "jose";
+backend/src/auth.ts:8:const googleClient = new OAuth2Client();
+backend/src/auth.ts:45:    `INSERT INTO refresh_sessions
+backend/src/auth.ts:54:    const header = req.headers.authorization;
+backend/src/auth.ts:65:    const verified = await jwtVerify(token, secret, {
+backend/src/auth.ts:81:router.post("/google", async (req, res) => {
+backend/src/auth.ts:100:    const ticket = await googleClient.verifyIdToken({
+backend/src/auth.ts:126:        (id, google_sub, email, display_name, avatar_url, created_at, updated_at)
+backend/src/auth.ts:128:       ON CONFLICT (google_sub)
+backend/src/auth.ts:145:    const refreshToken = createRefreshToken();
+backend/src/auth.ts:147:    await saveRefreshToken(client, user.id, refreshToken);
+backend/src/auth.ts:154:      refreshToken,
+backend/src/auth.ts:160:    console.error("[auth/google] Authentication failed:", error);
+backend/src/auth.ts:161:    res.status(500).json({ error: "Google authentication failed" });
+backend/src/auth.ts:167:router.post("/refresh", async (req, res) => {
+backend/src/auth.ts:175:  const oldToken = req.body?.refreshToken;
+backend/src/auth.ts:194:       FROM refresh_sessions rs
+backend/src/auth.ts:203:    const session = result.rows[0];
+backend/src/auth.ts:205:    if (!session) {
+backend/src/auth.ts:212:      "UPDATE refresh_sessions SET revoked_at = NOW() WHERE id = $1",
+backend/src/auth.ts:213:      [session.id]
+backend/src/auth.ts:216:    const refreshToken = createRefreshToken();
+backend/src/auth.ts:217:    await saveRefreshToken(client, session.user_id, refreshToken);
+backend/src/auth.ts:221:      session.user_id,
+backend/src/auth.ts:222:      session.email
+backend/src/auth.ts:225:    res.json({ accessToken, refreshToken, expiresIn: 900 });
+backend/src/auth.ts:228:    console.error("[auth/refresh] Session refresh failed:", error);
+backend/src/auth.ts:229:    res.status(500).json({ error: "Session refresh failed" });
+backend/src/auth.ts:237:  const refreshToken = req.body?.refreshToken;
+backend/src/auth.ts:244:  if (typeof refreshToken !== "string" || !refreshToken) {
+backend/src/auth.ts:251:      `UPDATE refresh_sessions
+backend/src/auth.ts:254:      [hashToken(refreshToken)]
+backend/src/auth.ts:259:    console.error("[auth/logout] Logout failed:", error);
+backend/src/auth.ts:286:    console.error("[auth/me] User lookup failed:", error);
+backend/src/database.ts:17:        ? { rejectUnauthorized: true }
+backend/src/knowledge-routes.ts:4:import { requireAuth } from "./auth.js";
+backend/src/migrate.ts:18:    ? { rejectUnauthorized: true }
+backend/src/migrate.ts:24:    join(process.cwd(), "migrations", "001_auth.sql"),
+backend/src/migrate.ts:29:  console.log("Database migration 001_auth completed.");
+backend/src/orchestrator/agentOrchestrator.ts:19:    // Retrieve documents belonging only to the authenticated user.
+backend/src/server-security.test.ts:15:  assert.match(content, /app\.use\("\/api\/auth", authLimiter, authRouter\);/);
+backend/src/server.ts:5:import authRouter, { requireAuth } from "./auth.js";
+backend/src/server.ts:81:const authLimiter = createRateLimiter({
+backend/src/server.ts:84:  keyPrefix: "auth"
+backend/src/server.ts:102:app.use("/api/auth", authLimiter, authRouter);
+backend/src/knowledgeConnector.test.ts:5:test("knowledge connector passes the authenticated user ID to storage", async () => {

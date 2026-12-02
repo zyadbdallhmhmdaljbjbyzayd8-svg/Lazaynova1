@@ -1,52 +1,145 @@
-"""Integrity checks for local model artifacts; invalid GGUF files are skipped."""
+"""LAZAYNOVA Model Registry, SHA-256 integrity, and tokenizer/checkpoint compatibility."""
+from __future__ import annotations
+
 import hashlib
 import json
-import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
 
-GGUF_MAGIC = b"GGUF"
-MIN_GGUF_SIZE = 1024
 
-def sha256_file(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+def compute_file_sha256(path: str | Path) -> str:
+    p = Path(path)
+    if not p.is_file():
+        raise FileNotFoundError(f"Artifact file not found: {p}")
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
-def inspect_gguf(path, expected_sha256=None):
-    result = {"path":str(path),"status":"UNVERIFIED","format":None,
-              "size_bytes":None,"sha256":None,"reason":None}
-    if not os.path.isfile(path):
-        result["reason"] = "FILE_NOT_FOUND"
-        return result
-    try:
-        size = os.path.getsize(path)
-        result["size_bytes"] = size
-        with open(path, "rb") as stream:
-            header = stream.read(64).lstrip().lower()
-        result["sha256"] = sha256_file(path)
-        if header.startswith((b"<!doctype", b"<html", b"<?xml")):
-            result.update(format="HTML_ERROR", reason="NON_MODEL_DOCUMENT")
-        elif size < MIN_GGUF_SIZE:
-            result.update(format="INVALID_SIZE", reason="FILE_TOO_SMALL")
-        elif header[:4] != GGUF_MAGIC:
-            result.update(format="INVALID_HEADER", reason="GGUF_MAGIC_MISMATCH")
-        elif expected_sha256 and result["sha256"].lower() != expected_sha256.lower():
-            result.update(format="GGUF", reason="SHA256_MISMATCH")
-        else:
-            result.update(status="VERIFIED_FORMAT", format="GGUF", reason=None)
-    except OSError as exc:
-        result["reason"] = type(exc).__name__
-    return result
 
-def valid_gguf(path, expected_sha256=None):
-    return inspect_gguf(path, expected_sha256)["status"] == "VERIFIED_FORMAT"
+@dataclass
+class DatasetRecord:
+    dataset_id: str
+    source: str
+    license: str
+    permitted_use: bool
+    deduplicated: bool = False
+    notes: str = ""
 
-def write_registry(path, entries):
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as stream:
-        json.dump(entries, stream, ensure_ascii=False, indent=2)
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(tmp, path)
+    def validate_governance(self) -> None:
+        if not self.dataset_id.strip() or not self.source.strip() or not self.license.strip():
+            raise ValueError("Dataset id, source, and license are required")
+        if not self.permitted_use:
+            raise PermissionError(f"Dataset '{self.dataset_id}' is not permitted for training")
+
+
+@dataclass
+class ModelEntry:
+    model_id: str
+    version: str
+    architecture: str
+    parameter_count: int | None
+    checkpoint_path: str | None = None
+    expected_sha256: str | None = None
+    vocab_size: int = 512
+    block_size: int = 128
+    training_method: str = "from_scratch_causal_lm"
+    memory_mb_estimate: int | None = None
+    known_limitations: list[str] = field(default_factory=list)
+    datasets: list[DatasetRecord] = field(default_factory=list)
+    evaluations: dict[str, Any] = field(default_factory=dict)
+
+
+class ModelRegistry:
+    def __init__(self) -> None:
+        self._models: dict[str, ModelEntry] = {}
+
+    def register(self, entry: ModelEntry) -> None:
+        for ds in entry.datasets:
+            ds.validate_governance()
+        self._models[entry.model_id] = entry
+
+    def get(self, model_id: str) -> ModelEntry:
+        if model_id not in self._models:
+            raise KeyError(f"Unknown model in registry: {model_id}")
+        return self._models[model_id]
+
+    def list_models(self) -> list[dict[str, Any]]:
+        return [
+            {
+                "model_id": m.model_id,
+                "version": m.version,
+                "architecture": m.architecture,
+                "parameter_count": m.parameter_count,
+                "vocab_size": m.vocab_size,
+                "block_size": m.block_size,
+                "checkpoint_path": m.checkpoint_path,
+                "expected_sha256": m.expected_sha256,
+                "datasets": [
+                    {
+                        "dataset_id": d.dataset_id,
+                        "source": d.source,
+                        "license": d.license,
+                        "permitted_use": d.permitted_use,
+                        "deduplicated": d.deduplicated,
+                    }
+                    for d in m.datasets
+                ],
+                "evaluations": m.evaluations,
+                "known_limitations": list(m.known_limitations),
+            }
+            for m in self._models.values()
+        ]
+
+    def verify_checkpoint_and_tokenizer(
+        self,
+        model_id: str,
+        tokenizer_vocab_size: int,
+        checkpoint_payload: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        entry = self.get(model_id)
+        if tokenizer_vocab_size <= 0:
+            raise ValueError("tokenizer_vocab_size must be positive")
+        if entry.vocab_size != tokenizer_vocab_size:
+            raise ValueError(
+                f"Tokenizer vocab_size ({tokenizer_vocab_size}) does not match "
+                f"registered model vocab_size ({entry.vocab_size})"
+            )
+
+        actual_sha256: str | None = None
+        if entry.checkpoint_path:
+            actual_sha256 = compute_file_sha256(entry.checkpoint_path)
+            if entry.expected_sha256 and actual_sha256 != entry.expected_sha256:
+                raise ValueError(
+                    f"SHA-256 mismatch for {model_id}: expected {entry.expected_sha256}, got {actual_sha256}"
+                )
+
+        if checkpoint_payload is not None:
+            ckpt_cfg = checkpoint_payload.get("config")
+            if isinstance(ckpt_cfg, dict):
+                ckpt_vocab = ckpt_cfg.get("vocab_size")
+                if isinstance(ckpt_vocab, int) and ckpt_vocab != tokenizer_vocab_size:
+                    raise ValueError(
+                        f"Checkpoint vocab_size ({ckpt_vocab}) != tokenizer vocab_size ({tokenizer_vocab_size})"
+                    )
+                ckpt_block = ckpt_cfg.get("block_size")
+                if isinstance(ckpt_block, int) and ckpt_block != entry.block_size:
+                    raise ValueError(
+                        f"Checkpoint block_size ({ckpt_block}) != model block_size ({entry.block_size})"
+                    )
+
+        return {
+            "model_id": entry.model_id,
+            "version": entry.version,
+            "vocab_size": tokenizer_vocab_size,
+            "block_size": entry.block_size,
+            "sha256": actual_sha256,
+            "compatible": True,
+        }
+
+    def export_json(self, out_path: str | Path) -> Path:
+        p = Path(out_path)
+        p.write_text(json.dumps(self.list_models(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return p

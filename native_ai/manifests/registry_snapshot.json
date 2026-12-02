@@ -1,0 +1,30 @@
+[
+  {
+    "model_id": "lz-chat-v1",
+    "version": "native-scratch-v4",
+    "architecture": "decoder_only_transformer",
+    "parameter_count": 339456,
+    "vocab_size": 260,
+    "block_size": 320,
+    "checkpoint_path": "native_ai/checkpoints/l3_checkpoint_v4.pt",
+    "expected_sha256": "5c7841907dd854629d1b5130e15e334a621a2c6e48e4666dce1545c55bcbfa1e",
+    "datasets": [
+      {
+        "dataset_id": "bc63bb49f0e0c9d2",
+        "source": "local_native_dataset",
+        "license": "internal-proprietary",
+        "permitted_use": true,
+        "deduplicated": true
+      }
+    ],
+    "evaluations": {
+      "best_validation_loss": 2.0366366947808086,
+      "inference_smoke_test": "passed_raw_generation_low_quality",
+      "production_readiness": false
+    },
+    "known_limitations": [
+      "Prototype scale (vocab_size=260, d_model=128, n_layers=2) trained on 160 records",
+      "Arabic UTF-8 multi-byte sequences and code generation are not production-ready"
+    ]
+  }
+]

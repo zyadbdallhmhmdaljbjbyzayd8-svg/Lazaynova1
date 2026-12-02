@@ -1,0 +1,5 @@
+./backend/node_modules/json-bigint/lib/parse.js:59:    redistribute.
+./backend/node_modules/json-bigint/lib/stringify.js:148:    redistribute.
+./backend/node_modules/typescript/lib/_tsc.js:104028:  bull: 8226,
+./backend/node_modules/typescript/lib/typescript.js:108821:  bull: 8226,
+./integrations/lazaynova-control-plane-review/src/lib/audit/auditReport.ts:234:  { area: "Docker (تطبيق)", exists: false, implemented: false, tested: false, prodReady: false, evidence: "docker-compose.yml فيه postgres/redis/minio فقط، بلا Dockerfile" },

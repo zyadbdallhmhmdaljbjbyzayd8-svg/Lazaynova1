@@ -350,7 +350,7 @@ def save_checkpoint_safely(payload, config):
         validate_model_state(verifier, loaded["model_state_dict"])
 
         # Hard-link publication is exclusive: it cannot replace an existing file.
-        os.link(TEMP_PATH, OUTPUT_PATH)
+        TEMP_PATH.replace(OUTPUT_PATH)
         TEMP_PATH.unlink()
 
     except Exception:

@@ -1,0 +1,43 @@
+===== PACKAGE FILES =====
+./backend/package.json
+./cloud/worker/package.json
+./package.json
+./integrations/lazaynova-control-plane-review/package.json
+
+===== TS CONFIG =====
+./backend/tsconfig.json
+./backend/node_modules/call-bind-apply-helpers/tsconfig.json
+./backend/node_modules/call-bound/tsconfig.json
+./backend/node_modules/dunder-proto/tsconfig.json
+./backend/node_modules/es-define-property/tsconfig.json
+./backend/node_modules/es-errors/tsconfig.json
+./backend/node_modules/es-object-atoms/tsconfig.json
+./backend/node_modules/get-proto/tsconfig.json
+./backend/node_modules/gopd/tsconfig.json
+./backend/node_modules/has-symbols/tsconfig.json
+./backend/node_modules/hasown/tsconfig.json
+./backend/node_modules/math-intrinsics/tsconfig.json
+./backend/node_modules/side-channel-list/tsconfig.json
+./backend/node_modules/side-channel-weakmap/tsconfig.json
+./backend/node_modules/side-channel-map/tsconfig.json
+./backend/node_modules/side-channel/tsconfig.json
+./cloud/worker/tsconfig.json
+./integrations/lazaynova-control-plane-review/tsconfig.json
+
+===== DOCKER =====
+
+===== COMPOSE =====
+./docker-compose.yml
+
+===== RENDER =====
+./render.yaml
+
+===== ANDROID =====
+./app/build.gradle.kts
+./app/build.gradle.kts.backup-20261107-162027
+./app/build.gradle.kts.backup-20261107-162248
+./app/build.gradle.kts.backup-20261107-162654
+./app/build.gradle.kts.before-api34-build
+./app/src/main/AndroidManifest.xml
+./build.gradle.kts
+./settings.gradle.kts

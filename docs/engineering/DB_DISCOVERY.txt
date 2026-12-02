@@ -1,0 +1,141 @@
+./backend/src/auth.ts:40:  client: import("pg").PoolClient,
+./backend/src/auth.ts:89:  let client: import("pg").PoolClient | undefined;
+./backend/src/auth.ts:182:  let client: import("pg").PoolClient | undefined;
+./backend/src/database.ts:1:import pg from "pg";
+./backend/src/database.ts:3:const { Pool } = pg;
+./backend/src/database.ts:4:let pool: pg.Pool | null = null;
+./backend/src/database.ts:6:export function getPool(): pg.Pool | null {
+./backend/src/migrate-user-data.ts:19:    CREATE TABLE IF NOT EXISTS schema_migrations (
+./backend/src/migrate-user-data.ts:27:    "SELECT version FROM schema_migrations WHERE version = $1",
+./backend/src/migrate-user-data.ts:32:    const migration = await readFile(
+./backend/src/migrate-user-data.ts:33:      new URL("../migrations/002_user_data.sql", import.meta.url),
+./backend/src/migrate-user-data.ts:37:    await client.query(migration);
+./backend/src/migrate-user-data.ts:39:      "INSERT INTO schema_migrations(version) VALUES ($1)",
+./backend/src/migrate-user-data.ts:50:  console.error("User data migration failed:", error);
+./backend/src/migrate.ts:2:import { Pool } from "pg";
+./backend/src/migrate.ts:23:  const migration = await readFile(
+./backend/src/migrate.ts:24:    join(process.cwd(), "migrations", "001_auth.sql"),
+./backend/src/migrate.ts:28:  await pool.query(migration);
+./backend/src/migrate.ts:29:  console.log("Database migration 001_auth completed.");
+./backend/src/migrate.ts:31:  console.error("Database migration failed:", error);
+./backend/node_modules/@types/http-errors/index.d.ts:60:        & Record<"UpgradeRequired" | "426", HttpErrorConstructor<426>>
+./backend/node_modules/@types/pg/index.d.ts:5:import pgTypes = require("pg-types");
+./backend/node_modules/@types/pg/index.d.ts:6:import { NoticeMessage } from "pg-protocol/dist/messages.js";
+./backend/node_modules/@types/pg/index.d.ts:24:    sslnegotiation?: "postgres" | "direct" | undefined;
+./backend/node_modules/@types/pg/index.d.ts:50:    // properties from module 'pg-pool'
+./backend/node_modules/@types/pg/index.d.ts:72:    getTypeParser: typeof pgTypes.getTypeParser;
+./backend/node_modules/@types/pg/index.d.ts:182: * {@link https://node-postgres.com/apis/pool}
+./backend/node_modules/@types/pg/index.d.ts:287:    setTypeParser: typeof pgTypes.setTypeParser;
+./backend/node_modules/@types/pg/index.d.ts:288:    getTypeParser: typeof pgTypes.getTypeParser;
+./backend/node_modules/@types/pg/index.d.ts:349:export const types: typeof pgTypes;
+./backend/node_modules/@types/pg/index.d.ts:357:export { DatabaseError } from "pg-protocol";
+./backend/node_modules/@types/node/http.d.ts:113:        upgrade?: string | undefined;
+./backend/node_modules/@types/node/http.d.ts:193:        upgrade?: string | undefined;
+./backend/node_modules/@types/node/http.d.ts:194:        "upgrade-insecure-requests"?: string | undefined;
+./backend/node_modules/@types/node/http.d.ts:493:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:519:        emit(event: "upgrade", req: InstanceType<Request>, socket: stream.Duplex, head: NonSharedBuffer): boolean;
+./backend/node_modules/@types/node/http.d.ts:535:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:553:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:574:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:595:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:1124:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:1148:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:1172:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:1196:            event: "upgrade",
+./backend/node_modules/@types/node/http.d.ts:1220:            event: "upgrade",
+./backend/node_modules/@types/node/https.d.ts:102:            event: "upgrade",
+./backend/node_modules/@types/node/https.d.ts:147:        emit(event: "upgrade", req: InstanceType<Request>, socket: Duplex, head: NonSharedBuffer): boolean;
+./backend/node_modules/@types/node/https.d.ts:184:            event: "upgrade",
+./backend/node_modules/@types/node/https.d.ts:223:            event: "upgrade",
+./backend/node_modules/@types/node/https.d.ts:262:            event: "upgrade",
+./backend/node_modules/@types/node/https.d.ts:301:            event: "upgrade",
+./backend/node_modules/@types/node/v8.d.ts:119:     * [`cppgc::HeapStatistics`](https://v8docs.nodesource.com/node-22.4/d7/d51/heap-statistics_8h_source.html)
+./backend/node_modules/@types/node/v8.d.ts:120:     * object. See the [V8 documentation](https://v8docs.nodesource.com/node-22.4/df/d2f/structcppgc_1_1_heap_statistics.html)
+./backend/node_modules/@types/node/zlib.d.ts:338:     * An upgrade of zlib from 1.2.8 to 1.2.11 changed behavior when `windowBits` is set to 8 for raw deflate streams. zlib would automatically set `windowBits` to 9 if was initially set to 8. Newer
+./backend/node_modules/@types/node/zlib.d.ts:340:     * so Node.js restored the original behavior of upgrading a value of 8 to 9,
+./backend/node_modules/https-proxy-agent/dist/index.d.ts:31: * `https:` requests have their socket connection upgraded to TLS once
+./backend/node_modules/pg-cloudflare/dist/index.d.ts:10:    private _upgrading;
+./backend/node_modules/pg-cloudflare/dist/index.d.ts:11:    private _upgraded;
+./backend/node_modules/pg-cloudflare/src/index.ts:11:  private _upgrading = false
+./backend/node_modules/pg-cloudflare/src/index.ts:12:  private _upgraded = false
+./backend/node_modules/pg-cloudflare/src/index.ts:136:    if (this._upgraded) {
+./backend/node_modules/pg-cloudflare/src/index.ts:137:      // Don't try to upgrade again.
+./backend/node_modules/pg-cloudflare/src/index.ts:143:    this._upgrading = true
+./backend/node_modules/pg-cloudflare/src/index.ts:155:        if (!this._upgrading) {
+./backend/node_modules/pg-cloudflare/src/index.ts:162:          this._upgrading = false
+./backend/node_modules/pg-cloudflare/src/index.ts:163:          this._upgraded = true
+./backend/node_modules/pg-protocol/src/testing/test-buffers.ts:1:// https://www.postgresql.org/docs/current/protocol-message-formats.html
+./backend/node_modules/pg-protocol/src/buffer-writer.ts:1://binary data writer tuned for encoding binary specific to the postgres binary protocol
+./backend/node_modules/pg-protocol/src/inbound-parser.test.ts:262:  // https://github.com/brianc/node-postgres/pull/2210#issuecomment-627626084
+./backend/node_modules/pg-protocol/src/inbound-parser.test.ts:270:  // https://github.com/brianc/node-postgres/pull/2210#issuecomment-627626084
+./backend/node_modules/pg-protocol/src/serializer.ts:109:  // optional map from JS value to postgres value per parameter
+./backend/node_modules/pg-connection-string/index.d.ts:1:import { ClientConfig } from 'pg'
+./backend/node_modules/pg-connection-string/index.d.ts:25:  sslnegotiation?: 'postgres' | 'direct'
+./backend/node_modules/typescript/lib/lib.dom.d.ts:8520:     * The **`upgrade()`** method of the elements in a Node subtree, even before they are connected to the main document.
+./backend/node_modules/typescript/lib/lib.dom.d.ts:8522:     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/CustomElementRegistry/upgrade)
+./backend/node_modules/typescript/lib/lib.dom.d.ts:8524:    upgrade(root: Node): void;
+./backend/node_modules/typescript/lib/lib.dom.d.ts:18327:     * The **`deleteIndex()`** method of the the connected database, used during a version upgrade.
+./backend/node_modules/typescript/lib/lib.dom.d.ts:18389:    "upgradeneeded": IDBVersionChangeEvent;
+./backend/node_modules/typescript/lib/lib.dom.d.ts:18400:    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBOpenDBRequest/upgradeneeded_event) */
+./backend/node_modules/typescript/lib/lib.dom.d.ts:18401:    onupgradeneeded: ((this: IDBOpenDBRequest, ev: IDBVersionChangeEvent) => any) | null;
+./backend/node_modules/typescript/lib/lib.dom.d.ts:18547: * The **`IDBVersionChangeEvent`** interface of the IndexedDB API indicates that the version of the database has changed, as the result of an IDBOpenDBRequest.upgradeneeded_event event handler function.
+./backend/node_modules/typescript/lib/lib.dom.d.ts:21430:     * The **`serviceWorker`** read-only property of the Navigator interface returns the ServiceWorkerContainer object for the associated document, which provides access to registration, removal, upgrade, and communication with the ServiceWorker.
+./backend/node_modules/typescript/lib/lib.webworker.d.ts:5258:     * The **`deleteIndex()`** method of the the connected database, used during a version upgrade.
+./backend/node_modules/typescript/lib/lib.webworker.d.ts:5320:    "upgradeneeded": IDBVersionChangeEvent;
+./backend/node_modules/typescript/lib/lib.webworker.d.ts:5331:    /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBOpenDBRequest/upgradeneeded_event) */
+./backend/node_modules/typescript/lib/lib.webworker.d.ts:5332:    onupgradeneeded: ((this: IDBOpenDBRequest, ev: IDBVersionChangeEvent) => any) | null;
+./backend/node_modules/typescript/lib/lib.webworker.d.ts:5478: * The **`IDBVersionChangeEvent`** interface of the IndexedDB API indicates that the version of the database has changed, as the result of an IDBOpenDBRequest.upgradeneeded_event event handler function.
+./backend/node_modules/typescript/lib/lib.webworker.d.ts:12198:     * The **`serviceWorker`** read-only property of the WorkerNavigator interface returns the ServiceWorkerContainer object for the associated document, which provides access to registration, removal, upgrade, and communication with the ServiceWorker.
+./backend/node_modules/undici-types/api.d.ts:10:  upgrade,
+./backend/node_modules/undici-types/api.d.ts:39:/** Upgrade to a different protocol. */
+./backend/node_modules/undici-types/api.d.ts:40:declare function upgrade(
+./backend/node_modules/undici-types/api.d.ts:42:  options?: { dispatcher?: Dispatcher } & Omit<Dispatcher.UpgradeOptions, 'origin' | 'path'>
+./backend/node_modules/undici-types/api.d.ts:43:): Promise<Dispatcher.UpgradeData>;
+./backend/node_modules/undici-types/dispatcher.d.ts:32:  /** Upgrade to a different protocol. */
+./backend/node_modules/undici-types/dispatcher.d.ts:33:  upgrade(options: Dispatcher.UpgradeOptions): Promise<Dispatcher.UpgradeData>;
+./backend/node_modules/undici-types/dispatcher.d.ts:34:  upgrade(options: Dispatcher.UpgradeOptions, callback: (err: Error | null, data: Dispatcher.UpgradeData) => void): void;
+./backend/node_modules/undici-types/dispatcher.d.ts:115:    /** Upgrade the request. Should be used to specify the kind of upgrade i.e. `'Websocket'`. Default: `method === 'CONNECT' || null`. */
+./backend/node_modules/undici-types/dispatcher.d.ts:116:    upgrade?: boolean | string | null;
+./backend/node_modules/undici-types/dispatcher.d.ts:164:  export interface UpgradeOptions {
+./backend/node_modules/undici-types/dispatcher.d.ts:206:  export interface UpgradeData {
+./backend/node_modules/undici-types/dispatcher.d.ts:223:    /** Invoked when request is upgraded either due to a `Upgrade` header or `CONNECT` method. */
+./backend/node_modules/undici-types/dispatcher.d.ts:224:    onUpgrade?(statusCode: number, headers: Buffer[] | string[] | null, socket: Duplex): void;
+./backend/node_modules/undici-types/index.d.ts:20:import { request, pipeline, stream, connect, upgrade } from './api'
+./backend/node_modules/undici-types/index.d.ts:36:export { Dispatcher, BalancedPool, Pool, Client, buildConnector, errors, Agent, request, stream, pipeline, connect, upgrade, setGlobalDispatcher, getGlobalDispatcher, setGlobalOrigin, getGlobalOrigin, interceptors, MockClient, MockPool, MockAgent, mockErrors, ProxyAgent, EnvHttpProxyAgent, RedirectHandler, DecoratorHandler, RetryHandler, RetryAgent }
+./backend/node_modules/undici-types/index.d.ts:57:  var upgrade: typeof import('./api').upgrade;
+./backend/node_modules/zod/v3/types.d.ts:553:     * upgrade if you are experiencing issues.
+./backend/node_modules/zod/src/v3/types.ts:2683:   * upgrade if you are experiencing issues.
+./backend/node_modules/zod/src/v4/classic/tests/to-json-schema.test.ts:2237:  const c = z.file().mime(["image/png", "image/jpg"]).min(1000).max(10000);
+./backend/node_modules/zod/src/v4/classic/tests/to-json-schema.test.ts:2252:          "contentMediaType": "image/jpg",
+./integrations/lazaynova-control-plane-review/src/db/index.ts:1:import { drizzle } from "drizzle-orm/node-postgres";
+./integrations/lazaynova-control-plane-review/src/db/index.ts:2:import { Pool } from "pg";
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:2:  pgTable,
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:12:} from "drizzle-orm/pg-core";
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:21:export const users = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:35:export const apiKeys = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:53:export const refreshTokens = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:70:export const datasets = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:88:export const models = pgTable("lz_models", {
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:107:export const checkpoints = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:119:    storage: text("storage").notNull().default("postgres"), // postgres | local | hf_hub
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:129:export const trainingRuns = pgTable("lz_training_runs", {
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:154:export const dispatchLogs = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:177:export const conversations = pgTable("lz_conversations", {
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:187:export const messages = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:204:export const usageDaily = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:221:export const l4Files = pgTable("lz_l4_files", {
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:234:export const l4Symbols = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:253:export const l4Runs = pgTable("lz_l4_runs", {
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:267:export const l5Runs = pgTable("lz_l5_runs", {
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:285:export const auditEvents = pgTable(
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:300:export const releaseChecks = pgTable("lz_release_checks", {
+./integrations/lazaynova-control-plane-review/src/db/schema.ts:313:export const repoFindings = pgTable("lz_repo_findings", {
+./integrations/lazaynova-control-plane-review/src/lib/audit/auditReport.ts:79:  { name: "codex/lazaynova-migration", sha: "4105c2d", date: "2026-11-03", ahead: 23, behind: 31, files: 0, note: "متقادم" },
+./integrations/lazaynova-control-plane-review/src/lib/audit/auditReport.ts:234:  { area: "Docker (تطبيق)", exists: false, implemented: false, tested: false, prodReady: false, evidence: "docker-compose.yml فيه postgres/redis/minio فقط، بلا Dockerfile" },
+./integrations/lazaynova-control-plane-review/src/lib/audit/auditReport.ts:339:  { phase: 2, title: "Authentication & User Isolation", goal: "إغلاق S1 نهائياً", files: "backend/src/knowledge.ts · knowledge-routes.ts · coordinator/knowledgeConnector.ts · userData.ts · migrations/003_*", tasks: ["حذف knowledge.json لصالح PostgreSQL", "تمرير userId إلزامياً في المنسّق", "حذف أو تركيب آمن لـ knowledge-routes.ts"], deps: "Phase 1", risks: "فقدان الفهرس الحالي — منخفض لأنه فارغ عملياً", tests: "اختبار عزل عبر مستخدمين (A يضيف/B يبحث → 0؛ B يحذف مستند A → 404)", gate: "اختبار العزل ناجح + مراجعة كود" },
+./integrations/lazaynova-control-plane-review/src/lib/audit/findings.ts:27:  { key: "branches_observed", value: "8 (main, fix/l3-dataset-preflight, render-deploy, android/chat-viewmodel, codex/lazaynova-migration, feat/intent-router-orchestrator, feat/internal-ai-gateway, feat/private-storage-jwt)" },
+./integrations/lazaynova-control-plane-review/src/lib/audit/findings.ts:250:      "Deploy the control plane + API routes to Vercel (capped training profile only). Keep the Express backend on the existing long-lived host; bridge with an internal URL, not a migration.",
+./integrations/lazaynova-control-plane-review/src/lib/l3/service.ts:229:    storage: "postgres",
+./integrations/lazaynova-control-plane-review/src/lib/l4/codeIntelligence.ts:63:  /\.(png|jpg|jpeg|gif|webp|ico|jar|zip|gz|pt|bin|safetensors|gguf|ckpt|sqlite3|db|lock)$/i,
+./integrations/lazaynova-control-plane-review/src/lib/release/score.ts:14:import type { PgTable } from "drizzle-orm/pg-core";
+./integrations/lazaynova-control-plane-review/src/lib/release/score.ts:279:      name: "Persistence via Drizzle schema + migrations pushed",

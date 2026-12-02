@@ -1,17 +1,74 @@
 {
-  "brand": "LAZAYNOVA",
-  "model_track": "LZ-Chat-v1",
-  "derivation_type": "QLoRA_Adapter_FineTuning",
-  "base_model": {
-    "identity": "Qwen/Qwen2.5-3B-Instruct",
-    "license": "Apache-2.0",
-    "trained_from_scratch": false
+  "model_id": "LAZAYNOVA-L3-native-v3",
+  "name": "LZ-Core Native Model",
+  "version": "v3",
+  "architecture": {
+    "family": "decoder-only-transformer",
+    "pre_ln": true,
+    "learned_positions": true,
+    "tied_embeddings": true,
+    "default_preset": "tiny",
+    "presets": {
+      "tiny": {
+        "vocab_size": 512,
+        "block_size": 128,
+        "n_layer": 4,
+        "n_head": 4,
+        "n_embd": 128
+      },
+      "small": {
+        "vocab_size": 512,
+        "block_size": 256,
+        "n_layer": 6,
+        "n_head": 6,
+        "n_embd": 384
+      },
+      "medium": {
+        "vocab_size": 512,
+        "block_size": 512,
+        "n_layer": 12,
+        "n_head": 12,
+        "n_embd": 768
+      },
+      "large": {
+        "vocab_size": 512,
+        "block_size": 1024,
+        "n_layer": 24,
+        "n_head": 16,
+        "n_embd": 1024
+      }
+    }
   },
-  "dataset": {
-    "path": "native_ai/datasets/sample_ar.jsonl",
-    "sha256": "b5ef70c1e55761de94a5d7b20f75339fe2a18ccbc0af4efb3c80547bd13433e1"
+  "dataset_provenance": {
+    "status": "pending_verified_corpus",
+    "sources": [],
+    "licenses_verified": false,
+    "deduplicated": false,
+    "splits": {
+      "train": null,
+      "val": null,
+      "test": null
+    }
   },
-  "training_status": "CONFIGURED_READY_FOR_GPU",
-  "checkpoint_verified": false,
-  "created_at": "2026-11-30T16:53:45.486752+00:00"
+  "training": {
+    "method": "from_scratch_causal_lm",
+    "metrics_recorded": false,
+    "benchmarks": {}
+  },
+  "checkpoint": {
+    "storage_policy": "external_or_env_path_not_committed_in_git",
+    "env_var": "LAZAYNOVA_CHECKPOINT_PATH",
+    "sha256": "5c7841907dd854629d1b5130e15e334a621a2c6e48e4666dce1545c55bcbfa1e",
+    "verified": true,
+    "resolved_path": "native_ai/checkpoints/l3_checkpoint_v4.pt"
+  },
+  "runtime_requirements": {
+    "min_python": "3.10+",
+    "termux_blas_threads_default": 1,
+    "heavy_presets_require_strong_host_or_override": true
+  },
+  "known_limitations": [
+    "No fabricated benchmark numbers or unverified weights are claimed as ready before real checkpoint + dataset evaluation.",
+    "Phone/Termux training is intended for tiny/validation runs; medium/large require dedicated compute."
+  ]
 }

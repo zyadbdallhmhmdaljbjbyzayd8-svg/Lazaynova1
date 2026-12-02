@@ -1,0 +1,40 @@
+name: LAZAYNOVA Cloud CI & Engine Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_suite:
+        description: "Run engine and gateway smoke checks"
+        required: false
+        default: "true"
+
+jobs:
+  verify-platform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyTorch CPU
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Run L6 Orchestrator & Gateway check
+        run: |
+          PYTHONPATH=. python - <<'PY'
+          from native_ai.gateway.internal_gateway import GatewaySession, InternalAIGateway
+
+          gw = InternalAIGateway()
+          s = GatewaySession(user_id="u_test", session_id="s_01", scopes=["read"])
+          r1 = gw.dispatch(s, "ما حالة التحقق من النماذج؟", task_type="reasoning")
+          r2 = gw.dispatch(s, "def sum_list(xs):\n    return sum(xs)", task_type="code")
+          print("L4:", r1.engine, r1.uncertain, r1.answer)
+          print("L4.5:", r2.engine, r2.uncertain, r2.answer)
+          assert r1.uncertain is True
+          PY

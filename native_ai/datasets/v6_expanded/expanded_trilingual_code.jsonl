@@ -1,0 +1,36 @@
+{"prompt": "ما هو نظام لازينوفا؟", "response": "نظام لازينوفا منصة برمجية وذكاء اصطناعي محلية لإدارة النماذج والأدوات والتطبيقات."}
+{"prompt": "كيف أبدأ تعلم البرمجة؟", "response": "ابدأ بفهم المتغيرات والشروط والحلقات والدوال، ثم طبّق مشاريع صغيرة يومياً."}
+{"prompt": "لماذا نحتاج إلى التحقق من سلامة الملفات؟", "response": "التحقق عبر SHA-256 يضمن عدم تلف نقاط الحفظ أو تعديلها قبل التحميل والتشغيل."}
+{"prompt": "ما الفرق بين التدريب والاستدلال في الذكاء الاصطناعي؟", "response": "التدريب يضبط أوزان النموذج على البيانات، بينما الاستدلال يستخدم النموذج لتوليد النتائج."}
+{"prompt": "اكتب نصيحة مختصرة لتنظيم المشاريع البرمجية.", "response": "افصل الإعدادات عن المنطق البرمجي، واكتب اختبارات واضحة، ووثّق خطوات التشغيل."}
+{"prompt": "ما فائدة التوثيق الجيد للكود؟", "response": "يسهّل الصيانة وفهم الواجهات وتقليل الأخطاء عند تطوير الميزات الجديدة."}
+{"prompt": "كيف أدير حسابات العملاء والديون بكفاءة؟", "response": "سجّل كل عملية بتاريخ واضح، وحدّد مواعيد السداد المتفق عليها، وتابع الأرصدة بانتظام."}
+{"prompt": "ما أهمية النسخ الاحتياطي للبيانات؟", "response": "يحمي السجلات والحسابات والملفات من الفقدان عند تعطل الجهاز أو حذف البيانات بالخطأ."}
+{"prompt": "كيف أختار اسم متغير واضح في الكود؟", "response": "اختر اسماً يصف وظيفة القيمة مباشرة وتجنب الرموز المبهمة أو المختصرات غير الواضحة."}
+{"prompt": "ما معنى إعادة الهيكلة (Refactoring) في البرمجة؟", "response": "تحسين بنية الكود وقابليته للقراءة والصيانة دون تغيير نتيجته الوظيفية."}
+{"prompt": "كيف أتعامل مع الأخطاء البرمجية بهدوء؟", "response": "اقرأ رسالة الخطأ من آخر سطر، وحدّد مكان العطل بدقة، ثم اختبر إصلاحاً واحداً في كل مرة."}
+{"prompt": "ما فائدة تقسيم الدوال الكبيرة إلى دوال صغيرة؟", "response": "يجعل كل جزء أسهل في الفهم والاختبار وإعادة الاستخدام في مواضع أخرى."}
+{"prompt": "What is a REST API?", "response": "A REST API is a web interface that uses standard HTTP methods like GET and POST to exchange JSON data."}
+{"prompt": "Why is version control important?", "response": "Version control tracks code changes, enables safe rollbacks, and supports clean collaboration."}
+{"prompt": "Explain what a database index does.", "response": "An index speeds up read queries by organizing lookup keys, at the cost of extra storage and write overhead."}
+{"prompt": "How can I write cleaner functions?", "response": "Keep each function focused on a single task, use clear names, and handle edge cases explicitly."}
+{"prompt": "What is unit testing?", "response": "Unit testing verifies small pieces of logic in isolation to catch regressions early."}
+{"prompt": "Summarize caching in one sentence.", "response": "Caching stores frequently accessed results in fast memory to reduce latency and repeated computation."}
+{"prompt": "What is an environment variable?", "response": "An environment variable stores configuration outside source code, such as paths, ports, or flags."}
+{"prompt": "How does pagination help APIs?", "response": "Pagination returns results in smaller pages using limit and offset or cursors to keep responses fast."}
+{"prompt": "Why validate user input on the server?", "response": "Server-side validation protects data integrity and security even if client checks are bypassed."}
+{"prompt": "What is idempotency in HTTP requests?", "response": "An operation is idempotent if repeating it produces the same state as executing it once."}
+{"prompt": "When should I use asynchronous code?", "response": "Use async patterns for I/O-bound tasks like network or disk waits so execution does not block."}
+{"prompt": "What is technical debt?", "response": "Technical debt is the extra rework caused by choosing a quick shortcut over a cleaner design."}
+{"prompt": "def add(a: int, b: int) -> int:\n    # return sum\n", "response": "    return a + b\n"}
+{"prompt": "def is_even(n: int) -> bool:\n    # check parity\n", "response": "    return n % 2 == 0\n"}
+{"prompt": "def clamp(val: float, lo: float, hi: float) -> float:\n    # bound value\n", "response": "    return max(lo, min(hi, val))\n"}
+{"prompt": "def greet_user(name: str) -> str:\n    # format greeting\n", "response": "    return f\"Hello, {name}!\"\n"}
+{"prompt": "def safe_div(a: float, b: float) -> float:\n    # divide safely\n", "response": "    return 0.0 if b == 0 else a / b\n"}
+{"prompt": "def unique_items(items: list) -> list:\n    # preserve order\n", "response": "    return list(dict.fromkeys(items))\n"}
+{"prompt": "def word_count(text: str) -> int:\n    # count words\n", "response": "    return len(text.split())\n"}
+{"prompt": "def is_non_empty(val: str | None) -> bool:\n    # check string\n", "response": "    return bool(val and val.strip())\n"}
+{"prompt": "const multiply = (x, y) => {\n  // return product\n", "response": "  return x * y;\n};\n"}
+{"prompt": "function firstItem(arr) {\n  // safe first element\n", "response": "  return Array.isArray(arr) && arr.length > 0 ? arr[0] : null;\n}\n"}
+{"prompt": "function formatCurrency(amount) {\n  // format number\n", "response": "  return Number(amount || 0).toFixed(2);\n}\n"}
+{"prompt": "const hasKey = (obj, key) => Boolean(obj && Object.prototype.hasOwnProperty.call(obj, key));\n", "response": "export default hasKey;\n"}
