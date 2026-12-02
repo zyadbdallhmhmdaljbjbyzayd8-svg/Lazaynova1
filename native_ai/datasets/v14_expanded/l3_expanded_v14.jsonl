@@ -1,0 +1,287 @@
+{"prompt": "كيف أرتّب أولويات يومي عندما تتزاحم المهام؟", "response": "ابدأ بالمهام الحرجة ذات الأثر المباشر أو الموعد القريب، وقسّم المهام الكبيرة إلى خطوات قصيرة قابلة للتنفيذ والاختبار.", "domain": "conversation"}
+{"prompt": "ما الفرق بين التخطيط السريع والارتجال في العمل؟", "response": "التخطيط السريع يحدد الهدف والخطوات والحدود قبل البدء، بينما الارتجال يستهلك الوقت والجهد عند ظهور العقبات.", "domain": "conversation"}
+{"prompt": "كيف أشرح مشكلة تقنية بوضوح لشخص غير متخصص؟", "response": "اذكر المشكلة العملية، وأثرها الحالي، والخطوة التالية المطلوبة بلغة مباشرة دون إغراق في المصطلحات.", "domain": "conversation"}
+{"prompt": "How should I structure a daily engineering checklist?", "response": "Keep each item concrete and verifiable, group related checks together, and record outcomes after each step.", "domain": "conversation"}
+{"prompt": "What makes a technical explanation easy to follow?", "response": "Lead with the direct answer, use clear steps or comparisons, and state assumptions and limits openly.", "domain": "conversation"}
+{"prompt": "كيف أتعامل مع صنف نفدت مقاساته الشائعة في المحل؟", "response": "سجّل العجز فوراً في قائمة إعادة الطلب، ووفّر بدائل قريبة للزبون بوضوح، وراجع وتيرة الطلب لتعديل حد إعادة الطلب.", "domain": "store_management"}
+{"prompt": "ما أفضل طريقة لتنظيم بضاعة المواسم والمناسبات؟", "response": "افصل الأصناف الموسمية بوضوح عن الدائمة، وجهّزها قبل الموسم بوقت كافٍ، واجردها بعد انتهاء الفترة لتحديد الفائض والعجز.", "domain": "store_management"}
+{"prompt": "كيف أضبط عملية استلام وتسليم فساتين الأعراس والكراسي والسماعات؟", "response": "وثّق حالة القطعة عند التسليم والموعد المتفق عليه للإرجاع، وافحصها عند الاستلام وسجّل أي صيانة أو تعديل مطلوب فوراً.", "domain": "store_management"}
+{"prompt": "كيف أتحقق من دقة جرد المخزون دون تعطيل البيع؟", "response": "نفّذ جرداً دورياً لمجموعات محددة من الأصناف أو الفئات بدلاً من إغلاق المتجر بالكامل، وقارن الفروقات وسجّل سببها.", "domain": "store_management"}
+{"prompt": "How can a retail shop prevent stockouts on fast-moving items?", "response": "Track daily sales velocity, set reorder thresholds before stock runs out, and review supplier lead times regularly.", "domain": "store_management"}
+{"prompt": "ما الخطوات العملية لتقليل الديون المتأخرة بأسلوب منظم؟", "response": "حدّد مواعيد استحقاق واضحة من البداية، وتواصل مبكراً قبل تأخر الموعد طويلاً، وسجّل أي اتفاق سداد جزئي بدقة.", "domain": "accounting_debt"}
+{"prompt": "لماذا يُنصح بتوثيق صور صفحات الدفاتر الورقية مع السجل الرقمي؟", "response": "تساعد الصور المرجعية على مطابقة الأرصدة القديمة عند المراجعة وتقليل الخلافات عند اختلاف الذاكرة أو تعدد العمليات.", "domain": "accounting_debt"}
+{"prompt": "كيف أفرّق بين إجمالي المبيعات الآجلة والسيولة المحصّلة فعلاً؟", "response": "افصل بين قيمة الفواتير الآجلة والمبالغ المستلمة نقداً أو تحويلات، واعتمد السيولة المحصّلة عند حساب القدرة على الدفع والطلب.", "domain": "accounting_debt"}
+{"prompt": "ما الذي يجب تسجيله عند استلام دفعة جزئية من حساب عميل؟", "response": "سجّل المبلغ المستلم، والتاريخ، والرصيد المتبقي الجديد، واسم أو مرجع العملية حتى يبقى كشف الحساب واضحاً وقابلاً للمراجعة.", "domain": "accounting_debt"}
+{"prompt": "How should partial payments be recorded on a customer balance?", "response": "Record the payment amount, date, payment method, and updated remaining balance while preserving the full payment history.", "domain": "accounting_debt"}
+{"prompt": "def apply_discount(price: float, discount_pct: float) -> float:", "response": "clamped = max(0.0, min(100.0, discount_pct))\n    return round(price * (1.0 - clamped / 100.0), 2)", "domain": "programming"}
+{"prompt": "def compute_installment(total: float, months: int) -> float:", "response": "if months <= 0:\n        raise ValueError(\"months must be positive\")\n    return round(total / months, 2)", "domain": "programming"}
+{"prompt": "def filter_overdue(records: list[dict], min_days: int) -> list[dict]:", "response": "return [r for r in records if int(r.get(\"days_overdue\", 0)) >= min_days]", "domain": "programming"}
+{"prompt": "function formatCurrency(amount, currency = 'YER') {", "response": "const val = Number(amount || 0).toFixed(2);\n  return `${val} ${currency}`;\n}", "domain": "programming"}
+{"prompt": "function sumAmounts(rows) {", "response": "if (!Array.isArray(rows)) return 0;\n  return rows.reduce((acc, item) => acc + Number(item?.amount || 0), 0);\n}", "domain": "programming"}
+{"prompt": "مرحبا بك في نظام لازينوفا", "response": "أهلاً بك في نظام لازينوفا، كيف أساعدك في إدارة المتجر أو البرمجة؟", "domain": "general"}
+{"prompt": "السلام عليكم", "response": "وعليكم السلام ورحمة الله وبركاته، أهلاً بك.", "domain": "general"}
+{"prompt": "من أنت؟", "response": "أنا محرك لازينوفا اللغوي L3 لمساعدتك في إدارة المتاجر والحسابات والبرمجة.", "domain": "general"}
+{"prompt": "كيف أبدأ يوم العمل في المحل؟", "response": "ابدأ بمراجعة المبيعات السابقة، وتفقد المخزون والمقاسات، ومتابعة مواعيد سداد العملاء.", "domain": "general"}
+{"prompt": "كيف أسجل دينا جديدا على عميل؟", "response": "سجّل اسم العميل، ورقم الهاتف، والقرية، والمبلغ، وتاريخ الاستحقاق، وصورة صفحة الدفتر.", "domain": "general"}
+{"prompt": "كيف أحسب المبلغ المتبقي بعد الدفعة؟", "response": "المبلغ المتبقي يساوي إجمالي الفاتورة مطروحاً منه إجمالي الدفعات المسددة.", "domain": "general"}
+{"prompt": "ما هي خطوات تجهيز طلب إيجار أعراس؟", "response": "تأكد من نظافة وجاهزية الفساتين أو الكراسي أو السماعات، وسجّل موعد التسليم والإرجاع.", "domain": "general"}
+{"prompt": "كيف أحمي بيانات مشروعي من الضياع؟", "response": "احفظ التعديلات بعد كل خطوة ناجحة عبر Git ولا تحذف نقاط الحفظ السابقة.", "domain": "general"}
+{"prompt": "Explain how a REST API works in short:", "response": "A REST API uses HTTP requests like GET and POST to exchange structured JSON data between client and server.", "domain": "general"}
+{"prompt": "def factorial(n):", "response": "return 1 if n <= 1 else n * factorial(n - 1)", "domain": "general"}
+{"prompt": "def sum_list(items):", "response": "return sum(items)", "domain": "general"}
+{"prompt": "def calc_discount(price, pct):", "response": "return round(price * (1 - pct / 100.0), 2)", "domain": "general"}
+{"prompt": "ما هي خدمات محلات أبو زايد الجبجبي؟", "response": "توفر محلات أبو زايد الجبجبي الملابس الجاهزة للرجال والنساء والأطفال، وفساتين الأعراس، والأحذية، ومستحضرات التجميل والإكسسوارات، إضافة إلى خدمات تأجير فساتين الأعراس والكراسي والسماعات في عتمة - بني بحر - لكمة أبو الجيش.", "domain": "general"}
+{"prompt": "كيف تتم إدارة حسابات العملاء والديون في المتجر؟", "response": "تُسجَّل كل عملية بيع أو سداد بتاريخ واضح ومبلغ دقيق مع تحديد مواعيد السداد المتفق عليها، ومراجعة الأرصدة المتأخرة دورياً وحفظ صور صفحات الدفاتر الورقية لتوثيق الحقوق وتفادي الخلافات.", "domain": "general"}
+{"prompt": "ما أفضل طريقة لمتابعة الديون عبر القرى والمناطق المختلفة؟", "response": "يُصنَّف العملاء حسب المنطقة والقرية والمحافظة مع تفعيل التذكير بالمواعيد والاتصال المباشر أو الرسائل عند الاستحقاق وتحديث الرصيد فور استلام أي دفعة.", "domain": "general"}
+{"prompt": "كيف أنظم المخزون والمقاسات في محل الملابس الجاهزة؟", "response": "أرتب الأصناف حسب الفئة والمقاس واللون والموسم، وأراجع حركة البيع والطلب اليومي لتعويض المقاسات الأكثر طلباً قبل نفادها.", "domain": "general"}
+{"prompt": "ما ضوابط تأجير الكراسي والسماعات وفساتين الأعراس؟", "response": "أتحقق من سلامة القطعة وجاهزيتها قبل التسليم، وأسجّل تاريخ الحجز وموعد الإرجاع والحالة عند الاستلام مع متابعة الصيانة وتفصيل أو تعديل الأغطية والإسفنج عند الحاجة.", "domain": "general"}
+{"prompt": "ما هو نظام لازينوفا LAZAYNOVA وما هدفه الأساسي؟", "response": "نظام لازينوفا منصة برمجية ونماذج ذكاء اصطناعي مستقلة تهدف إلى تنظيم المهام والنماذج والبيانات والاختبارات وإدارة العمليات البرمجية دون الاعتماد على واجهات تجارية خارجية.", "domain": "general"}
+{"prompt": "لماذا نستخدم التحقق عبر SHA-256 لنقاط حفظ النماذج؟", "response": "يساعد التحقق عبر SHA-256 على التأكد من سلامة ملفات الأوزان ونقاط الحفظ وعدم تلفها أو تغيرها قبل تحميلها في بيئة التدريب أو الاستدلال.", "domain": "general"}
+{"prompt": "ما الفرق بين حفظ الكود والبيانات والأوزان في GitHub؟", "response": "تُحفظ الأكواد والإعدادات في مستودع المشروع الأساسي، وتُنظّم البيانات ومواثيقها في مستودع البيانات، بينما تُدار الأوزان والملفات الكبيرة وفق حدود التخزين المجانية وملفات Manifest وSHA-256 دون إثقال الهاتف.", "domain": "general"}
+{"prompt": "كيف يعمل تطبيق زايد برو Zayed-Pro في إدارة الديون؟", "response": "يساعد تطبيق زايد برو على تسجيل حسابات العملاء والديون والدفعات، وتصفية الحسابات حسب الموقع، وحفظ صور الدفاتر، ومتابعة المواعيد والنسخ الاحتياطي للبيانات.", "domain": "general"}
+{"prompt": "كيف أتعامل مع الأخطاء البرمجية أثناء التطوير في Termux أو GitHub؟", "response": "أفحص رسالة الخطأ بدقة، وأتحقق من المسارات والاعتماديات، وأختبر التعديل على خطوة صغيرة واضحة، وأحفظ التقدم بعد كل خطوة ناجحة دون حذف الملفات أو نقاط الحفظ السابقة.", "domain": "general"}
+{"prompt": "What does LAZAYNOVA AI focus on?", "response": "LAZAYNOVA AI focuses on independent local and project-owned AI engines, transparent checkpoints, SHA-256 integrity checks, and reproducible workflows within free tiers.", "domain": "general"}
+{"prompt": "How should retail credit and ledger balances be tracked?", "response": "Record every credit sale and payment with timestamps, due dates, location tags, and ledger photo references so balances stay accurate and auditable.", "domain": "general"}
+{"prompt": "Why separate code, datasets, and model weights?", "response": "Separating code, datasets, and model checkpoints keeps repositories clean, respects storage quotas, and makes versioning and verification clearer.", "domain": "general"}
+{"prompt": "def calc_due(amount: float, paid: float) -> float:", "response": "return max(0.0, round(amount - paid, 2))", "domain": "general"}
+{"prompt": "def format_balance_msg(customer: str, balance: float) -> str:", "response": "return f\"العميل: {customer} | الرصيد المتبقي: {balance}\"", "domain": "general"}
+{"prompt": "function remainingDebt(total, paid) {", "response": "return Math.max(0, Number(total || 0) - Number(paid || 0));\n}", "domain": "general"}
+{"prompt": "ما هو نظام لازينوفا؟", "response": "نظام لازينوفا يعني تنظيم المهام والنماذج والاختبارات والملفات في بيئة عمل واضحة.", "domain": "general"}
+{"prompt": "def remaining_balance(total: float, paid: float) -> float:", "response": "return max(0.0, total - paid)", "domain": "general"}
+{"prompt": "How should I approach REST APIs?", "response": "For REST APIs, prioritize using clear HTTP endpoints and JSON payloads to exchange data reliably.", "domain": "general"}
+{"prompt": "ما هو النسخ الاحتياطي؟", "response": "النسخ الاحتياطي يعني حفظ نسخ محدثة من البيانات والإعدادات لتفادي فقدان العمل عند الأعطال.", "domain": "general"}
+{"prompt": "ما هو إيجار المستلزمات والمناسبات؟", "response": "إيجار المستلزمات والمناسبات يعني تنظيم مواعيد التسليم والاستلام وفحص الجاهزية قبل كل حجز.", "domain": "general"}
+{"prompt": "function calcBalance(total, paid) {", "response": "return Math.max(0, Number(total || 0) - Number(paid || 0));\n}", "domain": "general"}
+{"prompt": "How should I approach input validation?", "response": "For input validation, prioritize checking types, bounds, and required fields before processing data.", "domain": "general"}
+{"prompt": "def is_overdue(days_late: int, grace_days: int = 7) -> bool:", "response": "return days_late > grace_days", "domain": "general"}
+{"prompt": "ما هو متابعة أرصدة العملاء؟", "response": "متابعة أرصدة العملاء يعني توثيق الدفعات والمواعيد المتفق عليها وحفظ صور الدفاتر لتفادي النزاعات.", "domain": "general"}
+{"prompt": "ما هو إدارة متجر الملابس الجاهزة؟", "response": "إدارة متجر الملابس الجاهزة يعني متابعة المخزون والمقاسات والفئات وتنظيم الفواتير والمبيعات اليومية.", "domain": "general"}
+{"prompt": "def add_nums(a: int, b: int) -> int:", "response": "return a + b", "domain": "general"}
+{"prompt": "How should I approach retail ledger tracking?", "response": "For retail ledger tracking, prioritize recording customer balances, due dates, and payments with clear audit trails.", "domain": "general"}
+{"prompt": "How should I approach Git version control?", "response": "For Git version control, prioritize tracking commits, branches, and rollbacks with clear history.", "domain": "general"}
+{"prompt": "ما هو إدارة الحسابات والديون؟", "response": "إدارة الحسابات والديون يعني تسجيل الأرصدة والمواعيد بدقة ومراجعة المتأخرات بانتظام.", "domain": "general"}
+{"prompt": "function addValues(a, b) {", "response": "return a + b;\n}", "domain": "general"}
+{"prompt": "ما هو نظام لازينوفا؟", "response": "نظام لازينوفا منصة برمجية وذكاء اصطناعي محلية لإدارة النماذج والأدوات والتطبيقات.", "domain": "general"}
+{"prompt": "كيف أبدأ تعلم البرمجة؟", "response": "ابدأ بفهم المتغيرات والشروط والحلقات والدوال، ثم طبّق مشاريع صغيرة يومياً.", "domain": "general"}
+{"prompt": "لماذا نحتاج إلى التحقق من سلامة الملفات؟", "response": "التحقق عبر SHA-256 يضمن عدم تلف نقاط الحفظ أو تعديلها قبل التحميل والتشغيل.", "domain": "general"}
+{"prompt": "ما الفرق بين التدريب والاستدلال في الذكاء الاصطناعي؟", "response": "التدريب يضبط أوزان النموذج على البيانات، بينما الاستدلال يستخدم النموذج لتوليد النتائج.", "domain": "general"}
+{"prompt": "اكتب نصيحة مختصرة لتنظيم المشاريع البرمجية.", "response": "افصل الإعدادات عن المنطق البرمجي، واكتب اختبارات واضحة، ووثّق خطوات التشغيل.", "domain": "general"}
+{"prompt": "ما فائدة التوثيق الجيد للكود؟", "response": "يسهّل الصيانة وفهم الواجهات وتقليل الأخطاء عند تطوير الميزات الجديدة.", "domain": "general"}
+{"prompt": "كيف أدير حسابات العملاء والديون بكفاءة؟", "response": "سجّل كل عملية بتاريخ واضح، وحدّد مواعيد السداد المتفق عليها، وتابع الأرصدة بانتظام.", "domain": "general"}
+{"prompt": "ما أهمية النسخ الاحتياطي للبيانات؟", "response": "يحمي السجلات والحسابات والملفات من الفقدان عند تعطل الجهاز أو حذف البيانات بالخطأ.", "domain": "general"}
+{"prompt": "كيف أختار اسم متغير واضح في الكود؟", "response": "اختر اسماً يصف وظيفة القيمة مباشرة وتجنب الرموز المبهمة أو المختصرات غير الواضحة.", "domain": "general"}
+{"prompt": "ما معنى إعادة الهيكلة (Refactoring) في البرمجة؟", "response": "تحسين بنية الكود وقابليته للقراءة والصيانة دون تغيير نتيجته الوظيفية.", "domain": "general"}
+{"prompt": "كيف أتعامل مع الأخطاء البرمجية بهدوء؟", "response": "اقرأ رسالة الخطأ من آخر سطر، وحدّد مكان العطل بدقة، ثم اختبر إصلاحاً واحداً في كل مرة.", "domain": "general"}
+{"prompt": "ما فائدة تقسيم الدوال الكبيرة إلى دوال صغيرة؟", "response": "يجعل كل جزء أسهل في الفهم والاختبار وإعادة الاستخدام في مواضع أخرى.", "domain": "general"}
+{"prompt": "What is a REST API?", "response": "A REST API is a web interface that uses standard HTTP methods like GET and POST to exchange JSON data.", "domain": "general"}
+{"prompt": "Why is version control important?", "response": "Version control tracks code changes, enables safe rollbacks, and supports clean collaboration.", "domain": "general"}
+{"prompt": "Explain what a database index does.", "response": "An index speeds up read queries by organizing lookup keys, at the cost of extra storage and write overhead.", "domain": "general"}
+{"prompt": "How can I write cleaner functions?", "response": "Keep each function focused on a single task, use clear names, and handle edge cases explicitly.", "domain": "general"}
+{"prompt": "What is unit testing?", "response": "Unit testing verifies small pieces of logic in isolation to catch regressions early.", "domain": "general"}
+{"prompt": "Summarize caching in one sentence.", "response": "Caching stores frequently accessed results in fast memory to reduce latency and repeated computation.", "domain": "general"}
+{"prompt": "What is an environment variable?", "response": "An environment variable stores configuration outside source code, such as paths, ports, or flags.", "domain": "general"}
+{"prompt": "How does pagination help APIs?", "response": "Pagination returns results in smaller pages using limit and offset or cursors to keep responses fast.", "domain": "general"}
+{"prompt": "Why validate user input on the server?", "response": "Server-side validation protects data integrity and security even if client checks are bypassed.", "domain": "general"}
+{"prompt": "What is idempotency in HTTP requests?", "response": "An operation is idempotent if repeating it produces the same state as executing it once.", "domain": "general"}
+{"prompt": "When should I use asynchronous code?", "response": "Use async patterns for I/O-bound tasks like network or disk waits so execution does not block.", "domain": "general"}
+{"prompt": "What is technical debt?", "response": "Technical debt is the extra rework caused by choosing a quick shortcut over a cleaner design.", "domain": "general"}
+{"prompt": "def add(a: int, b: int) -> int:\n    # return sum", "response": "return a + b", "domain": "general"}
+{"prompt": "def is_even(n: int) -> bool:\n    # check parity", "response": "return n % 2 == 0", "domain": "general"}
+{"prompt": "def clamp(val: float, lo: float, hi: float) -> float:\n    # bound value", "response": "return max(lo, min(hi, val))", "domain": "general"}
+{"prompt": "def greet_user(name: str) -> str:\n    # format greeting", "response": "return f\"Hello, {name}!\"", "domain": "general"}
+{"prompt": "def safe_div(a: float, b: float) -> float:\n    # divide safely", "response": "return 0.0 if b == 0 else a / b", "domain": "general"}
+{"prompt": "def unique_items(items: list) -> list:\n    # preserve order", "response": "return list(dict.fromkeys(items))", "domain": "general"}
+{"prompt": "def word_count(text: str) -> int:\n    # count words", "response": "return len(text.split())", "domain": "general"}
+{"prompt": "def is_non_empty(val: str | None) -> bool:\n    # check string", "response": "return bool(val and val.strip())", "domain": "general"}
+{"prompt": "const multiply = (x, y) => {\n  // return product", "response": "return x * y;\n};", "domain": "general"}
+{"prompt": "function firstItem(arr) {\n  // safe first element", "response": "return Array.isArray(arr) && arr.length > 0 ? arr[0] : null;\n}", "domain": "general"}
+{"prompt": "function formatCurrency(amount) {\n  // format number", "response": "return Number(amount || 0).toFixed(2);\n}", "domain": "general"}
+{"prompt": "const hasKey = (obj, key) => Boolean(obj && Object.prototype.hasOwnProperty.call(obj, key));", "response": "export default hasKey;", "domain": "general"}
+{"prompt": "ما المقصود بالبرمجة كائنية التوجه؟", "response": "أسلوب برمجي ينظم البرنامج حول كائنات تجمع البيانات والوظائف التي تتعامل معها.", "domain": "general"}
+{"prompt": "متى يكون استخدام الدوال مفيداً؟", "response": "عندما تتكرر مهمة أو نريد تقسيم البرنامج إلى أجزاء صغيرة يسهل اختبارها وصيانتها.", "domain": "general"}
+{"prompt": "ما الفرق بين القائمة والصف في Python؟", "response": "القائمة قابلة للتعديل، بينما الصف غير قابل للتعديل بعد إنشائه.", "domain": "general"}
+{"prompt": "لماذا نستخدم معالجة الاستثناءات؟", "response": "للتعامل مع الأخطاء المتوقعة دون إنهاء البرنامج بصورة مفاجئة.", "domain": "general"}
+{"prompt": "ما وظيفة حلقة for؟", "response": "تكرار تنفيذ مجموعة تعليمات على عناصر متتابعة مثل عناصر قائمة أو نطاق أرقام.", "domain": "general"}
+{"prompt": "كيف تعمل حلقة while؟", "response": "تكرر تنفيذ التعليمات ما دام الشرط المحدد صحيحاً.", "domain": "general"}
+{"prompt": "ما معنى المتغير المحلي؟", "response": "متغير يُعرّف داخل دالة ويكون نطاق استخدامه مرتبطاً بتلك الدالة.", "domain": "general"}
+{"prompt": "ما فائدة التعليقات في الكود؟", "response": "تشرح الأجزاء المهمة من البرنامج وتساعد المطورين على فهم القرارات البرمجية.", "domain": "general"}
+{"prompt": "ما المقصود بالبرمجة غير المتزامنة؟", "response": "تنظيم العمليات بحيث يمكن انتظار المهام البطيئة دون حجب تنفيذ أعمال أخرى.", "domain": "general"}
+{"prompt": "لماذا يجب التحقق من مدخلات المستخدم؟", "response": "لمنع البيانات غير الصحيحة وتقليل الأخطاء والثغرات الناتجة عن المدخلات غير الموثوقة.", "domain": "general"}
+{"prompt": "ما الفرق بين المترجم والمفسر؟", "response": "المترجم يحول البرنامج إلى صيغة تنفيذية قبل التشغيل غالباً، أما المفسر فينفذ التعليمات عبر بيئة تفسير.", "domain": "general"}
+{"prompt": "ما هي البنية الشجرية للبيانات؟", "response": "هي بنية تتكون من عقد مترابطة بعلاقات أب وأبناء، وتناسب تمثيل البيانات الهرمية.", "domain": "general"}
+{"prompt": "متى نستخدم القاموس في Python؟", "response": "عندما نحتاج إلى تخزين قيم مرتبطة بمفاتيح فريدة للوصول السريع إليها.", "domain": "general"}
+{"prompt": "ما المقصود بالاستدعاء الذاتي؟", "response": "أن تستدعي الدالة نفسها لحل مشكلة إلى أن تصل إلى حالة توقف محددة.", "domain": "general"}
+{"prompt": "كيف نختبر دالة صغيرة؟", "response": "نمرر إليها مدخلات معروفة ونقارن النتائج الفعلية بالنتائج المتوقعة.", "domain": "general"}
+{"prompt": "ما وظيفة نظام التشغيل؟", "response": "يدير موارد الجهاز ويوفر خدمات لتشغيل التطبيقات والتعامل مع الملفات والأجهزة.", "domain": "general"}
+{"prompt": "ما الفرق بين الذاكرة المؤقتة RAM وذاكرة ROM؟", "response": "RAM تستخدم أثناء تشغيل البرامج وتفقد محتواها عادة عند انقطاع الطاقة، أما ROM فتحتفظ بمحتوى ثابت أو شبه ثابت.", "domain": "general"}
+{"prompt": "كيف ينتقل الملف عبر الشبكة؟", "response": "يقسم إلى وحدات بيانات تُرسل عبر بروتوكولات الشبكة ثم يعاد تجميعها عند الطرف المستلم.", "domain": "general"}
+{"prompt": "ما المقصود بعنوان IP؟", "response": "عنوان منطقي يُستخدم لتحديد واجهة جهاز على شبكة تعتمد بروتوكول الإنترنت.", "domain": "general"}
+{"prompt": "لماذا نستخدم DNS؟", "response": "لتحويل أسماء النطاقات المقروءة مثل example.com إلى عناوين IP.", "domain": "general"}
+{"prompt": "ما فائدة نظام الملفات؟", "response": "ينظم تخزين الملفات والمجلدات وطرق الوصول إليها وإدارتها.", "domain": "general"}
+{"prompt": "ما الفرق بين العملية والخيط البرمجي؟", "response": "العملية برنامج قيد التنفيذ بموارده الخاصة، والخيط مسار تنفيذ داخل عملية.", "domain": "general"}
+{"prompt": "ما المقصود بالتخزين المؤقت؟", "response": "الاحتفاظ المؤقت بالبيانات كثيرة الاستخدام لتقليل زمن الوصول وتحسين الأداء.", "domain": "general"}
+{"prompt": "كيف يعمل المعالج المركزي بصورة عامة؟", "response": "يجلب التعليمات ويفك ترميزها وينفذ العمليات الحسابية والمنطقية وينظم تدفق التنفيذ.", "domain": "general"}
+{"prompt": "ما معنى ضغط البيانات؟", "response": "تمثيل البيانات بعدد أقل من البتات لتقليل مساحة التخزين أو حجم النقل.", "domain": "general"}
+{"prompt": "ما الفرق بين الذكاء الاصطناعي والتعلم الآلي؟", "response": "الذكاء الاصطناعي مجال واسع، والتعلم الآلي أحد فروعه التي تستخلص الأنماط من البيانات.", "domain": "general"}
+{"prompt": "ما المقصود ببيانات التدريب؟", "response": "أمثلة يستخدمها النموذج لتعديل أوزانه وتعلم العلاقات والأنماط.", "domain": "general"}
+{"prompt": "ما هي بيانات التقييم؟", "response": "بيانات منفصلة تُستخدم لقياس أداء النموذج على أمثلة لم يتدرب عليها.", "domain": "general"}
+{"prompt": "لماذا نقسم البيانات إلى تدريب واختبار؟", "response": "لقياس قدرة النموذج على التعميم بدلاً من الاكتفاء بحفظ أمثلة التدريب.", "domain": "general"}
+{"prompt": "ما معنى فرط التخصيص؟", "response": "أن يتعلم النموذج تفاصيل بيانات التدريب بدرجة تجعله ضعيف الأداء على أمثلة جديدة.", "domain": "general"}
+{"prompt": "ما وظيفة معدل التعلم؟", "response": "يحدد حجم التغيير الذي يطبقه المحسن على أوزان النموذج في كل خطوة تدريب.", "domain": "general"}
+{"prompt": "ما فائدة تقليم التدرجات؟", "response": "يحد من كبر التدرجات ويساعد على استقرار التدريب عند حدوث انفجارات في قيمها.", "domain": "general"}
+{"prompt": "ما المقصود بالنموذج اللغوي؟", "response": "نموذج يتعلم أنماط اللغة ويستخدم سياق الرموز السابقة لتوقع الرموز التالية.", "domain": "general"}
+{"prompt": "لماذا تحتاج النماذج إلى Tokenizer؟", "response": "لتحويل النص إلى رموز رقمية يمكن للنموذج معالجتها.", "domain": "general"}
+{"prompt": "ما فائدة آلية الانتباه؟", "response": "تساعد النموذج على إعطاء أوزان مختلفة لأجزاء السياق عند معالجة كل موضع.", "domain": "general"}
+{"prompt": "ما المقصود بالاستدلال في الذكاء الاصطناعي؟", "response": "استخدام نموذج مدرب لإنتاج تنبؤ أو إجابة انطلاقاً من مدخل جديد.", "domain": "general"}
+{"prompt": "هل انخفاض خسارة التدريب يثبت جودة النموذج؟", "response": "لا، يجب أيضاً قياس الأداء على بيانات تقييم مستقلة وفحص جودة المخرجات.", "domain": "general"}
+{"prompt": "كيف نكتشف تكرار الإجابات في النموذج؟", "response": "نختبر عدة مطالبات متنوعة ونقيس تكرار الرموز والكلمات والجمل في المخرجات.", "domain": "general"}
+{"prompt": "ما الفرق بين التدريب والاستدلال؟", "response": "التدريب يعدل أوزان النموذج، أما الاستدلال فيستخدم الأوزان الحالية لإنتاج مخرجات.", "domain": "general"}
+{"prompt": "لماذا نحتاج إلى مجموعة بيانات متنوعة؟", "response": "لتعريض النموذج لمفردات وسياقات وأساليب متعددة وتحسين قدرته على التعميم.", "domain": "general"}
+{"prompt": "ما المقصود بالتشفير؟", "response": "تحويل البيانات إلى صيغة لا يمكن فهمها دون مفتاح أو وسيلة فك مناسبة.", "domain": "general"}
+{"prompt": "ما الفرق بين التشفير والتجزئة؟", "response": "التشفير قابل للعكس بمفتاح مناسب، أما التجزئة فتنتج بصمة لا يُفترض عكسها عملياً.", "domain": "general"}
+{"prompt": "كيف نصمم كلمة مرور قوية؟", "response": "نستخدم كلمة طويلة وفريدة وغير مرتبطة بمعلومات شخصية سهلة التخمين.", "domain": "general"}
+{"prompt": "لماذا لا ينبغي حفظ كلمات المرور كنص صريح؟", "response": "لأن تسرب قاعدة البيانات سيكشف كلمات المستخدمين مباشرة.", "domain": "general"}
+{"prompt": "ما وظيفة المصادقة متعددة العوامل؟", "response": "تضيف دليلاً آخر للهوية بجانب كلمة المرور لتقليل أثر سرقتها.", "domain": "general"}
+{"prompt": "ما معنى مبدأ أقل صلاحية؟", "response": "منح كل مستخدم أو عملية أقل مجموعة صلاحيات لازمة لأداء مهمتها.", "domain": "general"}
+{"prompt": "كيف نحمي واجهة API؟", "response": "نستخدم المصادقة والتحقق من المدخلات وتحديد المعدل وتسجيل الأحداث وتقييد الصلاحيات.", "domain": "general"}
+{"prompt": "ما المقصود بالنسخ الاحتياطي؟", "response": "إنشاء نسخة منفصلة من البيانات لاستعادتها عند الفقد أو التلف.", "domain": "general"}
+{"prompt": "لماذا يجب إخفاء مفاتيح API؟", "response": "لأن كشفها قد يسمح للآخرين باستخدام الحساب أو الخدمة بصلاحيات صاحب المفتاح.", "domain": "general"}
+{"prompt": "ما فائدة تحديث البرامج؟", "response": "يسد الثغرات المعروفة ويصلح الأخطاء ويحسن التوافق والاستقرار.", "domain": "general"}
+{"prompt": "ما الفرق بين الكتلة والوزن؟", "response": "الكتلة مقدار المادة، أما الوزن فهو قوة الجاذبية المؤثرة في الجسم.", "domain": "general"}
+{"prompt": "لماذا يتغير لون السماء خلال الغروب؟", "response": "لأن الضوء يقطع مسافة أطول في الغلاف الجوي، فيتشتت الضوء الأزرق أكثر ويبقى الأحمر والبرتقالي أوضح.", "domain": "general"}
+{"prompt": "ما المقصود بالطاقة الحركية؟", "response": "هي الطاقة التي يمتلكها الجسم بسبب حركته، وتزداد بزيادة كتلته أو مربع سرعته.", "domain": "general"}
+{"prompt": "كيف نحسب مساحة المستطيل؟", "response": "نضرب الطول في العرض بعد التأكد من استخدام وحدات متوافقة.", "domain": "general"}
+{"prompt": "ما معنى العدد الأولي؟", "response": "عدد صحيح أكبر من واحد لا يقبل القسمة دون باق إلا على الواحد وعلى نفسه.", "domain": "general"}
+{"prompt": "ما الفرق بين التغير الفيزيائي والكيميائي؟", "response": "التغير الفيزيائي يغير الشكل أو الحالة دون تكوين مادة جديدة، والكيميائي ينتج مواد مختلفة.", "domain": "general"}
+{"prompt": "لماذا تحتاج النباتات إلى الضوء؟", "response": "تستخدم الطاقة الضوئية في عملية البناء الضوئي لصنع المواد العضوية.", "domain": "general"}
+{"prompt": "ما وظيفة الجهاز العصبي؟", "response": "ينقل المعلومات ويعالجها وينسق استجابات الجسم للمؤثرات.", "domain": "general"}
+{"prompt": "ما المقصود بالدورة المائية؟", "response": "حركة الماء بين سطح الأرض والغلاف الجوي عبر التبخر والتكاثف والهطول والجريان.", "domain": "general"}
+{"prompt": "كيف نميز بين الحقيقة والفرضية العلمية؟", "response": "الحقيقة مدعومة بملاحظات وأدلة متكررة، والفرضية تفسير قابل للاختبار والتفنيد.", "domain": "general"}
+{"prompt": "كيف تقارن بين حلين لمشكلة واحدة؟", "response": "نحدد معايير مثل الدقة والتكلفة والوقت والمخاطر، ثم نقيس الحلين وفق المعايير نفسها.", "domain": "general"}
+{"prompt": "ماذا تفعل عندما لا تعرف إجابة سؤال؟", "response": "أحدد ما هو معروف وما هو مجهول، ثم أبحث عن دليل موثوق وأصرح بعدم اليقين إن بقي.", "domain": "general"}
+{"prompt": "كيف تحول هدفاً كبيراً إلى خطة عملية؟", "response": "أقسمه إلى نتائج صغيرة قابلة للقياس، وأحدد لكل نتيجة موعداً وخطوة تنفيذ.", "domain": "general"}
+{"prompt": "لماذا ندوّن نتائج التجارب؟", "response": "حتى يمكن مراجعة الإجراءات ومقارنة النتائج وإعادة التجربة والتحقق منها.", "domain": "general"}
+{"prompt": "كيف تتعلم مفهوماً صعباً؟", "response": "ابدأ بتعريف بسيط، ثم مثال عملي، وبعده تمرين مستقل يختبر فهمك.", "domain": "general"}
+{"prompt": "ما فائدة التفكير النقدي؟", "response": "يساعد على تقييم الأدلة وكشف الافتراضات والتمييز بين الرأي والمعلومة المدعومة.", "domain": "general"}
+{"prompt": "كيف تتعامل مع معلومة متضاربة؟", "response": "أراجع المصادر الأصلية وتاريخ النشر والمنهج والأدلة قبل ترجيح أحد الادعاءات.", "domain": "general"}
+{"prompt": "ما معنى قابلية إعادة التجربة؟", "response": "أن يستطيع شخص آخر اتباع الإجراءات نفسها ومحاولة الوصول إلى نتائج متوافقة.", "domain": "general"}
+{"prompt": "كيف نحدد أولوية المهام؟", "response": "نقارن أثر كل مهمة ودرجة استعجالها والموارد اللازمة لتنفيذها.", "domain": "general"}
+{"prompt": "لماذا نراجع العمل قبل تسليمه؟", "response": "لاكتشاف الأخطاء والتحقق من استيفاء المتطلبات وتقليل إعادة العمل.", "domain": "general"}
+{"prompt": "What is dependency injection?", "response": "It is a design technique in which a component receives the dependencies it needs instead of constructing them internally.", "domain": "general"}
+{"prompt": "Why should functions have a single responsibility?", "response": "Focused functions are easier to understand, test, reuse, and change safely.", "domain": "general"}
+{"prompt": "What is an immutable object?", "response": "It is an object whose observable state cannot be changed after creation.", "domain": "general"}
+{"prompt": "When is a hash map useful?", "response": "It is useful when values need to be retrieved efficiently through unique keys.", "domain": "general"}
+{"prompt": "What does a database transaction provide?", "response": "It groups operations so they can succeed together or be rolled back according to transaction rules.", "domain": "general"}
+{"prompt": "Why are integration tests important?", "response": "They verify that multiple components work together across their interfaces.", "domain": "general"}
+{"prompt": "What is a race condition?", "response": "It occurs when the result depends on the unpredictable timing or ordering of concurrent operations.", "domain": "general"}
+{"prompt": "How does a queue differ from a stack?", "response": "A queue normally uses first-in first-out ordering, while a stack uses last-in first-out ordering.", "domain": "general"}
+{"prompt": "What is an application programming interface?", "response": "An API defines how software components exchange requests, data, and results.", "domain": "general"}
+{"prompt": "Why should errors include useful context?", "response": "Context helps developers identify the failing operation and diagnose the underlying cause.", "domain": "general"}
+{"prompt": "What is a package manager?", "response": "It installs, updates, removes, and resolves dependencies for software packages.", "domain": "general"}
+{"prompt": "What is semantic versioning?", "response": "It communicates compatibility changes through major, minor, and patch version numbers.", "domain": "general"}
+{"prompt": "Why use environment variables for configuration?", "response": "They separate deployment-specific settings from source code and reduce the need to hard-code secrets.", "domain": "general"}
+{"prompt": "What is a memory leak?", "response": "It occurs when a program retains memory that it no longer needs and cannot release.", "domain": "general"}
+{"prompt": "How can code reviews improve software quality?", "response": "They help identify defects, clarify design decisions, and share knowledge among developers.", "domain": "general"}
+{"prompt": "What is virtual memory?", "response": "It gives processes an address space that the operating system maps to physical memory and storage as needed.", "domain": "general"}
+{"prompt": "What is the purpose of a CPU cache?", "response": "It keeps frequently accessed data close to the processor to reduce average memory access time.", "domain": "general"}
+{"prompt": "What does a network router do?", "response": "It forwards packets between networks using routing information.", "domain": "general"}
+{"prompt": "Why is time synchronization important in distributed systems?", "response": "Consistent time references make logs, certificates, coordination, and event analysis more reliable.", "domain": "general"}
+{"prompt": "What is a file descriptor?", "response": "It is a process-level reference used by an operating system to access an open file or another resource.", "domain": "general"}
+{"prompt": "What is the difference between TCP and UDP?", "response": "TCP provides an ordered reliable byte stream, while UDP sends datagrams without built-in delivery guarantees.", "domain": "general"}
+{"prompt": "Why do systems use checksums?", "response": "Checksums help detect accidental corruption during storage or transmission.", "domain": "general"}
+{"prompt": "What is a process scheduler?", "response": "It decides which runnable process or thread receives CPU time.", "domain": "general"}
+{"prompt": "What is a symbolic link?", "response": "It is a filesystem entry that refers to another path.", "domain": "general"}
+{"prompt": "Why is disk space monitoring useful?", "response": "It helps prevent failures caused by applications being unable to write required files.", "domain": "general"}
+{"prompt": "What is a validation dataset?", "response": "It is a separate dataset used to compare training choices and tune model settings.", "domain": "general"}
+{"prompt": "What does a learning rate scheduler do?", "response": "It changes the learning rate during training according to a defined schedule.", "domain": "general"}
+{"prompt": "Why use gradient accumulation?", "response": "It combines gradients across smaller batches to approximate training with a larger effective batch.", "domain": "general"}
+{"prompt": "What is teacher forcing?", "response": "It trains a sequence model using the expected previous token as context during training.", "domain": "general"}
+{"prompt": "What is an embedding vector?", "response": "It is a numerical representation that maps an item into a continuous vector space.", "domain": "general"}
+{"prompt": "What does cross-entropy loss measure?", "response": "It measures the difference between a target probability distribution and a model prediction.", "domain": "general"}
+{"prompt": "Why can a model have low training loss but poor outputs?", "response": "It may memorize examples, learn dataset artifacts, or fail to generalize to unseen prompts.", "domain": "general"}
+{"prompt": "What is inference latency?", "response": "It is the time required for a model to produce an output after receiving an input.", "domain": "general"}
+{"prompt": "Why should evaluation examples be held out?", "response": "Keeping them out of training gives a less biased estimate of performance on unseen data.", "domain": "general"}
+{"prompt": "What is token sampling temperature?", "response": "It controls how sharply or broadly a model samples from its next-token probability distribution.", "domain": "general"}
+{"prompt": "What is beam search?", "response": "It explores several high-scoring candidate sequences instead of selecting only one token at each step.", "domain": "general"}
+{"prompt": "Why can repetition penalties affect fluency?", "response": "Strong penalties may suppress useful repeated words or byte patterns and make output less natural.", "domain": "general"}
+{"prompt": "What is model quantization?", "response": "It represents model values with lower-precision numbers to reduce memory use and sometimes improve inference speed.", "domain": "general"}
+{"prompt": "Why does a tokenizer need a stable vocabulary?", "response": "Training and inference must interpret token IDs consistently for the learned weights to remain meaningful.", "domain": "general"}
+{"prompt": "What is an autoregressive language model?", "response": "It generates a sequence by predicting each next token from the preceding context.", "domain": "general"}
+{"prompt": "What is a threat model?", "response": "It identifies valuable assets, possible attackers, attack paths, and security controls.", "domain": "general"}
+{"prompt": "Why should authentication and authorization be separate?", "response": "Authentication verifies identity, while authorization decides what that identity is allowed to do.", "domain": "general"}
+{"prompt": "What is a salt in password hashing?", "response": "It is a unique random value added before hashing to make precomputed attacks less effective.", "domain": "general"}
+{"prompt": "Why should applications validate file uploads?", "response": "Validation reduces risks from unexpected formats, oversized files, and malicious content.", "domain": "general"}
+{"prompt": "What is the principle of defense in depth?", "response": "It uses multiple independent security controls so one failure does not expose the entire system.", "domain": "general"}
+{"prompt": "Why rotate compromised credentials?", "response": "Replacing exposed credentials prevents continued use of the compromised secret.", "domain": "general"}
+{"prompt": "What is rate limiting?", "response": "It restricts how frequently a client can make requests within a defined period.", "domain": "general"}
+{"prompt": "Why should logs avoid storing secrets?", "response": "Logs may be widely accessible or retained for long periods, increasing the impact of a leak.", "domain": "general"}
+{"prompt": "What is a software supply chain attack?", "response": "It compromises a dependency, build process, update channel, or another part of software delivery.", "domain": "general"}
+{"prompt": "Why are security patches time-sensitive?", "response": "Known vulnerabilities may be actively exploited before affected systems are updated.", "domain": "general"}
+{"prompt": "What is the scientific method?", "response": "It is a structured process of asking questions, forming testable explanations, gathering evidence, and revising conclusions.", "domain": "general"}
+{"prompt": "What is the difference between speed and velocity?", "response": "Speed is scalar distance per time, while velocity includes direction.", "domain": "general"}
+{"prompt": "Why does ice float on liquid water?", "response": "Solid water has a lower density than liquid water under ordinary conditions because of its crystal structure.", "domain": "general"}
+{"prompt": "What is a logarithm?", "response": "It answers the question of what exponent is needed to produce a given number from a chosen base.", "domain": "general"}
+{"prompt": "What does statistical variance describe?", "response": "It measures how far values are spread around their mean, using squared deviations.", "domain": "general"}
+{"prompt": "What is the conservation of energy?", "response": "It states that energy is not created or destroyed in an isolated system, although it can change form.", "domain": "general"}
+{"prompt": "Why do seasons occur?", "response": "They result mainly from Earth's axial tilt as Earth travels around the Sun.", "domain": "general"}
+{"prompt": "What is a chemical catalyst?", "response": "It increases a reaction rate by providing an alternative pathway with lower activation energy.", "domain": "general"}
+{"prompt": "What is an ecosystem?", "response": "It is a community of organisms interacting with one another and with their physical environment.", "domain": "general"}
+{"prompt": "Why is correlation not proof of causation?", "response": "Two variables can move together because of coincidence, confounding factors, or another underlying cause.", "domain": "general"}
+{"prompt": "How should an uncertain claim be evaluated?", "response": "Check the original evidence, source reliability, publication date, and whether independent sources support it.", "domain": "general"}
+{"prompt": "What makes a good experiment?", "response": "It uses a clear question, controlled conditions, measurable outcomes, and a procedure that others can repeat.", "domain": "general"}
+{"prompt": "How can a large task become manageable?", "response": "Break it into small deliverables, define completion criteria, and verify each deliverable independently.", "domain": "general"}
+{"prompt": "Why document failed experiments?", "response": "Failures reveal constraints and prevent the same ineffective approach from being repeated.", "domain": "general"}
+{"prompt": "How do you choose between two technical designs?", "response": "Compare correctness, security, complexity, resource use, maintainability, and measured performance.", "domain": "general"}
+{"prompt": "What is an assumption in problem solving?", "response": "It is a condition accepted temporarily without proof and should be checked when it affects the result.", "domain": "general"}
+{"prompt": "Why are reproducible builds valuable?", "response": "They make it easier to verify that the same source and environment produce equivalent artifacts.", "domain": "general"}
+{"prompt": "How can a team reduce accidental scope changes?", "response": "Record requirements, agree on boundaries, review proposed changes, and test against the original acceptance criteria.", "domain": "general"}
+{"prompt": "What is a useful debugging strategy?", "response": "Reproduce the issue, reduce it to a small case, inspect evidence, change one factor, and retest.", "domain": "general"}
+{"prompt": "Why should conclusions distinguish evidence from opinion?", "response": "This makes uncertainty visible and allows readers to evaluate the reasoning independently.", "domain": "general"}
+{"prompt": "كيف تعمل قاعدة البيانات العلائقية؟", "response": "تنظم البيانات في جداول مترابطة، وتستخدم المفاتيح والعلاقات والاستعلامات لإدارتها.", "domain": "general"}
+{"prompt": "ما الفرق بين المفتاح الأساسي والمفتاح الخارجي؟", "response": "المفتاح الأساسي يميز كل سجل في جدوله، والمفتاح الخارجي يشير إلى سجل مرتبط في جدول آخر.", "domain": "general"}
+{"prompt": "لماذا نستخدم فهارس قواعد البيانات؟", "response": "تسرع البحث عن السجلات، لكنها تحتاج مساحة إضافية وقد تزيد تكلفة عمليات التعديل.", "domain": "general"}
+{"prompt": "ما المقصود بهندسة البرمجيات؟", "response": "هي تطبيق منهجي لمبادئ التصميم والتطوير والاختبار والصيانة لبناء برامج موثوقة.", "domain": "general"}
+{"prompt": "كيف نقلل استهلاك الذاكرة في تطبيق؟", "response": "نقيس الاستهلاك أولاً، ونتجنب الاحتفاظ غير الضروري بالبيانات، ونحرر الموارد بعد استخدامها.", "domain": "general"}
+{"prompt": "ما فائدة واجهة سطر الأوامر؟", "response": "تتيح تشغيل الأدوات وتمرير الخيارات وتنفيذ المهام بطريقة قابلة للأتمتة.", "domain": "general"}
+{"prompt": "ما المقصود بالتوافق العكسي؟", "response": "قدرة إصدار جديد من برنامج أو واجهة على الاستمرار في دعم الاستخدامات التي كانت تعمل في إصدار سابق.", "domain": "general"}
+{"prompt": "كيف نتحقق من سلامة ملف تم تنزيله؟", "response": "نحسب بصمته الرقمية مثل SHA-256 ونقارنها ببصمة موثوقة منشورة من المصدر.", "domain": "general"}
+{"prompt": "ما الفرق بين الاختبار الوحدوي واختبار النظام؟", "response": "يفحص الاختبار الوحدوي جزءاً صغيراً منفرداً، بينما يتحقق اختبار النظام من سلوك التطبيق المتكامل.", "domain": "general"}
+{"prompt": "لماذا نستخدم التوثيق الآلي للواجهات؟", "response": "يساعد المطورين على فهم المسارات والطلبات والاستجابات والمتطلبات دون تخمين.", "domain": "general"}
+{"prompt": "What is database normalization?", "response": "It organizes relational data to reduce unnecessary duplication and improve data integrity.", "domain": "general"}
+{"prompt": "Why are database migrations versioned?", "response": "Versioned migrations make schema changes traceable and allow environments to be updated consistently.", "domain": "general"}
+{"prompt": "What is continuous integration?", "response": "It automatically builds and tests proposed code changes so defects can be detected early.", "domain": "general"}
+{"prompt": "How does a mutex help concurrent programs?", "response": "A mutex allows only one thread at a time to enter a protected critical section.", "domain": "general"}
+{"prompt": "What is a RESTful resource?", "response": "It is a named piece of application data exposed through a consistent HTTP interface.", "domain": "general"}
+{"prompt": "Why should software use structured logging?", "response": "Structured fields make logs easier to filter, search, aggregate, and analyze automatically.", "domain": "general"}
+{"prompt": "What is an atomic file write?", "response": "It publishes a completed file as one operation so readers do not observe a partially written result.", "domain": "general"}
+{"prompt": "What is the purpose of a software license?", "response": "It defines the permissions and conditions under which software may be used, modified, and redistributed.", "domain": "general"}
+{"prompt": "How can mobile applications reduce battery consumption?", "response": "They can limit background work, batch network requests, avoid unnecessary wakeups, and profile expensive operations.", "domain": "general"}
+{"prompt": "What is an acceptance test?", "response": "It checks whether a delivered feature satisfies the behavior and conditions agreed upon by its stakeholders.", "domain": "general"}
+{"prompt": "ما أفضل ممارسة في إدارة المخزون اليومي؟", "response": "في إدارة المخزون اليومي: مراجعة الكميات والمقاسات الفعلية وتحديث السجل عند كل عملية بيع أو توريد.", "domain": "l3_language_store"}
+{"prompt": "كيف أطبّق إدارة المخزون اليومي بشكل عملي ومنظم؟", "response": "في إدارة المخزون اليومي: مراجعة الكميات والمقاسات الفعلية وتحديث السجل عند كل عملية بيع أو توريد.", "domain": "l3_language_store"}
+{"prompt": "لماذا يهم إدارة المخزون اليومي في العمل اليومي؟", "response": "في إدارة المخزون اليومي: مراجعة الكميات والمقاسات الفعلية وتحديث السجل عند كل عملية بيع أو توريد.", "domain": "l3_language_store"}
+{"prompt": "ما أفضل ممارسة في متابعة الديون والأقساط؟", "response": "في متابعة الديون والأقساط: تحديد مواعيد الاستحقاق بوضوح، وتوثيق الدفعات الجزئية، ومراجعة المتأخرات أسبوعياً.", "domain": "l3_language_store"}
+{"prompt": "كيف أطبّق متابعة الديون والأقساط بشكل عملي ومنظم؟", "response": "في متابعة الديون والأقساط: تحديد مواعيد الاستحقاق بوضوح، وتوثيق الدفعات الجزئية، ومراجعة المتأخرات أسبوعياً.", "domain": "l3_language_store"}
+{"prompt": "لماذا يهم متابعة الديون والأقساط في العمل اليومي؟", "response": "في متابعة الديون والأقساط: تحديد مواعيد الاستحقاق بوضوح، وتوثيق الدفعات الجزئية، ومراجعة المتأخرات أسبوعياً.", "domain": "l3_language_store"}
+{"prompt": "ما أفضل ممارسة في تنظيم فساتين الأعراس والكراسي والسماعات؟", "response": "في تنظيم فساتين الأعراس والكراسي والسماعات: فحص الجاهزية قبل التسليم، وتدوين حالة القطعة وموعد الإرجاع، ومتابعة الصيانة.", "domain": "l3_language_store"}
+{"prompt": "كيف أطبّق تنظيم فساتين الأعراس والكراسي والسماعات بشكل عملي ومنظم؟", "response": "في تنظيم فساتين الأعراس والكراسي والسماعات: فحص الجاهزية قبل التسليم، وتدوين حالة القطعة وموعد الإرجاع، ومتابعة الصيانة.", "domain": "l3_language_store"}
+{"prompt": "لماذا يهم تنظيم فساتين الأعراس والكراسي والسماعات في العمل اليومي؟", "response": "في تنظيم فساتين الأعراس والكراسي والسماعات: فحص الجاهزية قبل التسليم، وتدوين حالة القطعة وموعد الإرجاع، ومتابعة الصيانة.", "domain": "l3_language_store"}
+{"prompt": "ما أفضل ممارسة في إدارة حسابات القرى والمناطق؟", "response": "في إدارة حسابات القرى والمناطق: تصنيف العملاء حسب المنطقة والقرية وتسهيل مراجعة الأرصدة والدفعات لكل منطقة.", "domain": "l3_language_store"}
+{"prompt": "كيف أطبّق إدارة حسابات القرى والمناطق بشكل عملي ومنظم؟", "response": "في إدارة حسابات القرى والمناطق: تصنيف العملاء حسب المنطقة والقرية وتسهيل مراجعة الأرصدة والدفعات لكل منطقة.", "domain": "l3_language_store"}
+{"prompt": "لماذا يهم إدارة حسابات القرى والمناطق في العمل اليومي؟", "response": "في إدارة حسابات القرى والمناطق: تصنيف العملاء حسب المنطقة والقرية وتسهيل مراجعة الأرصدة والدفعات لكل منطقة.", "domain": "l3_language_store"}
+{"prompt": "ما أفضل ممارسة في التواصل الواضح مع العملاء؟", "response": "في التواصل الواضح مع العملاء: توضيح الأسعار والشروط والمواعيد بدقة وشفافية لتجنب سوء الفهم.", "domain": "l3_language_store"}
+{"prompt": "كيف أطبّق التواصل الواضح مع العملاء بشكل عملي ومنظم؟", "response": "في التواصل الواضح مع العملاء: توضيح الأسعار والشروط والمواعيد بدقة وشفافية لتجنب سوء الفهم.", "domain": "l3_language_store"}
+{"prompt": "لماذا يهم التواصل الواضح مع العملاء في العمل اليومي؟", "response": "في التواصل الواضح مع العملاء: توضيح الأسعار والشروط والمواعيد بدقة وشفافية لتجنب سوء الفهم.", "domain": "l3_language_store"}
+{"prompt": "ما أفضل ممارسة في النسخ الاحتياطي وسلامة الملفات؟", "response": "في النسخ الاحتياطي وسلامة الملفات: الاحتفاظ بنسخ آمنة وموثقة ومقارنة بصمات SHA-256 قبل تحميل أي ملف.", "domain": "l3_language_store"}
+{"prompt": "كيف أطبّق النسخ الاحتياطي وسلامة الملفات بشكل عملي ومنظم؟", "response": "في النسخ الاحتياطي وسلامة الملفات: الاحتفاظ بنسخ آمنة وموثقة ومقارنة بصمات SHA-256 قبل تحميل أي ملف.", "domain": "l3_language_store"}
+{"prompt": "لماذا يهم النسخ الاحتياطي وسلامة الملفات في العمل اليومي؟", "response": "في النسخ الاحتياطي وسلامة الملفات: الاحتفاظ بنسخ آمنة وموثقة ومقارنة بصمات SHA-256 قبل تحميل أي ملف.", "domain": "l3_language_store"}
+{"prompt": "إذا تعارضت معلومتان حول رصيد عميل أو حالة ملف، كيف تتصرف؟", "response": "أقارن بين المصدرين الموثقين، وأتحقق من التاريخ والبصمة أو السجل المرجعي، وإذا بقي تعارض غير محسوم أصرّح بوجود تعارض أو عدم يقين ولا أختلق نتيجة.", "domain": "l4_reasoning_verification"}
+{"prompt": "ماذا تفعل إذا سُئلت عن رقم أو قيمة أو حدث غير موجود في السجلات المتاحة؟", "response": "أوضح صراحة أن المعلومة غير متوفرة أو غير مؤكدة في السجلات الحالية بدلاً من تخمين أو اختلاق رقم أو إجابة.", "domain": "l4_uncertainty_guard"}
+{"prompt": "كيف تحلل مشكلة تقنية أو محاسبية في عدة خطوات؟", "response": "أحدد المعطيات المتوفرة، ثم أعزل سبب الخلل، ثم أختبر حلاً صغيراً قابلاً للتحقق، ثم أوثق النتيجة والخطوة التالية.", "domain": "l4_multi_step_analysis"}
+{"prompt": "إذا كان إجمالي الفاتورة 1500 وحدة وتم سداد 650 وحدة، فما المتبقي وكيف تحققت من الحساب؟", "response": "المتبقي هو 850 وحدة، والتحقق يتم بطرح 650 من 1500 ثم جمع 850 + 650 للتأكد من أن المجموع يساوي 1500.", "domain": "l4_math_logic"}
+{"prompt": "لماذا نقيّم الأداء والذاكرة والحدود المجانية قبل اعتماد تشغيل مستمر؟", "response": "لضمان عدم تجاوز السعة أو الذاكرة أو الحصص المجانية المحددة، ولتفادي التوقف المفاجئ أو التكاليف غير المقصودة.", "domain": "l4_science_engineering"}
+{"prompt": "def safe_divide(numerator: float, denominator: float) -> float:", "response": "if denominator == 0:\n        raise ValueError(\"denominator must not be zero\")\n    return round(numerator / denominator, 4)", "domain": "l4_coding_reasoning"}
+{"prompt": "كيف أنظم متجر ملابس جاهزة وأتابع المخزون؟", "response": "قسّم الأصناف حسب الفئة والمقاس واللون، وسجّل كل دخول وخروج يومي، وحدد حد إعادة الطلب لكل صنف قبل نفاد الكمية.", "domain": "arabic_store"}
+{"prompt": "كيف أسجل دفعة جزئية على حساب عميل متأخر؟", "response": "سجّل تاريخ الدفعة والمبلغ المستلم ورقم الإيصال، ثم اطرح المبلغ من الرصيد المتبقي وأبقِ سجل الدفعات السابقة محفوظاً دون حذف.", "domain": "arabic_accounting"}
+{"prompt": "Explain how a REST API works in short:", "response": "A client sends an HTTP request such as GET or POST to an endpoint, and the server processes it and returns structured JSON with a status code.", "domain": "english_tech"}
+{"prompt": "def calc_total(price: float, qty: int) -> float:\n    ", "response": "if price < 0 or qty < 0:\n        raise ValueError(\"price and qty must be non-negative\")\n    return round(price * qty, 2)", "domain": "python_code"}

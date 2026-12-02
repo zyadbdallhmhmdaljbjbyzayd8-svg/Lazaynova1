@@ -1,0 +1,15 @@
+{
+  "dataset_id": "lazaynova-l3-expanded-v14",
+  "created_utc": "2026-12-02T16:06:35.625165+00:00",
+  "sources": [
+    "native_ai/datasets/v13_scale/l3_l4_expanded_v13.jsonl",
+    "native_ai/datasets/v11_unified/l3_unified_v11.jsonl",
+    "curated_local_pairs"
+  ],
+  "output_file": "native_ai/datasets/v14_expanded/l3_expanded_v14.jsonl",
+  "sha256": "95f73e80ff295d78595998407ba8e52ae0c713589388006e4421b357697a7467",
+  "total_unique_records": 287,
+  "new_curated_records_added": 4,
+  "duplicates_skipped": 239,
+  "generation_quality_note": "Dataset preparation PASS; open-ended L3 generation remains PARTIAL on small byte-level model until broader corpus and tokenizer scaling are completed."
+}
