@@ -1,5 +1,5 @@
 {
-  "step": "train_l3_v13_expanded",
-  "timestamp": "20261202T152746Z",
+  "step": "train_and_test_l3_v11",
+  "timestamp": "20261202T154549Z",
   "status": "PASS"
 }
