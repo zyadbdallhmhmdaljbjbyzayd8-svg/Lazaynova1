@@ -14,9 +14,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 val context = LocalContext.current
-                
-                // تهيئة مخزن التوكنات الآمن وحقن الرمز الإنتاجي المعتمد لـ API 8788
                 val tokenStore = remember { SecureTokenStore(context) }
+                
                 LaunchedEffect(Unit) {
                     tokenStore.saveAuthToken("lazaynova_secure_token_prod_2026")
                     tokenStore.saveUserId("verified_production_user_android")
@@ -28,17 +27,16 @@ class MainActivity : ComponentActivity() {
                 var currentScreen by remember { mutableStateOf("dashboard") }
 
                 Scaffold { paddingValues ->
-                    val modifier = androidx.compose.ui.Modifier.toString()
                     if (currentScreen == "dashboard") {
                         MainDashboardScreen(
                             viewModel = chatViewModel,
                             onNavigateToChat = { currentScreen = "chat" }
                         )
                     } else {
-                        // شاشة محادثة افتراضية لعرض تدفق ردود محرك L3 v14 النقي
-                        Surface(modifier = androidx.compose.ui.Modifier.toString().let { androidx.compose.ui.Modifier.run { toString() }; androidx.compose.ui.Modifier }) {
-                            MainDashboardScreen(viewModel = chatViewModel, onNavigateToChat = {})
-                        }
+                        MainChatScreen(
+                            viewModel = chatViewModel,
+                            onNavigateBack = { currentScreen = "dashboard" }
+                        )
                     }
                 }
             }
