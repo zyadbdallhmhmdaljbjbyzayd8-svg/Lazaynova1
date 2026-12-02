@@ -1,0 +1,21 @@
+{
+  "dataset_id": "l3-expanded-dedup-v12",
+  "created_utc": "2026-12-02T15:02:03.493200+00:00",
+  "output_file": "native_ai/datasets/v12_expanded/l3_expanded_v12.jsonl",
+  "sha256": "ce8bb196ff1f9e0d22a74363fcf4a7ef40ad449a411b4ca98efb1c4e36f2fc7e",
+  "total_unique_records": 259,
+  "new_diverse_examples_added": 20,
+  "duplicates_removed": 260,
+  "sources_merged": [
+    "native_ai/datasets/v11_unified/l3_unified_v11.jsonl",
+    "native_ai/datasets/v10_rich/l3_rich_domain_v10.jsonl",
+    "native_ai/datasets/v9_custom/store_and_system_v9.jsonl",
+    "native_ai/datasets/v7_synthetic/trilingual_code_v7.jsonl",
+    "native_ai/datasets/v6_expanded/expanded_trilingual_code.jsonl",
+    "native_ai/datasets/v5_seed/seed_trilingual_code.jsonl",
+    "native_ai/datasets/sample_ar.jsonl",
+    "native_ai/datasets/sample_ar_v2.jsonl",
+    "native_ai/datasets/sample_ar_v3.jsonl"
+  ],
+  "note": "Deduplicated on normalized prompt+response; remains a compact local corpus rather than a large web-scale pretraining dataset."
+}
