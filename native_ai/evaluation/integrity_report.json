@@ -1,0 +1,147 @@
+{
+  "timestamp_utc": "2026-12-02T16:05:08.466129+00:00",
+  "jsonl_files_checked": 11,
+  "jsonl_reports": [
+    {
+      "file": "native_ai/datasets/sample_ar.jsonl",
+      "size_bytes": 238,
+      "sha256": "b5ef70c1e55761de94a5d7b20f75339fe2a18ccbc0af4efb3c80547bd13433e1",
+      "non_empty_lines": 1,
+      "valid_json_lines": 1,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/sample_ar_v2.jsonl",
+      "size_bytes": 88128,
+      "sha256": "e0b919f500a7d3019bfc9dee3c55ee14b50be7908a2a1218fc6e85587ceafca9",
+      "non_empty_lines": 240,
+      "valid_json_lines": 240,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/sample_ar_v3.jsonl",
+      "size_bytes": 33852,
+      "sha256": "bc63bb49f0e0c9d2037b57d5e8270f6f65f48df8c0ee14c691d45f850708aa48",
+      "non_empty_lines": 160,
+      "valid_json_lines": 160,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v10_rich/l3_rich_domain_v10.jsonl",
+      "size_bytes": 5354,
+      "sha256": "608031395859fa1c100facdaf0ecaf8afdb554b1f9282b000548464d14f719e6",
+      "non_empty_lines": 16,
+      "valid_json_lines": 16,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v11_unified/l3_unified_v11.jsonl",
+      "size_bytes": 46523,
+      "sha256": "20074f054c90fca8f6416914ddeb506b1a8e8abf4ac9e8d74ee49f558c9d884b",
+      "non_empty_lines": 239,
+      "valid_json_lines": 239,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v12_expanded/l3_expanded_v12.jsonl",
+      "size_bytes": 57481,
+      "sha256": "ce8bb196ff1f9e0d22a74363fcf4a7ef40ad449a411b4ca98efb1c4e36f2fc7e",
+      "non_empty_lines": 259,
+      "valid_json_lines": 259,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v13_scale/l3_l4_expanded_v13.jsonl",
+      "size_bytes": 65889,
+      "sha256": "f80bb34f948755e67eaa69af149659119e4b854ac888f105ae2ed315f45d6aa0",
+      "non_empty_lines": 283,
+      "valid_json_lines": 283,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v5_seed/seed_trilingual_code.jsonl",
+      "size_bytes": 3080,
+      "sha256": "40a5ae83eaaaa278c4499e590f11f853be7543d2fef4c4545b226ec93cff209c",
+      "non_empty_lines": 18,
+      "valid_json_lines": 18,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v6_expanded/expanded_trilingual_code.jsonl",
+      "size_bytes": 6293,
+      "sha256": "146a24503edbdd7e9d3c94194bc7963991c05b4cd0c896ea43a2bd24168cd837",
+      "non_empty_lines": 36,
+      "valid_json_lines": 36,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v7_synthetic/trilingual_code_v7.jsonl",
+      "size_bytes": 2734,
+      "sha256": "516e8c5cd810dc522f19bf152a753a608c22868097d85525dc7e87c2fa7e47dc",
+      "non_empty_lines": 15,
+      "valid_json_lines": 15,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
+      "file": "native_ai/datasets/v9_custom/store_and_system_v9.jsonl",
+      "size_bytes": 2734,
+      "sha256": "516e8c5cd810dc522f19bf152a753a608c22868097d85525dc7e87c2fa7e47dc",
+      "non_empty_lines": 15,
+      "valid_json_lines": 15,
+      "malformed_lines": [],
+      "status": "PASS"
+    }
+  ],
+  "checkpoints_checked": 6,
+  "checkpoints": [
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v10_rich.pt",
+      "size_bytes": 5219739,
+      "sha256": "14ab3fbb52e8e1450309fbfdba0633e6e634b97b7bf158a72d411ffdf504ec73",
+      "status": "PASS_PRESENT"
+    },
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v11_unified.pt",
+      "size_bytes": 5219913,
+      "sha256": "c541e172f7a13fadf2117f3dc489522cb0e1e28b68fe5c3a0614daa670f1d6a7",
+      "status": "PASS_PRESENT"
+    },
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v13_expanded.pt",
+      "size_bytes": 5219971,
+      "sha256": "393c0fb4baa8e25932e52f936573983930bd5be4529442ec804d08ea53bd4d92",
+      "status": "PASS_PRESENT"
+    },
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v4.pt",
+      "size_bytes": 1507084,
+      "sha256": "5c7841907dd854629d1b5130e15e334a621a2c6e48e4666dce1545c55bcbfa1e",
+      "status": "PASS_PRESENT"
+    },
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v5.pt",
+      "size_bytes": 5219327,
+      "sha256": "d3e38beef854ac33ed25c51b6b3e5647763ce832b1c5af625372af843c8f1499",
+      "status": "PASS_PRESENT"
+    },
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v9_custom.pt",
+      "size_bytes": 5219797,
+      "sha256": "a47070f61e2f867295f60d27dd15436d642c418432085149b6d1dfc7d2f1c452",
+      "status": "PASS_PRESENT"
+    }
+  ],
+  "open_ended_l3_generation": "PARTIAL",
+  "cloud_continuous_and_free_quotas": "NOT TESTED / BLOCKED",
+  "load_test_1000_concurrent_300k_accounts": "NOT TESTED / BLOCKED"
+}
