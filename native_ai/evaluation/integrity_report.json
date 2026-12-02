@@ -1,6 +1,6 @@
 {
-  "timestamp_utc": "2026-12-02T16:05:08.466129+00:00",
-  "jsonl_files_checked": 11,
+  "timestamp_utc": "2026-12-02T16:56:54.210450+00:00",
+  "jsonl_files_checked": 12,
   "jsonl_reports": [
     {
       "file": "native_ai/datasets/sample_ar.jsonl",
@@ -66,6 +66,15 @@
       "status": "PASS"
     },
     {
+      "file": "native_ai/datasets/v14_expanded/l3_expanded_v14.jsonl",
+      "size_bytes": 67044,
+      "sha256": "95f73e80ff295d78595998407ba8e52ae0c713589388006e4421b357697a7467",
+      "non_empty_lines": 287,
+      "valid_json_lines": 287,
+      "malformed_lines": [],
+      "status": "PASS"
+    },
+    {
       "file": "native_ai/datasets/v5_seed/seed_trilingual_code.jsonl",
       "size_bytes": 3080,
       "sha256": "40a5ae83eaaaa278c4499e590f11f853be7543d2fef4c4545b226ec93cff209c",
@@ -102,7 +111,7 @@
       "status": "PASS"
     }
   ],
-  "checkpoints_checked": 6,
+  "checkpoints_checked": 7,
   "checkpoints": [
     {
       "file": "native_ai/checkpoints/l3_checkpoint_v10_rich.pt",
@@ -120,6 +129,12 @@
       "file": "native_ai/checkpoints/l3_checkpoint_v13_expanded.pt",
       "size_bytes": 5219971,
       "sha256": "393c0fb4baa8e25932e52f936573983930bd5be4529442ec804d08ea53bd4d92",
+      "status": "PASS_PRESENT"
+    },
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v14.pt",
+      "size_bytes": 5219385,
+      "sha256": "905e075d10992c09f742f20977a934a1dfff4351fbcfbad154329764574a7383",
       "status": "PASS_PRESENT"
     },
     {

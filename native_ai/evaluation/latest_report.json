@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-02T15:58:24.179794+00:00",
+  "timestamp_utc": "2026-12-02T16:56:54.765765+00:00",
   "local_code_syntax": {
     "engine": "L4_5_coding",
-    "timestamp_utc": "2026-12-02T15:58:25.168377+00:00",
+    "timestamp_utc": "2026-12-02T16:56:55.566471+00:00",
     "status": "PASS",
-    "compiled_files_count": 35,
+    "compiled_files_count": 41,
     "syntax_errors_count": 0,
     "syntax_errors": [],
     "scope_note": "Syntax check only via py_compile; full code review, test suite, and multi-language execution remain PARTIAL / under_development."
@@ -16,7 +16,7 @@
     "confidence": 0.7,
     "answer": "تم التحقق من وجود الملفات المرجعية المحددة وبصماتها المحلية؛ أي ادعاء يتجاوز محتواها أو لم يُختبر عملياً يبقى غير مؤكد.",
     "verified_evidence": [
-      "native_ai/runtime/active_model_config.json (sha256=534d726b25b7cb95...)",
+      "native_ai/runtime/active_model_config.json (sha256=8e027107314d05bd...)",
       "native_ai/datasets/v13_scale/l3_l4_expanded_v13.jsonl (sha256=f80bb34f948755e6...)"
     ],
     "missing_evidence": []
@@ -38,6 +38,12 @@
       "file": "native_ai/checkpoints/l3_checkpoint_v13_expanded.pt",
       "size_bytes": 5219971,
       "sha256": "393c0fb4baa8e25932e52f936573983930bd5be4529442ec804d08ea53bd4d92",
+      "status": "PASS_STORED"
+    },
+    {
+      "file": "native_ai/checkpoints/l3_checkpoint_v14.pt",
+      "size_bytes": 5219385,
+      "sha256": "905e075d10992c09f742f20977a934a1dfff4351fbcfbad154329764574a7383",
       "status": "PASS_STORED"
     },
     {
