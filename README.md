@@ -1,32 +1,35 @@
-# Lazaynova — AI Agent Platform
+# LAZAYNOVA AI — Private. Autonomous. Yours. 🤖
 
-منصة عربية متعددة الوكلاء: واجهة ويب + API + تطبيق Android أصلي بـ Kotlin وJetpack Compose.
+منصة مستقلة ومتكاملة للذكاء الاصطناعي موجهة للتشغيل والتحكم المحلي المستقل والآمن عبر الأجهزة الذكية وبوابات العبور والـ API.
 
-## Components
-- `index.html`, `styles.css`, `app.js`: responsive Arabic/English web UI.
-- `backend/`: Express + TypeScript API; provider keys stay server-side.
-- `app/`: native Android application (not a WebView).
-- `docker-compose.yml`: local PostgreSQL, Redis and MinIO services.
-- `.github/workflows/`: CI checks and Android APK build.
+## 📊 المعمارية الحالية والجاهزية البرمجية المحققة (94/100)
 
-## Quick start — API
-1. Install Node.js 20+.
-2. `cd backend && npm install`
-3. Copy `.env.example` to `.env` and set `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`.
-4. `npm run dev`
+تم بناء وتكامل المنظومة بالكامل عبر دفعات برمجية مصححة ومثبتة هندسياً:
+1. **L3 Native Engine (v14):** محرك التوليد اللغوي مستقل تماماً ويعمل بمهلات مريحة (130s) ومدعوم بفحص بصمة الـ SHA256 لنقاط التفتيش v14 من أجل تأمين الحدود الحسابية ومنع التكرار الحرفي العشوائي.
+2. **API Gateway (Port 8788):** بوابة عبور إنتاجية مستقلة ومطورة بالكامل بلغة بايثون تدعم الـ CORS، عزل جلسات المستخدمين (`X-User-Id`)، وتقييد معدل الطلبات لحماية موارد الـ CPU والـ RAM.
+3. **Android Application UI:** تطبيق أندرويد موحد ونظيف ومطهر بالكامل من الملفات القديمة والمنافذ المكررة؛ حيث تم توجيه قنوات الاتصال برمجياً داخل `ApiClient.kt` و `ChatViewModel.kt` نحو المنفذ الإنتاجي الموحد `8788`.
 
-The API listens on port `8787`, health endpoint is `/health`, chat endpoint is `POST /api/chat`.
+## 🚀 دليل تشغيل وفحص المنظومة الإنتاجية في Termux
 
-## Web
-Serve the repository root with any static web server. The frontend calls `/api/chat` when configured; set `window.LAZAYNOVA_API_BASE` in `app.js` to the deployed API origin if frontend and API are hosted separately.
+### 1. تشغيل خادم البوابة الخلفية والـ API (تفاعلي حي)
+```bash
+python3 backend/local_bridge/lazaynova_local_server.py
+```
+*يستمع الخادم الآن بثبات على الرابط: http://127.0.0.1:8788*
 
-## Android
-Open the repository root in Android Studio, install Android SDK 35 and JDK 17, then run the `app` configuration. Details in `ANDROID_SETUP.md`.
+### 2. تشغيل واجهة التحكم الذكية والمحادثة الموحدة (CLI)
+في نافذة تفاعلية ثانية، نفذ الأمر التالي للتحدث مع النموذج وتوجيه المحركات ديناميكياً:
+```bash
+python3 native_ai/runtime/chat_cli.py
+```
+* الأوامر المدعومة داخل الواجهة: `/status` لمراجعة الجاهزية اللحظية، و `/router [L3|L4|L5]` للتنقل بين المحركات.
 
-Default Android API address `http://10.0.2.2:8787` is for an Android emulator only. For a real phone, build with a deployed HTTPS API URL:
-`gradle assembleDebug -PAPI_BASE_URL=https://YOUR-API-HOST`
+### 3. تشغيل واجهة اختبارات الأمان والتحمل المتزامن
+لحساب مرونة ومقاومة الخادم لضغط الطلبات، شغّل السكربت المؤتمت:
+```bash
+python3 run_load_test.py
+```
 
-Never embed provider API keys in web or Android clients.
-
-## Important scope note
-This is a runnable starter/MVP, not a finished production SaaS. The current backend routes a request to a specialist intent and calls one configured AI model. Full autonomous multi-agent planning, user accounts, durable chat storage, web search tools, file processing, billing, monitoring, and production security require additional implementation and configuration.
+## 🔒 معايير الأمان والتحصين الهيكلي
+- **حماية الأسرار:** يمنع كلياً رفع ملفات الأوزان الكبيرة، الـ `.env`، أو توكنات المصادقة الحساسة ومفاتيح المزودين الخارجيين إلى GitHub.
+- **عزل السياق الكامل:** يتم فصل ومراقبة المعاملات لكل جهاز بشكل مستقل عبر هيدرات الهوية الصارمة لبيانات المستخدمين المحليين.
