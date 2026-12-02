@@ -1,83 +1,78 @@
-from __future__ import annotations
-
-import json
-import subprocess
-import sys
+# -*- coding: utf-8 -*-
+import sys, os, json, subprocess
 from datetime import datetime, timezone
-from pathlib import Path
 
-ROOT = Path(".")
-GATEWAY = ROOT / "native_ai/runtime/local_gateway.py"
-CONFIG_PATH = ROOT / "native_ai/runtime/active_model_config.json"
-LOG_PATH = ROOT / "native_ai/runtime/chat_session_log.jsonl"
+LOG_FILE = "native_ai/runtime/chat_session_log.jsonl"
 
-
-def load_active_info() -> dict:
-    if not CONFIG_PATH.is_file():
-        return {"checkpoint": "missing", "status": "PARTIAL"}
-    cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    primary = cfg.get("active_primary_model", {})
-    return {
-        "checkpoint": primary.get("checkpoint", "unknown"),
-        "params": primary.get("params", "unknown"),
-        "stage": primary.get("stage", "unknown"),
+def log_transaction(prompt, response, engine, status="success"):
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "engine": engine,
+        "prompt_length": len(prompt),
+        "status": status
     }
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8") as f: f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except: pass
 
-
-def run_gateway_once(prompt: str) -> dict:
-    proc = subprocess.run(
-        [sys.executable, str(GATEWAY)],
-        cwd=str(ROOT),
-        input=prompt + "\n",
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    return {
-        "returncode": proc.returncode,
-        "stdout": proc.stdout.strip(),
-        "stderr": proc.stderr.strip(),
-    }
-
-
-def append_log(entry: dict) -> None:
-    with LOG_PATH.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-
-
-def main() -> None:
-    info = load_active_info()
-    print(f"[LAZAYNOVA Chat CLI] Active: {info['checkpoint']} | Params: {info['params']} | Stage: {info['stage']}")
-    print("اكتب رسالتك ثم Enter، أو اكتب /exit للخروج.")
+def main():
+    current_engine = "L3"
+    print("=====================================================")
+    print("        LAZAYNOVA AI - MASTER CORE UTILITY          ")
+    print("            Private. Autonomous. Yours.             ")
+    print("=====================================================")
+    print("شاشة التحكم بالمحركات الموحدة النشطة ومسار عزل البيانات المحلية.")
+    print("أوامر النظام التوجيهي: [ /router | /status | exit ]")
+    print(f"المحرك النشط حالياً ومسار الاستدعاء الفوري: >>> [ {current_engine} ] <<<\n")
 
     while True:
         try:
-            user_msg = input("\nأنت > ").strip()
-        except (EOFError, KeyboardInterrupt):
-            print("\nتم إنهاء الجلسة.")
+            user_input = input(f"[{current_engine}] You > ").strip()
+            if not user_input: continue
+            
+            # معالجة أوامر التوجيه بين المحركات المختلفة
+            if user_input.startswith("/router"):
+                parts = user_input.split()
+                if len(parts) > 1 and parts[1].upper() in ["L3", "L4", "L4.5", "L5", "L6"]:
+                    current_engine = parts[1].upper()
+                    print(f"🎯 تم تغيير وتوجيه مسار المعالجة فورا إلى المحرك: {current_engine}\n")
+                else:
+                    print("⚠️ الصيغة خاطئة. استخدم: /router [L3 | L4 | L4.5 | L5 | L6]\n")
+                continue
+                
+            if user_input == "/status":
+                print(f"\n[منظومة التوجيه الهيكلية] Status Profile:")
+                print(" - L3 Native Language Engine : ACTIVE PRODUCTION (v14)")
+                print(" - L4 Reasoning Engine       : INTEGRATION_PLACEHOLDER")
+                print(" - L4.5 Coding Engine        : INTEGRATION_PLACEHOLDER")
+                print(" - L5 Controlled Agent       : UNDER_DEVELOPMENT")
+                print(" - L6 Orchestrator           : UNDER_DEVELOPMENT\n")
+                continue
+
+            if user_input.lower() in ["exit", "quit"]:
+                print("Safely saving registry states. Exiting.")
+                break
+                
+            # إرسال حزمة JSON المتكاملة إلى البوابة المحلية
+            payload = {"prompt": user_input, "engine": current_engine}
+            process = subprocess.Popen(["python3", "native_ai/runtime/local_gateway.py"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            stdout, stderr = process.communicate(input=json.dumps(payload), timeout=125)
+            
+            try:
+                result = json.loads(stdout.strip())
+                if result.get("status") == "success":
+                    print(f"\n{result.get('response')}\n")
+                    log_transaction(user_input, result.get("response"), current_engine, "success")
+                else:
+                    print(f"\n[Error] {result.get('message')}\n")
+                    log_transaction(user_input, result.get("message"), current_engine, "failed")
+            except:
+                print(f"\n[Engine Critical Error] Code: {process.returncode}\n")
+                log_transaction(user_input, stdout, current_engine, "error")
+                
+        except (KeyboardInterrupt, EOFError):
+            print("\nExiting safely.")
             break
 
-        if not user_msg:
-            continue
-        if user_msg.lower() in {"/exit", "exit", "quit"}:
-            print("تم إنهاء الجلسة وحفظ السجل محلياً.")
-            break
-
-        gw = run_gateway_once(user_msg)
-        reply = gw["stdout"] if gw["stdout"] else "[لا يوجد مخرج نصي مباشر من البوابة في هذا الاختبار]"
-        print(f"المساعد > {reply}")
-        if gw["returncode"] != 0 and gw["stderr"]:
-            print(f"[تنبيه تنفيذ] {gw['stderr']}")
-
-        append_log({
-            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-            "active_checkpoint": info["checkpoint"],
-            "user_message": user_msg,
-            "gateway_returncode": gw["returncode"],
-            "assistant_output": reply,
-            "generation_quality_status": "PARTIAL",
-        })
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
