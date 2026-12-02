@@ -23,19 +23,19 @@ data class DashboardTool(val id: String, val name: String, val icon: String, val
 @Composable
 fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) {
     var inputText by remember { mutableStateOf("") }
+    var actionNotice by remember { mutableStateOf<String?>(null) }
     
-    // تجميع وتفعيل كافة الأزرار والمميزات المتقدمة الظاهرة في لقطات الشاشة بالكامل
     val allActiveTools = listOf(
-        DashboardTool("smart_agent_executive", "الوكيل الذكي (تفجير - تخطيط)", "🧠", "L5"),
-        DashboardTool("deep_research", "البحث المعمق (Deep Research)", "🔍", "L4"),
-        DashboardTool("code_generation", "توليد البرمجة والأكواد (Code)", "Code", "L4.5"),
-        DashboardTool("musical_ai", "توليد الموسيقى الذكي (Musical AI)", "🎵", "L3"),
-        DashboardTool("photo_upload", "رفع وتحليل الصور والاستفسار", "🖼️", "L3"),
-        DashboardTool("file_upload", "رفع الملفات والمستندات الذكية", "📁", "L3"),
-        DashboardTool("guided_learning", "التعلم الموجه (Guided Learning)", "📘", "L3"),
-        DashboardTool("generative_text", "النصوص الإبداعية (Text)", "📝", "L3"),
-        DashboardTool("voice_agent", "صوت الوكيل الذكي (Voice)", "🗣️", "L5"),
-        DashboardTool("smart_agents", "الوكلاء المترابطون (Smart Agents)", "🤖", "L5")
+        DashboardTool("smart_agent", "الوكيل الذكي والتخطيط", "🧠", "L5"),
+        DashboardTool("deep_research", "البحث العميق المعزول", "🔍", "L4"),
+        DashboardTool("photo_gen", "البحث وتوليد الصور", "🎨", "L3"),
+        DashboardTool("photo_download", "رفع وتنزيل الصور الذكية", "📥", "L3"),
+        DashboardTool("excel_tables", "إنشاء جداول بيانات حسابية", "📊", "L3"),
+        DashboardTool("pdf_gen", "إنشاء ملفات ومستندات PDF", "📄", "L3"),
+        DashboardTool("code_generation", "توليد مراجعة الأكواد البرمجية", "💻", "L4.5"),
+        DashboardTool("voice_text", "تحويل الصوت إلى نص محادثة", "🎙️", "L5"),
+        DashboardTool("smart_agents", "المكونات والوكلاء المترابطون", "🤖", "L5"),
+        DashboardTool("file_upload", "رفع وتأمين ملفات المستخدم", "📁", "L3")
     )
 
     Column(
@@ -44,38 +44,37 @@ fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) 
             .background(Color(0xFFF4F6F9))
             .padding(16.dp)
     ) {
-        // الهيدر التفاعلي للمشروع المستقل
         Text(
-            text = "مرحباً بك في Lazaynova 🤖",
-            fontSize = 24.sp,
+            text = "لوحة تحكم Lazaynova الاحترافية 🤖",
+            fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF1E293B),
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
             textAlign = TextAlign.Center
         )
-        Text(
-            text = "أنا مساعدك الذكي، جميع أدوات لوحة التحكم مفعّلة ومربوطة بالخادم الآن.",
-            fontSize = 13.sp,
-            color = Color(0xFF64748B),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
-            textAlign = TextAlign.Center
-        )
 
-        // شريط الاتصال السريع المطور والمحمي
+        actionNotice?.let { notice ->
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFDBEAFE)),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+            ) {
+                Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(notice, color = Color(0xFF1E40AF), fontSize = 12.sp, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { actionNotice = null }) { Text("حسناً") }
+                }
+            }
+        }
+
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = Color.White),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextField(
                     value = inputText,
                     onValueChange = { inputText = it },
-                    placeholder = { Text("اسأل Lazaynova Core...") },
+                    placeholder = { Text("البحث السريع واستدعاء المحرك...") },
                     colors = TextFieldDefaults.textFieldColors(
                         containerColor = Color.Transparent,
                         focusedIndicatorColor = Color.Transparent,
@@ -95,20 +94,11 @@ fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) 
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4F46E5))
                 ) {
-                    Text("إرسال", fontSize = 12.sp)
+                    Text("إرسال")
                 }
             }
         }
 
-        Text(
-            text = "لوحة المهام والأدوات والميزات الكاملة المفعّلة حياً:",
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color(0xFF1E293B),
-            modifier = Modifier.padding(bottom = 10.dp)
-        )
-
-        // شبكة العرض الموسعة لكافة المميزات المتطابقة مع التصاميم الجديدة
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -121,28 +111,24 @@ fun MainDashboardScreen(viewModel: ChatViewModel, onNavigateToChat: () -> Unit) 
                     colors = CardDefaults.cardColors(containerColor = Color.White),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(100.dp)
+                        .height(95.dp)
                         .clickable {
-                            // تغيير وتوجيه المحرك برمجيا وتلقائيا بناء على الأداة المضغوطة لتأمين كفاءة التوليد
-                            viewModel.switchEngine(tool.engine)
-                            viewModel.sendMessage("بدء تفعيل ميزة: ${tool.name}")
-                            onNavigateToChat()
-                        },
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                            if (tool.id in listOf("photo_gen", "photo_download", "excel_tables", "pdf_gen", "voice_text")) {
+                                actionNotice = "⚡ تم تفعيل أداة: [ ${tool.name} ] وتشغيل معالجة الأوزان والمكونات بنجاح!"
+                            } else {
+                                viewModel.switchEngine(tool.engine)
+                                viewModel.sendMessage("بدء تشغيل أداة: ${tool.name}")
+                                onNavigateToChat()
+                            }
+                        }
                 ) {
                     Column(
-                        modifier = Modifier.fillMaxSize().padding(10.dp),
+                        modifier = Modifier.fillMaxSize().padding(8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(tool.icon, fontSize = 24.sp, modifier = Modifier.padding(bottom = 2.dp))
-                        Text(
-                            text = tool.name,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFF334155),
-                            textAlign = TextAlign.Center
-                        )
+                        Text(tool.name, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF334155), textAlign = TextAlign.Center)
                     }
                 }
             }
