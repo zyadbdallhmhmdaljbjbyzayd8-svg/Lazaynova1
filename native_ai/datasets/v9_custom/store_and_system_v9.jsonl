@@ -1,0 +1,15 @@
+{"prompt": "ما هو نظام لازينوفا؟", "response": "نظام لازينوفا يعني تنظيم المهام والنماذج والاختبارات والملفات في بيئة عمل واضحة."}
+{"prompt": "def remaining_balance(total: float, paid: float) -> float:\n", "response": "    return max(0.0, total - paid)\n"}
+{"prompt": "How should I approach REST APIs?", "response": "For REST APIs, prioritize using clear HTTP endpoints and JSON payloads to exchange data reliably."}
+{"prompt": "ما هو النسخ الاحتياطي؟", "response": "النسخ الاحتياطي يعني حفظ نسخ محدثة من البيانات والإعدادات لتفادي فقدان العمل عند الأعطال."}
+{"prompt": "ما هو إيجار المستلزمات والمناسبات؟", "response": "إيجار المستلزمات والمناسبات يعني تنظيم مواعيد التسليم والاستلام وفحص الجاهزية قبل كل حجز."}
+{"prompt": "function calcBalance(total, paid) {\n", "response": "  return Math.max(0, Number(total || 0) - Number(paid || 0));\n}\n"}
+{"prompt": "How should I approach input validation?", "response": "For input validation, prioritize checking types, bounds, and required fields before processing data."}
+{"prompt": "def is_overdue(days_late: int, grace_days: int = 7) -> bool:\n", "response": "    return days_late > grace_days\n"}
+{"prompt": "ما هو متابعة أرصدة العملاء؟", "response": "متابعة أرصدة العملاء يعني توثيق الدفعات والمواعيد المتفق عليها وحفظ صور الدفاتر لتفادي النزاعات."}
+{"prompt": "ما هو إدارة متجر الملابس الجاهزة؟", "response": "إدارة متجر الملابس الجاهزة يعني متابعة المخزون والمقاسات والفئات وتنظيم الفواتير والمبيعات اليومية."}
+{"prompt": "def add_nums(a: int, b: int) -> int:\n", "response": "    return a + b\n"}
+{"prompt": "How should I approach retail ledger tracking?", "response": "For retail ledger tracking, prioritize recording customer balances, due dates, and payments with clear audit trails."}
+{"prompt": "How should I approach Git version control?", "response": "For Git version control, prioritize tracking commits, branches, and rollbacks with clear history."}
+{"prompt": "ما هو إدارة الحسابات والديون؟", "response": "إدارة الحسابات والديون يعني تسجيل الأرصدة والمواعيد بدقة ومراجعة المتأخرات بانتظام."}
+{"prompt": "function addValues(a, b) {\n", "response": "  return a + b;\n}\n"}
