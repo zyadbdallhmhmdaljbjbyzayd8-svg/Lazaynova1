@@ -1,0 +1,19 @@
+{
+  "dataset_id": "lazaynova-l3-l4-expanded-v13",
+  "created_utc": "2026-12-02T15:03:35.329264+00:00",
+  "output_file": "native_ai/datasets/v13_scale/l3_l4_expanded_v13.jsonl",
+  "sha256": "f80bb34f948755e67eaa69af149659119e4b854ac888f105ae2ed315f45d6aa0",
+  "total_unique_records": 283,
+  "l3_new_records": 18,
+  "l4_new_records": 6,
+  "duplicates_removed": 270,
+  "engines_covered": [
+    "L3",
+    "L4"
+  ],
+  "remaining_engines_status": {
+    "L4_5_coding": "under_development",
+    "L5_agents": "under_development",
+    "L6_orchestrator": "under_development"
+  }
+}
