@@ -1,0 +1,18 @@
+{
+  "active_primary_model": {
+    "engine": "L3",
+    "checkpoint": "native_ai/checkpoints/l3_checkpoint_v9_custom.pt",
+    "sha256": "a47070f61e2f867295f60d27dd15436d642c418432085149b6d1dfc7d2f1c452",
+    "params": 1299840,
+    "dataset_records": 15,
+    "training_loss_final": 0.5198,
+    "training_loss_best": 0.4476,
+    "stage": "app_primary_starter"
+  },
+  "other_engines_status": {
+    "L4_reasoning": "under_development",
+    "L4_5_coding": "under_development",
+    "L5_agents": "under_development",
+    "L6_orchestrator": "under_development"
+  }
+}
