@@ -1,0 +1,33 @@
+{
+  "tokenizer_id": "l3-subword-bpe-v1",
+  "created_utc": "2026-12-02T15:01:37.094621+00:00",
+  "output_dir": "native_ai/tokenizers/l3_subword_v1",
+  "corpora_used": [
+    "native_ai/datasets/v11_unified/l3_unified_v11.jsonl",
+    "native_ai/datasets/v10_rich/l3_rich_domain_v10.jsonl",
+    "native_ai/datasets/v9_custom/store_and_system_v9.jsonl",
+    "native_ai/datasets/v7_synthetic/trilingual_code_v7.jsonl",
+    "native_ai/datasets/v6_expanded/expanded_trilingual_code.jsonl",
+    "native_ai/datasets/v5_seed/seed_trilingual_code.jsonl",
+    "native_ai/datasets/sample_ar.jsonl",
+    "native_ai/datasets/sample_ar_v2.jsonl",
+    "native_ai/datasets/sample_ar_v3.jsonl"
+  ],
+  "source_records_count": 499,
+  "vocab_size": 1024,
+  "merges_count": 812,
+  "special_tokens": [
+    "<pad>",
+    "<unk>",
+    "<bos>",
+    "<eos>",
+    "<sep>"
+  ],
+  "sha256_vocab": "72fd979199345146b1e1f502ec6e23113ae7577fc840cf3b479504ed9b51a1c7",
+  "sha256_merges": "41df83fbaba23ba33f4368f9a7436e78261bac77edde48c1588c5ca6fadd9ae7",
+  "roundtrip_check": {
+    "input": "مرحبا بك في نظام لازينوفا def calc_due(amount: float):",
+    "token_count": 29,
+    "decoded": "مرحبا بك في نظام لازينوفا def calc_due(amount: float):"
+  }
+}
