@@ -1,13 +1,14 @@
 {
   "active_primary_model": {
     "engine": "L3",
-    "checkpoint": "native_ai/checkpoints/l3_checkpoint_v9_custom.pt",
-    "sha256": "a47070f61e2f867295f60d27dd15436d642c418432085149b6d1dfc7d2f1c452",
+    "checkpoint": "native_ai/checkpoints/l3_checkpoint_v10_rich.pt",
+    "sha256": "14ab3fbb52e8e1450309fbfdba0633e6e634b97b7bf158a72d411ffdf504ec73",
     "params": 1299840,
-    "dataset_records": 15,
-    "training_loss_final": 0.5198,
-    "training_loss_best": 0.4476,
-    "stage": "app_primary_starter"
+    "dataset": "native_ai/datasets/v10_rich/l3_rich_domain_v10.jsonl",
+    "dataset_records": 16,
+    "training_loss_final": 0.2295,
+    "training_loss_best": 0.1495,
+    "stage": "app_primary_v10"
   },
   "other_engines_status": {
     "L4_reasoning": "under_development",
