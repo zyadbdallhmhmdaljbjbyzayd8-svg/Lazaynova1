@@ -4,6 +4,7 @@ import * as path from 'path';
 import * as dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 import aiGatewayRouter from './routes/aiGateway.js';
+import authRouter from './auth.js';
 
 dotenv.config();
 
@@ -16,6 +17,8 @@ const PORT = process.env.PORT || 8787;
 
 app.use(cors());
 app.use(express.json());
+
+app.use('/api/auth', authRouter);
 
 // مسار استعراض الصور والوسائط المكتمل للمستخدمين بأمان تام وعزل مطلق
 app.use('/media', express.static(path.join(__dirname, '../../../../native_ai/media_out')));
