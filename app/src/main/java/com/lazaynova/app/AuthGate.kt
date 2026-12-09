@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun LazaynovaAuthGate(
-    content: @Composable () -> Unit
+    content: @Composable (onLogout: () -> Unit) -> Unit
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
@@ -54,7 +54,10 @@ fun LazaynovaAuthGate(
     }
 
     if (authenticated) {
-        content()
+        content {
+            authenticated = false
+            error = null
+        }
         return
     }
 

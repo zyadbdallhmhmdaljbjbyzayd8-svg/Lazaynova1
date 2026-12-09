@@ -10,9 +10,9 @@ android {
         applicationId = "com.lazaynova.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
-        val apiBase = project.findProperty("API_BASE_URL")?.toString() ?: "http://10.0.2.2:8787"
+        versionCode = 3
+        versionName = "0.3.0"
+        val apiBase = project.findProperty("API_BASE_URL")?.toString() ?: "http://127.0.0.1:8787"
         buildConfigField("String", "API_BASE_URL", "\"$apiBase\"")
         val googleClientId = project.findProperty("GOOGLE_WEB_CLIENT_ID")?.toString() ?: ""
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleClientId\"")

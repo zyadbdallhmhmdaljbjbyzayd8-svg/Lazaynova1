@@ -11,7 +11,7 @@ import java.util.UUID
 
 class ChatViewModel8787(
     private val repository: ChatRepository8787,
-    initialBaseUrl: String = "http://127.0.0.1:8787"
+    initialBaseUrl: String = BuildConfig.API_BASE_URL
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MainChatUiState(baseUrl = initialBaseUrl))
@@ -159,19 +159,19 @@ class ChatViewModel8787(
         viewModelScope.launch {
             when (val res = repository.sendMessage(clean, engineId, convId)) {
                 is RepositoryOutcome.Success -> {
-                    val payload = res.data
+                    val replyText = res.data
+
                     val assistantMsg = ChatMessageItem(
                         id = "a_${UUID.randomUUID()}",
                         role = "assistant",
-                        content = payload.replyText,
-                        engineName = payload.modelName ?: _uiState.value.selectedTool.arLabel,
-                        latencyMs = payload.latencyMs,
+                        content = replyText,
+                        engineName = _uiState.value.selectedTool.arLabel,
                         isError = false
                     )
+
                     _uiState.update {
                         it.copy(
                             backendReachable = true,
-                            activeConversationId = payload.conversationId ?: it.activeConversationId,
                             messages = it.messages + assistantMsg,
                             isSending = false
                         )
@@ -199,7 +199,9 @@ class ChatViewModel8787(
     }
 
     fun signOut(onSignedOut: () -> Unit = {}) {
-        repository.signOut()
-        onSignedOut()
+        viewModelScope.launch {
+            repository.signOut()
+            onSignedOut()
+        }
     }
 }

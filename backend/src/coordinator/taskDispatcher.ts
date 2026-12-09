@@ -26,7 +26,7 @@ export interface GatewayPort {
 function localBaseUrl(): string {
   const configured =
     process.env.COORDINATOR_GATEWAY_URL
-    || "http://127.0.0.1:8791";
+    || "http://127.0.0.1:8788";
 
   let url: URL;
 

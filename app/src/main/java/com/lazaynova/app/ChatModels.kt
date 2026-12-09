@@ -28,12 +28,12 @@ data class ConversationSummary(
 )
 
 data class BackendRuntimeConfig(
-    val baseUrl: String = "http://127.0.0.1:8787",
+    val baseUrl: String = BuildConfig.API_BASE_URL,
     val requestTimeoutSec: Long = 45L
 )
 
 data class MainChatUiState(
-    val baseUrl: String = "http://127.0.0.1:8787",
+    val baseUrl: String = BuildConfig.API_BASE_URL,
     val backendReachable: Boolean = false,
     val backendStatusText: String? = null,
     val activeEngineId: String = "chat",
@@ -44,4 +44,16 @@ data class MainChatUiState(
     val conversations: List<ConversationSummary> = emptyList(),
     val activeConversationId: String? = null,
     val messages: List<ChatMessageItem> = emptyList()
+)
+
+sealed class RepositoryOutcome<out T> {
+    data class Success<out T>(val data: T) : RepositoryOutcome<T>()
+    data class Failure(val message: String, val statusCode: Int = -1) : RepositoryOutcome<Nothing>()
+}
+
+data class ChatReplyPayload(
+    val replyText: String,
+    val conversationId: String? = null,
+    val modelName: String? = null,
+    val latencyMs: Long? = null
 )

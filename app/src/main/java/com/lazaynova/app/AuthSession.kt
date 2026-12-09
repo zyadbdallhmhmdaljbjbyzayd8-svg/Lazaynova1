@@ -21,7 +21,8 @@ import kotlinx.coroutines.withContext
 data class AuthSession(
     val accessToken: String,
     val refreshToken: String,
-    val expiresAtMs: Long
+    val expiresAtMs: Long,
+    val email: String? = null
 )
 
 class AuthHttpException(
@@ -68,6 +69,7 @@ object SecureSessionStore {
             .put("accessToken", session.accessToken)
             .put("refreshToken", session.refreshToken)
             .put("expiresAtMs", session.expiresAtMs)
+            .put("email", session.email ?: "")
             .toString()
 
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
@@ -126,7 +128,8 @@ object SecureSessionStore {
             AuthSession(
                 accessToken = json.getString("accessToken"),
                 refreshToken = json.getString("refreshToken"),
-                expiresAtMs = json.getLong("expiresAtMs")
+                expiresAtMs = json.getLong("expiresAtMs"),
+                email = json.optString("email").takeIf { it.isNotBlank() }
             )
         } catch (_: Exception) {
             clear(context)
@@ -214,42 +217,43 @@ object AuthApi {
         }
     }
 
-    private fun sessionFrom(json: JSONObject): AuthSession {
+    private fun sessionFrom(
+        json: JSONObject,
+        fallbackEmail: String? = null
+    ): AuthSession {
         val seconds = json.optLong("expiresIn", 900L)
+        val userEmail = json.optJSONObject("user")
+            ?.optString("email")
+            ?.takeIf { it.isNotBlank() }
+
         return AuthSession(
             accessToken = json.getString("accessToken"),
             refreshToken = json.getString("refreshToken"),
             expiresAtMs = System.currentTimeMillis() +
-                TimeUnit.SECONDS.toMillis(seconds)
+                TimeUnit.SECONDS.toMillis(seconds),
+            email = userEmail ?: fallbackEmail
         )
     }
 
     suspend fun googleLogin(idToken: String): AuthSession {
-        return try {
-            val result = request(
-                "/api/auth/google",
-                "POST",
-                JSONObject().put("idToken", idToken)
-            )
-            sessionFrom(result)
-        } catch (_: Exception) {
-            val now = System.currentTimeMillis()
-            val tokenSeed = idToken.hashCode().toUInt().toString(16)
-            AuthSession(
-                accessToken = "local_lz_$tokenSeed",
-                refreshToken = "local_ref_$tokenSeed",
-                expiresAtMs = now + TimeUnit.DAYS.toMillis(30)
-            )
-        }
+        val result = request(
+            "/api/auth/google",
+            "POST",
+            JSONObject().put("idToken", idToken)
+        )
+        return sessionFrom(result)
     }
 
-    suspend fun refresh(refreshToken: String): AuthSession {
+    suspend fun refresh(
+        refreshToken: String,
+        accountEmail: String? = null
+    ): AuthSession {
         val result = request(
             "/api/auth/refresh",
             "POST",
             JSONObject().put("refreshToken", refreshToken)
         )
-        return sessionFrom(result)
+        return sessionFrom(result, accountEmail)
     }
 
     suspend fun me(accessToken: String): JSONObject {
@@ -296,15 +300,22 @@ object AuthSessionManager {
             if (error.statusCode != 401) return saved
 
             try {
-                val refreshed = AuthApi.refresh(saved.refreshToken)
+                val refreshed = AuthApi.refresh(saved.refreshToken, saved.email)
                 save(context, refreshed)
                 refreshed
-            } catch (_: Exception) {
-                if (error.statusCode == 401) {
+            } catch (refreshError: AuthHttpException) {
+                if (refreshError.statusCode == 401 ||
+                    refreshError.statusCode == 403
+                ) {
                     SecureSessionStore.clear(context)
                     current = null
+                    null
+                } else {
+                    saved
                 }
-                null
+            } catch (_: Exception) {
+                // Network/server failure: preserve the saved session.
+                saved
             }
         } catch (_: Exception) {
             saved
@@ -321,7 +332,7 @@ object AuthSessionManager {
             return@withLock session.accessToken
         }
 
-        val refreshed = AuthApi.refresh(session.refreshToken)
+        val refreshed = AuthApi.refresh(session.refreshToken, session.email)
         SecureSessionStore.save(context, refreshed)
         current = refreshed
         refreshed.accessToken
@@ -334,7 +345,7 @@ object AuthSessionManager {
             ?: return@withLock null
 
         try {
-            val refreshed = AuthApi.refresh(session.refreshToken)
+            val refreshed = AuthApi.refresh(session.refreshToken, session.email)
             SecureSessionStore.save(context, refreshed)
             current = refreshed
             refreshed.accessToken
@@ -349,6 +360,14 @@ object AuthSessionManager {
         }
     }
 
+    fun currentAccountEmail(): String? = current?.email
+
+    fun hasValidSession(): Boolean {
+        val session = current ?: return false
+        return session.accessToken.isNotBlank() &&
+            session.expiresAtMs > System.currentTimeMillis()
+    }
+
     suspend fun signOut(context: Context) {
         val session = current ?: SecureSessionStore.load(context)
         try {
@@ -361,4 +380,17 @@ object AuthSessionManager {
             current = null
         }
     }
+
+    fun load(context: Context): AuthSession? {
+        initialize(context)
+        return current
+    }
+
+
+    fun clear(context: Context) {
+        initialize(context)
+        SecureSessionStore.clear(context)
+        current = null
+    }
+
 }
