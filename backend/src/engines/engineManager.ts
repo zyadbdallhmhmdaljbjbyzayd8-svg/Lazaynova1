@@ -10,9 +10,9 @@ export class EngineManager {
     const metadata = { engine: engineId, timestamp: new Date().toISOString(), autonomous: true };
 
     if (engineId === "chat") {
-      output = `[محادثة محلية سيادية]: رد مباشر على استفسارك: "${message}". العمليات تتم محلياً بالكامل.`;
+      output = `[Agent Engine]: المحرك غير موصول حالياً بمحرك استدلال فعلي.: رد مباشر على استفسارك: "${message}". العمليات تتم محلياً بالكامل.`;
     } else if (engineId === "research") {
-      output = `[بحث وتحليل محلي]: تم تحليل الاستعلام "${message}". ${context ? "المعطيات المسترجعة:\n" + context : "لا توجد مستندات مطابقة في الفهرس المحلي."}`;
+      output = `[Agent Engine]: المحرك غير موصول حالياً بمحرك استدلال فعلي.: تم تحليل الاستعلام "${message}". ${context ? "المعطيات المسترجعة:\n" + context : "لا توجد مستندات مطابقة في الفهرس المحلي."}`;
     } else if (engineId === "coding") {
       output = "```typescript\n// [محرك البرمجة المحلي - Lazaynova Engine]\n// تنفيذ محلي لطلب: " + message + "\nfunction executeLocally(): void {\n  console.log(\"Lazaynova Code Engine Running...\");\n}\n```";
     } else if (engineId === "documents") {
@@ -24,7 +24,7 @@ export class EngineManager {
     } else if (engineId === "music") {
       output = `[محرك الموسيقى المحلي - تكوين]: هيكل مقطوعة لـ "${message}": النغمة، الإيقاع، وتوزيع الآلات الصوتية المقترحة.`;
     } else if (engineId === "agent") {
-      output = `[تنسيق الوكلاء المحلي]: تم إدارة المهمة وتوزيعها بنجاح عبر الوكلاء السياديين للمنصة لطلب: "${message}".`;
+      output = `[Agent Engine]: المحرك غير موصول حالياً بمحرك استدلال فعلي.: تم إدارة المهمة وتوزيعها بنجاح عبر الوكلاء السياديين للمنصة لطلب: "${message}".`;
     } else {
       output = `[معالجة محلية عامة]: ${message}`;
     }

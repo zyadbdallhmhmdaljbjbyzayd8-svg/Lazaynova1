@@ -1,142 +1,136 @@
 package com.lazaynova.app
 
+import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
-
-sealed class RepositoryOutcome<out T> {
-    data class Success<T>(val data: T) : RepositoryOutcome<T>()
-    data class Failure(val message: String, val statusCode: Int = -1) : RepositoryOutcome<Nothing>()
-}
-
-data class ChatReplyPayload(
-    val replyText: String,
-    val modelName: String?,
-    val conversationId: String?,
-    val latencyMs: Long
-)
 
 class ChatRepository8787(
     private val apiClient: BackendApiClient8787,
-    private val tokenStore: SecureTokenStore
+    private val appContext: Context
 ) {
-    fun hasValidSession(): Boolean {
-        val tok = tokenStore.getAccessToken() ?: return false
-        return !tokenStore.isExpired()
+    fun currentAccountEmail(): String? {
+        return AuthSessionManager.load(appContext)?.email
     }
 
-    fun currentAccountEmail(): String? = tokenStore.getAccountEmail()
-
-    fun signOut() {
-        tokenStore.clearSession()
-    }
-
-    suspend fun probeBackend(): RepositoryOutcome<String> {
+    suspend fun probeBackend(): RepositoryOutcome<String> = withContext(Dispatchers.IO) {
         val res = apiClient.checkHealth()
-        if (!res.ok) {
-            return RepositoryOutcome.Failure(
-                message = res.errorMessage ?: "تعذر الاتصال بالخادم على المنفذ 8787",
-                statusCode = res.statusCode
-            )
-        }
-        val label = try {
-            val obj = JSONObject(res.rawBody)
-            obj.optString("status").ifBlank { "healthy" }
-        } catch (_: Exception) {
-            "healthy"
-        }
-        return RepositoryOutcome.Success(label)
-    }
-
-    suspend fun fetchConversations(): RepositoryOutcome<List<ConversationSummary>> {
-        val token = tokenStore.getAccessToken()
-        val res = apiClient.listConversations(token)
-        if (!res.ok) {
-            return RepositoryOutcome.Failure(
-                message = res.errorMessage ?: "تعذر جلب المحادثات من المنفذ 8787",
-                statusCode = res.statusCode
-            )
-        }
-        return RepositoryOutcome.Success(BackendApiClient8787.parseConversations(res.rawBody))
-    }
-
-    suspend fun createConversation(engineId: String, title: String? = null): RepositoryOutcome<ConversationSummary> {
-        val token = tokenStore.getAccessToken()
-        val res = apiClient.createConversation(token, engineId, title)
-        if (!res.ok) {
-            return RepositoryOutcome.Failure(
-                message = res.errorMessage ?: "تعذر إنشاء محادثة جديدة على المنفذ 8787",
-                statusCode = res.statusCode
-            )
-        }
-        return try {
-            val obj = JSONObject(res.rawBody)
-            val convObj = obj.optJSONObject("conversation") ?: obj
-            val id = convObj.optString("id")
-            if (id.isBlank()) {
-                RepositoryOutcome.Failure("استجابة إنشاء المحادثة لا تحتوي على معرف صالح", res.statusCode)
-            } else {
-                RepositoryOutcome.Success(
-                    ConversationSummary(
-                        id = id,
-                        title = convObj.optString("title", title ?: "محادثة جديدة"),
-                        engineId = convObj.optString("engineId", engineId)
-                    )
-                )
+        if (res.ok) {
+            val statusLabel = try {
+                val obj = JSONObject(res.rawBody)
+                obj.optString("status").ifBlank { obj.optString("platform") }.ifBlank { "OK" }
+            } catch (_: Exception) {
+                "OK"
             }
-        } catch (e: Exception) {
-            RepositoryOutcome.Failure(e.message ?: "خطأ في قراءة استجابة المحادثة", res.statusCode)
+            RepositoryOutcome.Success(statusLabel)
+        } else {
+            RepositoryOutcome.Failure(
+                message = res.errorMessage ?: "تعذر الوصول إلى الخادم على المنفذ المحدد",
+                statusCode = res.statusCode
+            )
         }
     }
 
-    suspend fun fetchMessages(conversationId: String): RepositoryOutcome<List<ChatMessageItem>> {
-        val token = tokenStore.getAccessToken()
+    suspend fun fetchConversations(): RepositoryOutcome<List<ConversationSummary>> = withContext(Dispatchers.IO) {
+        val token = AuthSessionManager.getAccessToken()
+        val res = apiClient.listConversations(token)
+        if (res.ok) {
+            RepositoryOutcome.Success(BackendApiClient8787.parseConversations(res.rawBody))
+        } else {
+            RepositoryOutcome.Failure(
+                message = res.errorMessage ?: "تعذر جلب قائمة المحادثات",
+                statusCode = res.statusCode
+            )
+        }
+    }
+
+    suspend fun fetchMessages(conversationId: String): RepositoryOutcome<List<ChatMessageItem>> = withContext(Dispatchers.IO) {
+        val token = AuthSessionManager.getAccessToken()
         val res = apiClient.getMessages(token, conversationId)
-        if (!res.ok) {
-            return RepositoryOutcome.Failure(
+        if (res.ok) {
+            RepositoryOutcome.Success(BackendApiClient8787.parseMessages(res.rawBody))
+        } else {
+            RepositoryOutcome.Failure(
                 message = res.errorMessage ?: "تعذر جلب رسائل المحادثة",
                 statusCode = res.statusCode
             )
         }
-        return RepositoryOutcome.Success(BackendApiClient8787.parseMessages(res.rawBody))
+    }
+
+    suspend fun createConversation(engineId: String, title: String? = null): RepositoryOutcome<ConversationSummary> = withContext(Dispatchers.IO) {
+        val token = AuthSessionManager.getAccessToken()
+        val res = apiClient.createConversation(token, engineId, title)
+        if (res.ok) {
+            try {
+                val root = JSONObject(res.rawBody)
+                val obj = root.optJSONObject("conversation") ?: root.optJSONObject("data") ?: root
+                val id = obj.optString("id")
+                if (id.isNotBlank()) {
+                    RepositoryOutcome.Success(
+                        ConversationSummary(
+                            id = id,
+                            title = obj.optString("title", title ?: "محادثة جديدة"),
+                            engineId = obj.optString("engineId", engineId)
+                        )
+                    )
+                } else {
+                    RepositoryOutcome.Failure(
+                        message = "لم يُرجِع الخادم معرّف المحادثة",
+                        statusCode = res.statusCode
+                    )
+                }
+            } catch (e: Exception) {
+                RepositoryOutcome.Failure(
+                    message = e.message ?: "خطأ في قراءة بيانات المحادثة الجديدة",
+                    statusCode = res.statusCode
+                )
+            }
+        } else {
+            RepositoryOutcome.Failure(
+                message = res.errorMessage ?: "تعذر إنشاء محادثة جديدة",
+                statusCode = res.statusCode
+            )
+        }
     }
 
     suspend fun sendMessage(
         message: String,
         engineId: String,
-        conversationId: String?
-    ): RepositoryOutcome<ChatReplyPayload> {
-        val start = System.currentTimeMillis()
-        val token = tokenStore.getAccessToken()
-        val res = apiClient.sendChat(token, message, engineId, conversationId)
-        val elapsed = (System.currentTimeMillis() - start).coerceAtLeast(0L)
-
-        if (!res.ok) {
-            return RepositoryOutcome.Failure(
-                message = res.errorMessage ?: "فشل إرسال الرسالة إلى المنفذ 8787",
+        conversationId: String? = null
+    ): RepositoryOutcome<String> = withContext(Dispatchers.IO) {
+        val token = AuthSessionManager.getAccessToken()
+        val res = apiClient.sendChat(
+            token = token,
+            message = message,
+            engineId = engineId,
+            conversationId = conversationId
+        )
+        if (res.ok) {
+            try {
+                val root = JSONObject(res.rawBody)
+                val choiceMsg = root.optJSONArray("choices")
+                    ?.optJSONObject(0)
+                    ?.optJSONObject("message")
+                val replyText = root.optString("reply")
+                    .ifBlank { root.optString("response") }
+                    .ifBlank { choiceMsg?.optString("content") ?: "" }
+                if (replyText.isBlank()) {
+                    RepositoryOutcome.Failure(message = "وصل رد فارغ من الخادم", statusCode = res.statusCode)
+                } else {
+                    RepositoryOutcome.Success(replyText)
+                }
+            } catch (e: Exception) {
+                RepositoryOutcome.Failure(message = e.message ?: "خطأ في تحليل رد الخادم", statusCode = res.statusCode)
+            }
+        } else {
+            RepositoryOutcome.Failure(
+                message = res.errorMessage ?: "فشل إرسال الرسالة إلى الخادم",
                 statusCode = res.statusCode
             )
         }
+    }
 
-        return try {
-            val obj = JSONObject(res.rawBody)
-            val reply = obj.optString("reply").ifBlank {
-                obj.optString("response").ifBlank {
-                    obj.optJSONObject("message")?.optString("content") ?: ""
-                }
-            }
-            if (reply.isBlank()) {
-                RepositoryOutcome.Failure("تم استلام استجابة فارغة من الخادم على المنفذ 8787", res.statusCode)
-            } else {
-                RepositoryOutcome.Success(
-                    ChatReplyPayload(
-                        replyText = reply,
-                        modelName = obj.optString("model", "").takeIf { it.isNotBlank() },
-                        conversationId = obj.optString("conversationId", "").takeIf { it.isNotBlank() },
-                        latencyMs = elapsed
-                    )
-                )
-            }
-        } catch (e: Exception) {
-            RepositoryOutcome.Failure(e.message ?: "خطأ في تحليل رد الخادم", res.statusCode)
-        }
+    suspend fun signOut() = withContext(Dispatchers.IO) {
+        AuthSessionManager.clear(appContext)
     }
 }
