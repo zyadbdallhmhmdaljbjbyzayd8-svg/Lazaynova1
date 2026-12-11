@@ -15,8 +15,8 @@ export interface ChatCompletionResult {
   raw?: unknown;
 }
 
-const GATEWAY_8788_URL = process.env.LAZAYNOVA_L3_URL || "http://127.0.0.1:8788";
-const BACKEND_8787_URL = process.env.LAZAYNOVA_API_URL || "http://127.0.0.1:8787";
+const getGateway8788Url = () => process.env.LAZAYNOVA_L3_URL || "http://127.0.0.1:8788";
+const getBackend8787Url = () => process.env.LAZAYNOVA_API_URL || "http://127.0.0.1:8787";
 
 async function safeFetchJson(url: string, init?: RequestInit, timeoutMs = 4500): Promise<{ ok: boolean; status: number; data: unknown }> {
   const controller = new AbortController();
@@ -40,9 +40,9 @@ async function safeFetchJson(url: string, init?: RequestInit, timeoutMs = 4500):
 
 export async function checkSystemBridgeHealth(): Promise<BridgeHealth> {
   const [h8788, m8788, h8787] = await Promise.all([
-    safeFetchJson(`${GATEWAY_8788_URL}/health`, undefined, 2500),
-    safeFetchJson(`${GATEWAY_8788_URL}/api/model/status`, undefined, 2500),
-    safeFetchJson(`${BACKEND_8787_URL}/health`, undefined, 2000),
+    safeFetchJson(`${getGateway8788Url()}/health`, undefined, 2500),
+    safeFetchJson(`${getGateway8788Url()}/api/model/status`, undefined, 2500),
+    safeFetchJson(`${getBackend8787Url()}/health`, undefined, 2000),
   ]);
 
   const modelObj = (m8788.ok && typeof m8788.data === "object" && m8788.data !== null)
@@ -66,7 +66,7 @@ export async function invokeNativeL3Chat(
 ): Promise<ChatCompletionResult> {
   const start = Date.now();
   const res = await safeFetchJson(
-    `${GATEWAY_8788_URL}/v1/chat/completions`,
+    `${getGateway8788Url()}/v1/chat/completions`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

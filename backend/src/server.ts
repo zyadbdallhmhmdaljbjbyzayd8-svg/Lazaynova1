@@ -7,7 +7,8 @@ import * as dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 
 import aiGatewayRouter from './routes/aiGateway.js';
-import authRouter from './auth.js';
+import authRouter, { requireAuth } from './auth.js';
+import conversationApiRouter from './routes/conversations.js';
 import { rateLimit } from './rateLimit.js';
 
 dotenv.config();
@@ -33,10 +34,25 @@ app.use(
 /**
  * CORS
  */
+const allowedOrigins = new Set(
+    (process.env.CORS_ORIGINS ??
+        (process.env.NODE_ENV === "production"
+            ? ""
+            : "http://localhost:5173"))
+        .split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean)
+);
+
 app.use(
     cors({
-        origin: true,
-        credentials: true
+        origin(origin, callback) {
+            if (!origin) return callback(null, true);
+            return callback(null, allowedOrigins.has(origin));
+        },
+        credentials: true,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"]
     })
 );
 
@@ -46,6 +62,7 @@ app.use(express.json({ limit: '10mb' }));
  * Authentication
  */
 app.use('/api/auth', authRouter);
+app.use('/api', conversationApiRouter);
 
 /**
  * Media
@@ -63,7 +80,7 @@ app.use(
 /**
  * AI Gateway
  */
-app.use('/api/ai', aiGatewayRouter);
+app.use('/api/ai', requireAuth, aiGatewayRouter);
 
 /**
  * Health Check

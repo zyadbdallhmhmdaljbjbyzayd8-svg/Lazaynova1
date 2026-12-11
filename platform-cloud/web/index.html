@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAZAYNOVA AI</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#090d16;color:#edf2ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #34425c;background:#17243a;color:#fff;padding:11px 15px;border-radius:10px}
+button.primary{background:#3659b8;border-color:#5279df}
+button:disabled{opacity:.4;cursor:not-allowed}
+input{background:#101a2b;border:1px solid #34425c;color:white;padding:12px;border-radius:10px;width:100%}
+#login{max-width:420px;margin:12vh auto;padding:28px;background:#111a2a;border:1px solid #283751;border-radius:18px}
+#app{display:none;min-height:100vh;grid-template-columns:290px 1fr}
+aside{background:#0e1523;border-left:1px solid #26334a;padding:16px;display:flex;flex-direction:column;gap:12px}
+main{display:flex;flex-direction:column;min-width:0;height:100vh}
+header{padding:18px 22px;border-bottom:1px solid #26334a;display:flex;justify-content:space-between;gap:12px}
+#sessions{overflow:auto;display:flex;flex-direction:column;gap:7px}
+.session{width:100%;text-align:right;background:#121d30;border-color:transparent}
+.session.active{border-color:#5279df;background:#1b2c49}
+#messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:850px;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 16px;border-radius:14px;background:#182338}
+.msg.user{align-self:flex-start;background:#243a62}
+#composer{padding:16px;border-top:1px solid #26334a;display:flex;gap:8px}
+#notice{padding:12px 18px;color:#f5ca7a;font-size:14px}
+.small{font-size:13px;color:#aab8d0}
+@media(max-width:700px){#app{grid-template-columns:1fr}aside{max-height:38vh}main{height:62vh}}
+</style>
+</head>
+<body>
+<section id="login">
+  <h1>LAZAYNOVA 🤖</h1>
+  <p>Private. Autonomous. Yours.</p>
+  <p class="small">سجّل الدخول بحساب Google للمتابعة.</p>
+  <button id="google" class="primary">المتابعة باستخدام Google</button>
+  <p id="loginError" class="small"></p>
+</section>
+
+<div id="app">
+  <aside>
+    <h2>LAZAYNOVA</h2>
+    <button id="newChat" class="primary">＋ محادثة جديدة</button>
+    <div id="sessions"></div>
+    <hr style="width:100%;border-color:#26334a">
+    <div id="account" class="small"></div>
+    <button id="export">تصدير بياناتي</button>
+    <button id="logout">تسجيل الخروج</button>
+  </aside>
+  <main>
+    <header>
+      <strong id="chatTitle">محادثة جديدة</strong>
+      <button id="refresh">تحديث</button>
+    </header>
+    <div id="notice">حالة المحركات تُعرض من الخادم. لن يتم توليد إجابات وهمية عند عدم اتصال النموذج.</div>
+    <section id="messages"></section>
+    <div id="composer">
+      <input id="prompt" placeholder="محرك المحادثة الأصلي غير مربوط بعد..." disabled>
+      <button disabled>إرسال</button>
+    </div>
+  </main>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY';
+const API_BASE = 'http://localhost:8790';
+
+const $ = id => document.getElementById(id);
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
+
+let session = null;
+let activeSession = null;
+
+async function api(path, options = {}) {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error('انتهت جلسة الدخول. سجّل الدخول مرة أخرى.');
+
+  const response = await fetch(API_BASE + path, {
+    ...options,
+    headers: {
+      ...(options.headers || {}),
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  if (response.status === 204) return null;
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error?.message || `HTTP ${response.status}`);
+  return body;
+}
+
+function showLogin() {
+  $('login').style.display = 'block';
+  $('app').style.display = 'none';
+}
+
+function showApp() {
+  $('login').style.display = 'none';
+  $('app').style.display = 'grid';
+}
+
+function addMessage(role, content) {
+  const node = document.createElement('div');
+  node.className = 'msg ' + (role === 'user' ? 'user' : '');
+  node.textContent = content;
+  $('messages').appendChild(node);
+}
+
+async function loadSessions() {
+  const result = await api('/v1/sessions');
+  $('sessions').replaceChildren();
+
+  for (const item of result.sessions) {
+    const button = document.createElement('button');
+    button.className = 'session' + (activeSession === item.id ? ' active' : '');
+    button.textContent = item.title;
+    button.onclick = () => openSession(item.id, item.title);
+    $('sessions').appendChild(button);
+  }
+}
+
+async function openSession(id, title) {
+  activeSession = id;
+  $('chatTitle').textContent = title;
+  $('messages').replaceChildren();
+  await loadSessions();
+  const result = await api(`/v1/sessions/${id}/messages`);
+  for (const message of result.messages) addMessage(message.role, message.content);
+}
+
+async function createSession() {
+  const result = await api('/v1/sessions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: 'محادثة جديدة' })
+  });
+  await openSession(result.session.id, result.session.title);
+}
+
+async function enter(user) {
+  session = user;
+  showApp();
+  $('account').textContent = user.email || 'حساب LAZAYNOVA';
+  try {
+    await api('/v1/me');
+    const engines = await api('/v1/engines');
+    const chat = engines.engines.find(x => x.id === 'chat');
+    $('notice').textContent = 'حالة محرك المحادثة: ' + (chat?.status || 'unknown') +
+      '. لن تظهر إجابات مولّدة حتى ربط النموذج الأصلي.';
+    await loadSessions();
+  } catch (error) {
+    $('notice').textContent = error.message;
+  }
+}
+
+$('google').onclick = async () => {
+  $('loginError').textContent = '';
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin }
+  });
+  if (error) $('loginError').textContent = error.message;
+};
+
+$('newChat').onclick = () => createSession().catch(e => alert(e.message));
+$('refresh').onclick = () => loadSessions().catch(e => alert(e.message));
+$('logout').onclick = async () => {
+  await supabase.auth.signOut();
+  activeSession = null;
+  showLogin();
+};
+
+$('export').onclick = async () => {
+  try {
+    const result = await api('/v1/export');
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'lazaynova-export.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (e) { alert(e.message); }
+};
+
+supabase.auth.onAuthStateChange((_event, current) => {
+  if (current?.user) enter(current.user);
+  else showLogin();
+});
+
+const { data } = await supabase.auth.getSession();
+if (data.session?.user) await enter(data.session.user);
+else showLogin();
+</script>
+</body>
+</html>
