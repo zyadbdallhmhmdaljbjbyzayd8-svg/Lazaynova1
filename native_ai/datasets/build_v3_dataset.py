@@ -7,6 +7,7 @@ Does not overwrite existing datasets.
 
 import json
 import hashlib
+import os
 from pathlib import Path
 
 
