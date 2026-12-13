@@ -96,9 +96,17 @@ app.get('/health', (req, res) => {
  * Start Server
  */
 
-app.get("/api/system/readiness", async (_req, res) => {
-  const report = await getLaunchReadinessReport();
-  res.json(report);
+app.get("/api/system/readiness", requireAuth, async (_req, res) => {
+  try {
+    const report = await getLaunchReadinessReport();
+    res.status(200).json(report);
+  } catch {
+    res.status(503).json({
+      platform: "LAZAYNOVA AI",
+      operationalStatus: "unavailable",
+      error: "Readiness checks are temporarily unavailable"
+    });
+  }
 });
 
 app.listen(Number(PORT), '0.0.0.0', () => {

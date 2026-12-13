@@ -1,4 +1,5 @@
 import { CoordinatorError } from "./errors.js";
+import { requireLoopbackHttpBaseUrl } from "../security/localUrl.js";
 import type { GatewayModelStatus } from "./modelSelector.js";
 
 type ChatCompletionPayload = {
@@ -28,34 +29,18 @@ function localBaseUrl(): string {
     process.env.COORDINATOR_GATEWAY_URL
     || "http://127.0.0.1:8788";
 
-  let url: URL;
-
   try {
-    url = new URL(configured);
+    return requireLoopbackHttpBaseUrl(
+      configured,
+      "COORDINATOR_GATEWAY_URL"
+    );
   } catch {
     throw new CoordinatorError(
-      "Invalid local gateway URL",
-      "INVALID_GATEWAY_URL",
-      500
-    );
-  }
-
-  const hostname = url.hostname.replace(/^\\[|\\]$/g, "");
-
-  if (
-    url.protocol !== "http:"
-    || !["127.0.0.1", "localhost", "::1"].includes(hostname)
-    || url.username
-    || url.password
-  ) {
-    throw new CoordinatorError(
-      "Coordinator permits HTTP loopback gateway URLs only",
+      "Coordinator permits valid HTTP loopback gateway URLs only",
       "EXTERNAL_GATEWAY_REJECTED",
       403
     );
   }
-
-  return url.toString().replace(/\/+$/, "");
 }
 
 export class LocalGatewayDispatcher implements GatewayPort {
@@ -77,7 +62,8 @@ export class LocalGatewayDispatcher implements GatewayPort {
         {
           method: "GET",
           headers: { Accept: "application/json" },
-          signal: controller.signal
+          signal: controller.signal,
+          redirect: "error"
         }
       );
 
@@ -132,7 +118,8 @@ export class LocalGatewayDispatcher implements GatewayPort {
               max_tokens: maxTokens,
               stream: false
             }),
-            signal: controller.signal
+            signal: controller.signal,
+          redirect: "error"
           }
         );
 

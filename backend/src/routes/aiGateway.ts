@@ -56,9 +56,17 @@ const handleMultimodalAction = (
       }
     );
 
-    return res.status(200).json(
-      JSON.parse(result)
-    );
+    const payload = JSON.parse(result) as {
+      status?: string;
+      message?: string;
+    };
+
+    const httpStatus =
+      payload.status === "NOT_IMPLEMENTED" ? 501 :
+      payload.status === "ERROR" ? 400 :
+      payload.status === "SUCCESS" ? 200 : 502;
+
+    return res.status(httpStatus).json(payload);
   } catch (error: any) {
     return res.status(500).json({
       error: `Action ${action} failed`,

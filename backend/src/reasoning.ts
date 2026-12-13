@@ -1,4 +1,5 @@
 import { searchKnowledge } from "./knowledge.js";
+import { requireLoopbackHttpBaseUrl } from "./security/localUrl.js";
 
 export type ReasoningResult = {
   answer: string;
@@ -22,9 +23,11 @@ type ChatResponse = {
   };
 };
 
-const BASE_URL = (
-  process.env.LOCAL_LLM_BASE_URL || "http://127.0.0.1:8080/v1"
-).replace(/\/+$/, "");
+const BASE_URL = requireLoopbackHttpBaseUrl(
+  process.env.LOCAL_LLM_BASE_URL || "http://127.0.0.1:8080/v1",
+  "LOCAL_LLM_BASE_URL",
+  "/v1"
+);
 
 const MODEL = process.env.LOCAL_LLM_MODEL || "local-model";
 
@@ -99,7 +102,8 @@ ${context}
           max_tokens: 900,
           stream: false
         }),
-        signal: controller.signal
+        signal: controller.signal,
+        redirect: "error"
       }
     );
 

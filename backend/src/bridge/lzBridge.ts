@@ -1,3 +1,5 @@
+import { requireLoopbackHttpBaseUrl } from "../security/localUrl.js";
+
 export interface BridgeHealth {
   bridgePort8788Reachable: boolean;
   gatewayPort8787Reachable: boolean;
@@ -15,14 +17,23 @@ export interface ChatCompletionResult {
   raw?: unknown;
 }
 
-const getGateway8788Url = () => process.env.LAZAYNOVA_L3_URL || "http://127.0.0.1:8788";
-const getBackend8787Url = () => process.env.LAZAYNOVA_API_URL || "http://127.0.0.1:8787";
+const getGateway8788Url = () =>
+  requireLoopbackHttpBaseUrl(
+    process.env.LAZAYNOVA_L3_URL || "http://127.0.0.1:8788",
+    "LAZAYNOVA_L3_URL"
+  );
+
+const getBackend8787Url = () =>
+  requireLoopbackHttpBaseUrl(
+    process.env.LAZAYNOVA_API_URL || "http://127.0.0.1:8787",
+    "LAZAYNOVA_API_URL"
+  );
 
 async function safeFetchJson(url: string, init?: RequestInit, timeoutMs = 4500): Promise<{ ok: boolean; status: number; data: unknown }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { ...init, signal: controller.signal });
+    const res = await fetch(url, { ...init, signal: controller.signal, redirect: "error" });
     const text = await res.text();
     let parsed: unknown = text;
     try {
