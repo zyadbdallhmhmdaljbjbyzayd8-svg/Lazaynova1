@@ -10,6 +10,7 @@ import aiGatewayRouter from './routes/aiGateway.js';
 import authRouter, { requireAuth } from './auth.js';
 import conversationApiRouter from './routes/conversations.js';
 import { rateLimit } from './rateLimit.js';
+import { parseCorsOrigins } from "./security/corsPolicy.js";
 
 dotenv.config();
 
@@ -34,14 +35,9 @@ app.use(
 /**
  * CORS
  */
-const allowedOrigins = new Set(
-    (process.env.CORS_ORIGINS ??
-        (process.env.NODE_ENV === "production"
-            ? ""
-            : "http://localhost:5173"))
-        .split(",")
-        .map((origin) => origin.trim())
-        .filter(Boolean)
+const allowedOrigins = parseCorsOrigins(
+    process.env.CORS_ORIGINS,
+    process.env.NODE_ENV
 );
 
 app.use(

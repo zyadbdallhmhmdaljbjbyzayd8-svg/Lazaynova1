@@ -1,0 +1,6 @@
+{
+  "name": "LAZAYNOVA",
+  "version": "1.0.0",
+  "core_engine": "centralized_model_v1",
+  "features": ["auto_session", "self_learning", "arabic_support"]
+}

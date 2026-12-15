@@ -1,0 +1,18 @@
+{
+  "model_name": "LAZAYNOVA CHAT",
+  "model_track": "native-chat-v1",
+  "architecture": "causal_decoder_only_transformer",
+  "vocab_size": 260,
+  "d_model": 64,
+  "n_heads": 4,
+  "n_layers": 2,
+  "ff_dim": 128,
+  "context_length": 512,
+  "dropout": 0.05,
+  "precision": "float32",
+  "device": "cpu",
+  "initialization": "random",
+  "tokenizer": "chat_utf8_byte",
+  "external_weights": false,
+  "external_ai_apis": false
+}

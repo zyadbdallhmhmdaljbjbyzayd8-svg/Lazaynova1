@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "782590645056",
+    "project_id": "lazaynova",
+    "storage_bucket": "lazaynova.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782590645056:android:7f9912e018e972fcb4a0a5",
+        "android_client_info": {
+          "package_name": "com.lazaynova.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOy1eXvGVvAz-hpP6Wek62lmex_os9kHY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

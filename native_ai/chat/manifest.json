@@ -1,0 +1,15 @@
+{
+  "brand": "LAZAYNOVA",
+  "model_track": "native-chat-v1",
+  "architecture": "causal_decoder_only_transformer",
+  "base_model": null,
+  "training_origin": "random_initialization",
+  "dataset": null,
+  "dataset_status": "NOT_APPROVED",
+  "training_status": "CONFIGURED_NOT_TRAINED",
+  "checkpoint": null,
+  "checkpoint_verified": false,
+  "external_model_weights": false,
+  "external_ai_apis": false,
+  "adapter_training": false
+}

@@ -50,6 +50,16 @@ async function saveRefreshToken(
 }
 
 export const requireAuth: RequestHandler = async (req, res, next) => {
+  let secret: Uint8Array;
+
+  try {
+    ({ secret } = getAuthConfig());
+  } catch {
+    console.error("[auth] Authentication configuration is unavailable");
+    res.status(503).json({ error: "Authentication is temporarily unavailable" });
+    return;
+  }
+
   try {
     const header = req.headers.authorization;
     const token = header?.startsWith("Bearer ")
@@ -61,7 +71,6 @@ export const requireAuth: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    const { secret } = getAuthConfig();
     const verified = await jwtVerify(token, secret, {
       algorithms: ["HS256"]
     });
@@ -143,11 +152,10 @@ router.post("/google", async (req, res) => {
 
     const user = userResult.rows[0];
     const refreshToken = createRefreshToken();
+    const accessToken = await createAccessToken(user.id, user.email);
 
     await saveRefreshToken(client, user.id, refreshToken);
     await client.query("COMMIT");
-
-    const accessToken = await createAccessToken(user.id, user.email);
 
     res.json({
       accessToken,
@@ -189,13 +197,14 @@ router.post("/refresh", async (req, res) => {
       id: string;
       user_id: string;
       email: string;
+      revoked_at: Date | null;
+      expired: boolean;
     }>(
       `SELECT rs.id, rs.user_id, u.email
+              , rs.revoked_at, (rs.expires_at <= NOW()) AS expired
        FROM refresh_sessions rs
        JOIN users u ON u.id = rs.user_id
        WHERE rs.token_hash = $1
-         AND rs.revoked_at IS NULL
-         AND rs.expires_at > NOW()
        FOR UPDATE OF rs`,
       [hashToken(oldToken)]
     );
@@ -208,6 +217,26 @@ router.post("/refresh", async (req, res) => {
       return;
     }
 
+    if (session.revoked_at) {
+      await client.query(
+        `UPDATE refresh_sessions
+         SET revoked_at = NOW()
+         WHERE user_id = $1 AND revoked_at IS NULL`,
+        [session.user_id]
+      );
+      await client.query("COMMIT");
+      res.status(401).json({
+        error: "Refresh token reuse detected; active sessions were revoked"
+      });
+      return;
+    }
+
+    if (session.expired) {
+      await client.query("ROLLBACK");
+      res.status(401).json({ error: "Refresh token is invalid or expired" });
+      return;
+    }
+
     await client.query(
       "UPDATE refresh_sessions SET revoked_at = NOW() WHERE id = $1",
       [session.id]
@@ -215,12 +244,11 @@ router.post("/refresh", async (req, res) => {
 
     const refreshToken = createRefreshToken();
     await saveRefreshToken(client, session.user_id, refreshToken);
-    await client.query("COMMIT");
-
     const accessToken = await createAccessToken(
       session.user_id,
       session.email
     );
+    await client.query("COMMIT");
 
     res.json({ accessToken, refreshToken, expiresIn: 900 });
   } catch (error) {
